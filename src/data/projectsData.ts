@@ -4,6 +4,58 @@ const base = import.meta.env.BASE_URL;
 
 export const projectEntries: ProjectEntry[] = [
   // —— Commercial Mobile Apps ——
+  // Shiftr (03/2026 – Present)
+  {
+    title: 'Purgatory',
+    category: 'commercial-mobile',
+    logo: `${base}logos/purgatory-logo.svg`,
+    date: '2026 - Present',
+    location: 'Yerevan, Armenia',
+    tags: ['React Native', 'Expo SDK 57', 'TypeScript', 'TanStack Query', 'Zustand', 'MMKV', 'Sentry'],
+    role: 'Senior Mobile Engineer @ Shiftr',
+    description:
+      'Dating and social connection app with a matchmaker marketplace: users browse potentials across Dating and Couple Friends spaces, and professional matchmakers send curated picks for clients to approve or decline.',
+    bullets: [
+      'Built the end-to-end Matchmaker flow: requests and invitations, client shortlists, pick offers with approve/decline/cancel, matchmaker chat, reviews and client feedback.',
+      'Implemented a schema-driven filter system (sliders, pickers, locks) that renders from the API contract, plus seed scripts that generate QA fixtures for every render variant.',
+      'Shipped Stripe Identity verification, Google/Apple/Facebook sign-in, Expo push notifications with deep-link routing, and over-the-air EAS Updates.',
+      'Kept the client in sync with the backend through OpenAPI contract snapshots, 380+ Jest test suites, and a release QA checklist with recorded evidence.',
+    ],
+  },
+  {
+    title: 'Six App',
+    category: 'commercial-mobile',
+    logo: `${base}logos/six-app-logo.svg`,
+    date: '2026 - Present',
+    location: 'Yerevan, Armenia',
+    tags: ['React Native', 'Expo', 'TypeScript', 'Stripe', 'Ably', 'React Native Maps', 'Maestro'],
+    role: 'Senior Mobile Engineer @ Shiftr',
+    description:
+      'Local task marketplace: posters publish tasks, providers send offers, and both sides chat, pay, complete and review the job, with disputes handled in-app.',
+    bullets: [
+      'Architected the app with Feature-Sliced Design and a mock-first repository layer, so screens shipped before the backend endpoints were live.',
+      'Built the full task lifecycle: multi-step task creation with validation, offers, acceptance with payment hold, completion, tips, reviews and disputes.',
+      'Integrated Stripe payments and Stripe Identity, real-time chat over Ably, and a clustered task map (react-native-maps + supercluster).',
+      'Covered the app with 540+ Jest test suites and Maestro end-to-end flows; shipped releases up to v5.0.5 on iOS and Android.',
+    ],
+  },
+  {
+    title: 'Yeraz',
+    category: 'commercial-mobile',
+    logo: `${base}logos/yeraz-logo.svg`,
+    date: '2026 - Present',
+    location: 'Yerevan, Armenia',
+    tags: ['React Native', 'Expo SDK 55', 'Expo Router', 'TypeScript', 'TanStack Query', 'Stripe', 'Socket.IO'],
+    role: 'Senior Mobile Engineer @ Shiftr',
+    description:
+      'Concierge gifting app ("Dreams, delivered"): users create gift requests for occasions, review curated gift options, pay, and coordinate delivery with the Yeraz team over chat.',
+    bullets: [
+      'Built the multi-step gift request wizard with React Hook Form + Yup and user-scoped draft persistence.',
+      'Implemented Stripe card payments with saved methods, vouchers and mixed voucher/card checkout, and delivery-zone pricing.',
+      'Delivered real-time chat over Socket.IO with attachments, Firebase Google/Apple sign-in, and deep-linked investor invite and account-restore flows.',
+      'Kept the app current with Expo SDK 55 and the Xcode 27 / iOS UIScene migration, with Jest, MSW and Maestro smoke tests.',
+    ],
+  },
   {
     title: 'TeeSheet',
     category: 'commercial-mobile',

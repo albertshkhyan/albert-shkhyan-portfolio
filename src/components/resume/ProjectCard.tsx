@@ -49,7 +49,7 @@ export function ProjectCard({ entry, onOpenDemo }: ProjectCardProps) {
               className={`max-h-full max-w-full object-contain ${
                 title === 'Reserve-Me'
                   ? 'brightness-0 invert dark:brightness-100 dark:invert-0'
-                  : !['Mementix', 'TeeSheet', 'MyFits', 'TicketShield', 'TeeSwap', 'GiftReggies'].includes(title)
+                  : !['Mementix', 'TeeSheet', 'MyFits', 'TicketShield', 'TeeSwap', 'GiftReggies', 'Purgatory', 'Six App', 'Yeraz'].includes(title)
                     ? 'dark:brightness-0 dark:invert'
                     : ''
               }`}

@@ -13,7 +13,7 @@ export const resumeData: ResumeData = {
     location: 'Yerevan, Armenia',
   },
   summary:
-    'Experienced Software Engineer with over 4 years of expertise in developing front-end and mobile applications using React, React Native, and Next.js, complemented by solid back-end experience in Nest.js and Node.js. Proficient in JavaScript and TypeScript, with deep knowledge of state management, responsive design, and cross-browser compatibility. Collaborative team player passionate about leveraging modern front-end technologies to solve UI challenges and enhance performance.',
+    'Senior Frontend & Mobile Engineer with 7+ years of experience building web and mobile applications with React, Next.js and React Native, backed by Node.js and NestJS on the server side. Currently the main mobile engineer at Shiftr on three production Expo apps covering dating and matchmaking, a task marketplace, and concierge gifting. Experienced in frontend architecture, payments (Stripe), real-time systems (WebSockets, Socket.IO, Ably, Twilio), and interactive graphics with Three.js and Canvas. Focused on performance, maintainable UI systems, and test coverage that lets teams ship often.',
   skills: [
     {
       category: 'Frontend',
@@ -21,10 +21,13 @@ export const resumeData: ResumeData = {
         'React.js',
         'Next.js',
         'React Native',
+        'Expo / EAS',
         'TypeScript',
         'JavaScript',
         'Redux Toolkit',
         'TanStack Query',
+        'Zustand',
+        'React Hook Form + Zod',
         'HTML5',
         'CSS / SCSS',
         'Tailwind CSS',
@@ -46,7 +49,7 @@ export const resumeData: ResumeData = {
     },
     {
       category: 'Testing',
-      items: ['Jest', 'Vitest', 'React Testing Library', 'Playwright'],
+      items: ['Jest', 'Vitest', 'React Testing Library', 'Playwright', 'Maestro', 'MSW'],
     },
     {
       category: 'DevOps',
@@ -77,12 +80,28 @@ export const resumeData: ResumeData = {
         'Git',
         'Socket.IO',
         'Twilio',
+        'Ably',
+        'Stripe / Stripe Identity',
+        'Firebase',
         'Canvas / Three.js / WebGL',
         'Xcode / Android Studio',
       ],
     },
   ],
   experience: [
+    {
+      title: 'Senior Mobile Engineer',
+      subtitle: 'Shiftr',
+      date: '03/2026 - Present',
+      location: 'Yerevan, Armenia',
+      bullets: [
+        'Main mobile engineer on three production React Native + Expo + TypeScript apps: Purgatory (dating and matchmaking), Six App (task marketplace) and Yeraz (concierge gifting). Author of most of the code in each (850+ commits across the three).',
+        'Built complex multi-step flows (task creation, gift requests, matchmaker offers) with React Hook Form, Zod/Yup validation and persisted drafts.',
+        'Integrated Stripe payments and Stripe Identity, Firebase and Google/Apple sign-in, and real-time chat over Socket.IO and Ably.',
+        'Built API layers on TanStack Query and Axios with token refresh, caching, retries and OpenAPI contract snapshots that catch backend drift early.',
+        'Set up quality gates: 1,000+ Jest test suites, Maestro end-to-end flows, pre-push lint/typecheck/test hooks, and EAS build and OTA update pipelines.',
+      ],
+    },
     {
       title: 'Software Engineer',
       subtitle: 'Brainstorm Technologies (Full-time)',

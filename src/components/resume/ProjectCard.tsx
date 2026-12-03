@@ -1,7 +1,12 @@
-import type { ProjectBadge, ProjectEntry } from '../../types/resume';
+import type { LogoInvert, ProjectBadge, ProjectEntry } from '../../types/resume';
 import { IconExternalLink, IconPlay } from './Icons';
 
 const LOGO_BOX_SIZE = 48;
+
+const LOGO_INVERT_CLASSES: Record<LogoInvert, string> = {
+  dark: 'dark:brightness-0 dark:invert',
+  light: 'brightness-0 invert dark:brightness-100 dark:invert-0',
+};
 
 const BADGE_LABELS: Record<ProjectBadge, string> = {
   live: 'LIVE',
@@ -19,6 +24,7 @@ export function ProjectCard({ entry, onOpenDemo }: ProjectCardProps) {
     title,
     titleHref,
     logo,
+    logoInvert,
     date,
     location,
     tags,
@@ -47,11 +53,7 @@ export function ProjectCard({ entry, onOpenDemo }: ProjectCardProps) {
               src={logo}
               alt=""
               className={`max-h-full max-w-full object-contain ${
-                title === 'Reserve-Me'
-                  ? 'brightness-0 invert dark:brightness-100 dark:invert-0'
-                  : !['Mementix', 'TeeSheet', 'MyFits', 'TicketShield', 'TeeSwap', 'GiftReggies', 'Purgatory', 'Six App', 'Yeraz'].includes(title)
-                    ? 'dark:brightness-0 dark:invert'
-                    : ''
+                logoInvert ? LOGO_INVERT_CLASSES[logoInvert] : ''
               }`}
             />
           </div>

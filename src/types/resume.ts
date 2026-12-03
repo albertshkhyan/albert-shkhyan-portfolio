@@ -29,8 +29,17 @@ export interface ProjectActionLink {
   href: string;
 }
 
+/**
+ * Recolors a single-color logo so it stays visible on the current theme.
+ * - 'dark': shown as-is in light mode, turned white in dark mode.
+ * - 'light': turned white in light mode, shown as-is in dark mode.
+ * Leave unset for full-color logos, which are shown as-is in both themes.
+ */
+export type LogoInvert = 'dark' | 'light';
+
 export interface ProjectEntry extends DatedEntryData {
   category: ProjectCategory;
+  logoInvert?: LogoInvert;
   badges?: ProjectBadge[];
   links?: ProjectActionLink[];
 }

@@ -144,24 +144,24 @@ export const resumeData: ResumeData = {
     },
     { name: 'Github', href: 'https://github.com/albertshkhyan', icon: 'github' },
   ],
-  strengths: [
+  achievements: [
     {
-      title: 'Passionate About the Industry',
+      title: 'Built Production Mobile Applications',
       description:
-        'Deep love for the software development industry and a commitment to creating innovative solutions.',
-      icon: 'gear',
+        'Developed and shipped React Native apps used by real users, including dating and matchmaking, a task marketplace, concierge gifting, events and ticketing, and booking platforms.',
+      icon: 'mobile',
     },
     {
-      title: 'Adaptability & Eagerness to Learn',
+      title: 'Implemented Real-Time Systems',
       description:
-        'Constantly seeking new opportunities to learn and master emerging technologies.',
-      icon: 'lightbulb',
+        'Built live messaging and notification systems using WebSockets, Socket.IO, Ably, Twilio Conversations and push notifications.',
+      icon: 'realtime',
     },
     {
-      title: 'Collaboration',
+      title: 'Scalable Frontend Architecture',
       description:
-        'A strong team player who thrives in collaborative environments.',
-      icon: 'users',
+        'Designed maintainable frontend systems and state management with Redux Toolkit, TanStack Query and Zustand, backed by 1,000+ automated test suites across recent apps.',
+      icon: 'architecture',
     },
   ],
   moreProjectsIntro: 'For more projects, please visit my ',

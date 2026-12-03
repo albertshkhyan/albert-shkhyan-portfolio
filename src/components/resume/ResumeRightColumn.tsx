@@ -3,7 +3,7 @@ import { resumeData } from '../../data/resumeData';
 import { ProficiencyIndicator } from './ProficiencyIndicator';
 import { SectionHeader } from './SectionHeader';
 import { SkillsSection } from './SkillsSection';
-import { StrengthItem } from './StrengthItem';
+import { AchievementItem } from './AchievementItem';
 import { Divider } from './Divider';
 import { IconGithub, IconLinkedIn } from './Icons';
 import {
@@ -32,7 +32,7 @@ const reducedMotionVariants = {
 };
 
 export function ResumeRightColumn() {
-  const { languages, social, strengths } = resumeData;
+  const { languages, social, achievements } = resumeData;
   const shouldReduceMotion = useReducedMotion();
   const variants = shouldReduceMotion ? reducedMotionVariants : slideInFromRight;
 
@@ -78,12 +78,12 @@ export function ResumeRightColumn() {
       </section>
 
       <section className="pb-6">
-        <SectionHeader title="Strengths" />
+        <SectionHeader title="Key Achievements" />
         <div className="mt-10">
-          {strengths.map((s, i) => (
+          {achievements.map((a, i) => (
             <div key={i}>
               {i > 0 && <Divider />}
-              <StrengthItem strength={s} />
+              <AchievementItem achievement={a} />
             </div>
           ))}
         </div>

@@ -47,10 +47,10 @@ export interface SocialLinkData {
   icon: 'linkedin' | 'github';
 }
 
-export interface StrengthData {
+export interface AchievementData {
   title: string;
   description: string;
-  icon: 'gear' | 'lightbulb' | 'users';
+  icon: 'mobile' | 'realtime' | 'architecture';
 }
 
 export type SkillItem = string | { name: string; href: string };
@@ -78,7 +78,7 @@ export interface ResumeData {
   projects: ProjectEntry[];
   languages: LanguageData[];
   social: SocialLinkData[];
-  strengths: StrengthData[];
+  achievements: AchievementData[];
   /** Intro text before the links, e.g. "For more projects, please visit my " */
   moreProjectsIntro: string;
   /** Links shown after intro, e.g. LinkedIn page, GitHub */

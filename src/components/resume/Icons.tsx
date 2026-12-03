@@ -2,19 +2,19 @@ import {
   Calendar,
   ExternalLink,
   Github,
-  Lightbulb,
+  Layers,
   Linkedin,
   MapPin,
   Mail,
   Phone,
   Play,
-  Settings,
-  Users,
+  Radio,
+  Smartphone,
 } from 'lucide-react';
 
 const iconProps = { className: 'shrink-0 text-body', size: 16, 'aria-hidden': true } as const;
 const socialProps = { className: 'shrink-0', size: 24, 'aria-hidden': true } as const;
-const strengthProps = { className: 'shrink-0 text-primary', size: 20, 'aria-hidden': true } as const;
+const achievementProps = { className: 'shrink-0 text-primary', size: 20, 'aria-hidden': true } as const;
 
 export function IconCalendar() {
   return <Calendar {...iconProps} />;
@@ -32,16 +32,16 @@ export function IconGithub() {
   return <Github {...socialProps} />;
 }
 
-export function IconGear() {
-  return <Settings {...strengthProps} />;
+export function IconSmartphone() {
+  return <Smartphone {...achievementProps} />;
 }
 
-export function IconLightbulb() {
-  return <Lightbulb {...strengthProps} />;
+export function IconRealtime() {
+  return <Radio {...achievementProps} />;
 }
 
-export function IconUsers() {
-  return <Users {...strengthProps} />;
+export function IconLayers() {
+  return <Layers {...achievementProps} />;
 }
 
 export function IconPhone() {

@@ -98,15 +98,16 @@ export const projectEntries: ProjectEntry[] = [
     title: 'MyFits',
     category: 'commercial-mobile',
     logo: `${base}logos/my-fits-logo.svg`,
-    date: '2022 - 2023',
+    date: '2025 - 2026',
     location: 'Yerevan, Armenia',
-    tags: ['React Native', 'Expo', 'TypeScript'],
+    tags: ['React Native', 'Expo', 'TypeScript', 'React Query', 'Zustand'],
     role: 'Frontend Engineer',
     description:
-      'Wardrobe / "fits" manager. Save and organize clothing items, manage your closet, and track favorites. Rebuilt as a mobile app with Expo.',
+      'Wardrobe and outfit tracking app: manage your closet, log what you wear each day, and save items straight from shopping sites.',
     bullets: [
-      'Closet organization and item management.',
-      'Favorites and outfit tracking.',
+      'Built an iOS Share Extension that scrapes product details when users share a page from a store.',
+      'Integrated REST APIs and deep linking.',
+      'Managed server state with React Query and client state with Zustand.',
     ],
     badges: ['demo'],
   },
@@ -127,35 +128,7 @@ export const projectEntries: ProjectEntry[] = [
     badges: ['demo'],
   },
   // —— Commercial Web Platforms ——
-  {
-    title: 'MooMovesYou',
-    category: 'commercial-web',
-    date: '2022 - 2024',
-    location: 'Yerevan, Armenia',
-    tags: ['React', 'NestJS', 'TypeScript'],
-    role: 'Full-Stack Engineer',
-    description:
-      'Moving / relocation platform. Customer website + partner app + admin dashboard + NestJS API connecting customers, movers/truckers, and internal operations.',
-    bullets: [
-      'Customer and partner web apps.',
-      'Admin dashboard and API integration.',
-    ],
-    links: [{ type: 'website', label: 'Website', href: 'https://moomovesyou.com/' }],
-  },
-  {
-    title: 'Postcards',
-    category: 'commercial-web',
-    date: '2022 - 2023',
-    location: 'Yerevan, Armenia',
-    tags: ['React', 'TypeScript'],
-    role: 'Frontend Engineer',
-    description:
-      'Print e-commerce platform. Order print products (postcards, business cards, EDDM), upload/customize artwork, proofs, payments, and fulfillment/shipping workflows.',
-    bullets: [
-      'Product catalog and customization.',
-      'Proofs, payments, and fulfillment.',
-    ],
-  },
+  // Featured: full write-ups
   {
     title: 'Sigma',
     category: 'commercial-web',
@@ -165,60 +138,15 @@ export const projectEntries: ProjectEntry[] = [
     tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
     role: 'Full-Stack Engineer',
     description:
-      'Luxury marketplace (Farfetch-style). Product catalog, discovery, checkout flows, and admin operations for an e-commerce marketplace.',
+      'Luxury fashion marketplace in the style of Farfetch: product discovery, catalog, checkout and the admin tools that run the store.',
     bullets: [
-      'Real-time chat, secure payments, and dynamic search.',
-      'Performance and UX improvements across the platform.',
+      'Built product catalog and discovery screens with dynamic search across the marketplace inventory.',
+      'Implemented checkout with secure payments and real-time buyer chat.',
+      'Worked across the React frontend and Node.js/PostgreSQL backend, including admin operations.',
+      'Improved performance and UX across the platform.',
     ],
     badges: ['demo'],
     demoGif: `${base}gif/sigma-sinclair-demo.gif`,
-  },
-  {
-    title: 'TicketShield',
-    category: 'commercial-web',
-    logo: `${base}logos/ticket-shield-logo.svg`,
-    date: '2021 - 2022',
-    location: 'Yerevan, Armenia',
-    tags: ['React', 'TypeScript'],
-    role: 'Frontend Engineer',
-    description:
-      'Law practice web app (traffic / DUI / defense). Client intake and case workflows tailored for a legal services website.',
-    bullets: [
-      'Client intake and case management.',
-      'Legal workflow automation.',
-    ],
-    links: [{ type: 'website', label: 'Website', href: 'https://www.ticketshield.com/' }],
-  },
-  {
-    title: 'TeeSwap',
-    category: 'commercial-web',
-    logo: `${base}logos/tee-swap-logo.png`,
-    date: '2022 - 2023',
-    location: 'Yerevan, Armenia',
-    tags: ['React', 'Node.js', 'TypeScript'],
-    role: 'Full-Stack Engineer',
-    description:
-      'Reciprocal tee-time booking platform. Web apps for members and clubs + admin dashboard, backed by a Node.js/TypeScript API.',
-    bullets: [
-      'Member and club web apps.',
-      'Admin dashboard and API.',
-    ],
-    links: [{ type: 'website', label: 'Website', href: 'https://theteeswap.com/' }],
-  },
-  {
-    title: 'GiftReggies',
-    category: 'commercial-web',
-    logo: `${base}logos/gift-reggies-logo.webp`,
-    date: '2021 - 2022',
-    location: 'Yerevan, Armenia',
-    tags: ['React', 'TypeScript'],
-    role: 'Frontend Engineer',
-    description:
-      'Wishlist / gift registry app. Public profile URL, wish items (price/link/image), cart/checkout so others can purchase or contribute.',
-    bullets: [
-      'Public profiles and wish items.',
-      'Cart and checkout for contributors.',
-    ],
   },
   {
     title: 'Unico',
@@ -229,13 +157,67 @@ export const projectEntries: ProjectEntry[] = [
     tags: ['React', 'TypeScript', 'Fabric.js', 'Canvas'],
     role: 'Frontend Engineer',
     description:
-      'Custom sneaker e-commerce. Configure sneakers (materials/colors), checkout, and admin management for products, orders, and labels.',
+      'Custom sneaker store with a 2D sneaker builder: customers pick materials and colors for each part of the shoe, preview it live, and order it.',
     bullets: [
-      'Canvas-based customization and real-time preview.',
-      'Export and order flow integration.',
+      'Built the canvas-based sneaker configurator with Fabric.js, with real-time preview as materials and colors change.',
+      'Exported finished designs into the order flow so each order carries its custom design.',
+      'Built admin screens for managing products, orders and labels.',
     ],
     badges: ['demo'],
     demoGif: `${base}gif/unico-demo.gif`,
+  },
+  {
+    title: 'MooMovesYou',
+    category: 'commercial-web',
+    date: '2022 - 2024',
+    location: 'Yerevan, Armenia',
+    tags: ['React', 'NestJS', 'TypeScript'],
+    role: 'Full-Stack Engineer',
+    description:
+      'Moving and relocation platform connecting customers, movers and truckers, and the internal operations team.',
+    bullets: [
+      'Worked across four connected products: the customer website, the partner app for movers and truckers, the admin dashboard, and the NestJS API behind them.',
+      'Built customer and partner web flows on React, integrated with the shared API.',
+      'Built admin dashboard tools the operations team uses to manage the business.',
+    ],
+    links: [{ type: 'website', label: 'Website', href: 'https://moomovesyou.com/' }],
+  },
+  {
+    title: 'TeeSwap',
+    category: 'commercial-web',
+    logo: `${base}logos/tee-swap-logo.png`,
+    date: '2022 - 2023',
+    location: 'Yerevan, Armenia',
+    tags: ['React', 'Node.js', 'TypeScript'],
+    role: 'Full-Stack Engineer',
+    description:
+      'Reciprocal tee-time booking platform: golf club members book tee times at partner clubs, and clubs manage what they offer.',
+    bullets: [
+      'Built separate web apps for members and for clubs, plus an admin dashboard.',
+      'Built the Node.js/TypeScript API behind all three.',
+    ],
+    links: [{ type: 'website', label: 'Website', href: 'https://theteeswap.com/' }],
+  },
+  // Shorter entries
+  {
+    title: 'TicketShield',
+    category: 'commercial-web',
+    logo: `${base}logos/ticket-shield-logo.svg`,
+    date: '2021 - 2022',
+    location: 'Yerevan, Armenia',
+    tags: ['React', 'TypeScript'],
+    role: 'Frontend Engineer',
+    description: 'Website for a traffic, DUI and defense law practice, with client intake and case workflows.',
+    links: [{ type: 'website', label: 'Website', href: 'https://www.ticketshield.com/' }],
+  },
+  {
+    title: 'Postcards',
+    category: 'commercial-web',
+    date: '2022 - 2023',
+    location: 'Yerevan, Armenia',
+    tags: ['React', 'TypeScript'],
+    role: 'Frontend Engineer',
+    description: 'Print e-commerce: order postcards, business cards and EDDM mailers, upload artwork, approve proofs, pay and track fulfillment.',
   },
   {
     title: 'Vendo',
@@ -244,12 +226,17 @@ export const projectEntries: ProjectEntry[] = [
     location: 'Yerevan, Armenia',
     tags: ['Next.js', 'TypeScript'],
     role: 'Full-Stack Engineer',
-    description:
-      'Marketplace (Next.js). Buy/sell platform with profiles, cart/checkout, payments, and marketplace flows.',
-    bullets: [
-      'Profiles and product listings.',
-      'Cart, checkout, and payments.',
-    ],
+    description: 'Buy-and-sell marketplace built with Next.js: profiles, listings, cart, checkout and payments.',
+  },
+  {
+    title: 'GiftReggies',
+    category: 'commercial-web',
+    logo: `${base}logos/gift-reggies-logo.webp`,
+    date: '2021 - 2022',
+    location: 'Yerevan, Armenia',
+    tags: ['React', 'TypeScript'],
+    role: 'Frontend Engineer',
+    description: 'Gift registry: a public wishlist page where friends can buy items or contribute toward them.',
   },
   // —— Personal Projects ——
   {

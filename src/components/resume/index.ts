@@ -1,3 +1,4 @@
+export { AchievementItem } from './AchievementItem';
 export { DatedEntry } from './DatedEntry';
 export { Divider } from './Divider';
 export { ProficiencyIndicator } from './ProficiencyIndicator';
@@ -8,5 +9,4 @@ export { ResumeRightColumn } from './ResumeRightColumn';
 export { SectionHeader } from './SectionHeader';
 export { SkillsSection } from './SkillsSection';
 export { SocialLink } from './SocialLink';
-export { StrengthItem } from './StrengthItem';
 export { SummarySection } from './SummarySection';

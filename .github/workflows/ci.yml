@@ -28,3 +28,37 @@ jobs:
         uses: ./.github/actions/build
         with:
           base-path: /${{ github.event.repository.name }}/
+
+  e2e:
+    name: e2e (functional)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      # Visual baselines are recorded on macOS (e2e/guide.visual.spec.ts-snapshots/*-darwin.png),
+      # so CI runs the functional suite only.
+      - name: Run e2e
+        run: npx playwright test e2e/guide.spec.ts
+
+      - name: Upload report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7

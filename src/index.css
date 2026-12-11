@@ -127,3 +127,173 @@ body {
     content: none;
   }
 }
+
+/* ----- Animated guide (bottom-right, points at the portfolio links button) ----- */
+@font-face {
+  font-family: "Nunito";
+  /* Nunito ExtraBold, basic Latin subset. SIL OFL 1.1: see /fonts/Nunito-OFL.txt */
+  src: url("/fonts/nunito-extrabold-latin.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+.guide-stage {
+  width: clamp(180px, 22vw, 264px);
+  container-type: inline-size;
+}
+
+/* Sit a little left of the button so his pointing arm reads as a clear diagonal toward it. */
+.guide-dock {
+  margin-right: clamp(22px, 2.6vw, 32px);
+}
+
+/* The stage box must not swallow clicks; only the character and the bubble are interactive. */
+.guide-stage .animatic-mascot {
+  pointer-events: none;
+}
+
+.guide-stage [role="button"]:focus-visible {
+  filter: drop-shadow(0 0 3px var(--color-primary)) drop-shadow(0 0 1px var(--color-primary));
+}
+
+/* Speech bubble: same look as the original artwork (white pill, soft ring, tail toward his mouth).
+   Placement (data-bubble, chosen by useBubblePlacement to keep page text uncovered):
+   side = one line left of his face, compact = two short lines there, above = over his head.
+   The runtime sets left/top/width inline; these rules take over. */
+.guide-stage {
+  /* How far the peek pose drops his head (stage height %). */
+  --guide-drop: 0%;
+}
+
+.guide-stage[data-pose="low"] {
+  --guide-drop: 26%;
+}
+
+.guide-stage .animatic-bubble {
+  left: auto !important;
+  top: auto !important;
+  right: 40%;
+  bottom: calc(58% - var(--guide-drop));
+  width: max-content !important;
+  white-space: nowrap;
+  padding: 0.5em 1em 0.55em;
+  background: #fff;
+  color: #1e293b;
+  border-radius: 999px;
+  font: 800 clamp(12px, 5.6cqw, 15px) / 1.25 "Nunito", ui-rounded, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  text-align: center;
+  box-shadow:
+    0 0 0 2px #c9d6e8,
+    0 8px 22px rgba(15, 23, 42, 0.22);
+  transform-origin: 105% 70%;
+}
+
+.guide-stage[data-bubble="compact"] .animatic-bubble {
+  width: 7.2em !important;
+  white-space: normal;
+  border-radius: 1.2em;
+}
+
+.guide-stage[data-bubble="above"] .animatic-bubble {
+  right: 4%;
+  bottom: calc(101% - var(--guide-drop));
+  transform-origin: 75% 120%;
+}
+
+/* Cross-fade while useBubblePlacement moves it. */
+.guide-stage .animatic-bubble[data-moving="true"] {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.guide-stage .animatic-bubble__text {
+  position: relative;
+  z-index: 1;
+}
+
+.guide-stage .animatic-bubble::after {
+  content: none;
+}
+
+/* Tail: a rotated square whose ringed corner points at his mouth (right and a little down). */
+.guide-stage .animatic-bubble::before {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: calc(50% - 6px);
+  width: 14px;
+  height: 14px;
+  border: 0;
+  background: #fff;
+  box-shadow: 2px -2px 0 0 #c9d6e8;
+  transform: rotate(68deg) skew(12deg, 12deg);
+  z-index: 0;
+}
+
+.guide-stage[data-pose="low"] .animatic-bubble::before {
+  transform: rotate(78deg) skew(12deg, 12deg);
+}
+
+/* Over his head: tail on the bottom edge, pointing down at him. */
+.guide-stage[data-bubble="above"] .animatic-bubble::before {
+  right: 20%;
+  top: auto;
+  bottom: -6px;
+  box-shadow: 2px 2px 0 0 #c9d6e8;
+  transform: rotate(45deg) skew(10deg, 10deg);
+}
+
+.guide-stage .animatic-link {
+  color: #1a73e8;
+}
+
+.guide-stage .animatic-link > span:first-child {
+  background: none;
+}
+
+.guide-stage .animatic-link:hover > span:first-child {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+.guide-stage .animatic-bubble__close {
+  top: -0.55em;
+  right: -0.35em;
+  display: grid;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  padding: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px #c9d6e8;
+  color: #64748b;
+  font-size: 0.8em;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.guide-stage .animatic-bubble:hover .animatic-bubble__close,
+.guide-stage .animatic-bubble:focus-within .animatic-bubble__close {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .guide-stage .animatic-bubble__close {
+    opacity: 0.85;
+  }
+}
+
+/* Once he is out, the crack lines settle into the background. */
+.guide-stage .animatic-screen-break g[fill="none"] {
+  transition: opacity 0.9s ease;
+}
+
+.guide-stage:not([data-guide-state="Hidden"]):not([data-guide-state="BreakingScreen"]):not([data-guide-state="Emerging"])
+  .animatic-screen-break
+  g[fill="none"] {
+  opacity: 0.4;
+}

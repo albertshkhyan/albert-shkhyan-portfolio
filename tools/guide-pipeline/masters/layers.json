@@ -1,0 +1,152 @@
+{
+ "origin": [
+  636,
+  90
+ ],
+ "size": [
+  400,
+  560
+ ],
+ "layers": {
+  "torso": {
+   "file": "torso.png",
+   "x": 52,
+   "y": 1,
+   "w": 348,
+   "h": 556
+  },
+  "sleeve": {
+   "file": "sleeve.png",
+   "x": 54,
+   "y": 260,
+   "w": 95,
+   "h": 101
+  },
+  "forearm": {
+   "file": "forearm.png",
+   "x": 61,
+   "y": 336,
+   "w": 88,
+   "h": 211
+  },
+  "head": {
+   "file": "head.png",
+   "x": 81,
+   "y": 3,
+   "w": 319,
+   "h": 310
+  },
+  "hair": {
+   "file": "hair.png",
+   "x": 81,
+   "y": 3,
+   "w": 319,
+   "h": 233
+  },
+  "eye_r": {
+   "file": "eye_r.png",
+   "x": 159,
+   "y": 163,
+   "w": 74,
+   "h": 55
+  },
+  "pupil_r": {
+   "file": "pupil_r.png",
+   "x": 176,
+   "y": 175,
+   "w": 35,
+   "h": 37
+  },
+  "eye_l": {
+   "file": "eye_l.png",
+   "x": 254,
+   "y": 196,
+   "w": 57,
+   "h": 42
+  },
+  "pupil_l": {
+   "file": "pupil_l.png",
+   "x": 259,
+   "y": 199,
+   "w": 34,
+   "h": 35
+  },
+  "brow_r": {
+   "file": "brow_r.png",
+   "x": 175,
+   "y": 135,
+   "w": 54,
+   "h": 26
+  },
+  "brow_l": {
+   "file": "brow_l.png",
+   "x": 272,
+   "y": 168,
+   "w": 37,
+   "h": 18
+  },
+  "mouth_smile": {
+   "file": "mouth_smile.png",
+   "x": 174,
+   "y": 228,
+   "w": 87,
+   "h": 65
+  },
+  "mouth_open": {
+   "file": "mouth_open.png",
+   "x": 172,
+   "y": 222,
+   "w": 92,
+   "h": 83
+  },
+  "mouth_AI": {
+   "file": "mouth_AI.png",
+   "x": 174,
+   "y": 232,
+   "w": 87,
+   "h": 53
+  },
+  "mouth_E": {
+   "file": "mouth_E.png",
+   "x": 172,
+   "y": 238,
+   "w": 90,
+   "h": 36
+  },
+  "mouth_O": {
+   "file": "mouth_O.png",
+   "x": 192,
+   "y": 229,
+   "w": 50,
+   "h": 62
+  },
+  "mouth_U": {
+   "file": "mouth_U.png",
+   "x": 196,
+   "y": 237,
+   "w": 44,
+   "h": 40
+  },
+  "mouth_smile_closed": {
+   "file": "mouth_smile_closed.png",
+   "x": 174,
+   "y": 228,
+   "w": 87,
+   "h": 65
+  },
+  "mouth_rest": {
+   "file": "mouth_rest.png",
+   "x": 174,
+   "y": 228,
+   "w": 87,
+   "h": 65
+  },
+  "mouth_MBP": {
+   "file": "mouth_MBP.png",
+   "x": 174,
+   "y": 228,
+   "w": 87,
+   "h": 65
+  }
+ }
+}

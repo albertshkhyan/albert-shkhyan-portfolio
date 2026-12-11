@@ -1,0 +1,318 @@
+{
+ "characterId": "albert-guide",
+ "name": "Albert",
+ "width": 400,
+ "height": 560,
+ "provenance": {
+  "source": "public/images/ui-guide-character-click-here.png",
+  "cut": "tools/guide-pipeline/scripts (cut.py, cleanup_layers.py, closed_mouth.py)"
+ },
+ "bones": [
+  {
+   "id": "root",
+   "parent": null,
+   "pivot": [
+    250,
+    470
+   ]
+  },
+  {
+   "id": "torso",
+   "parent": "root",
+   "pivot": [
+    264,
+    430
+   ],
+   "minRotation": -8,
+   "maxRotation": 8
+  },
+  {
+   "id": "neck",
+   "parent": "torso",
+   "pivot": [
+    212,
+    322
+   ],
+   "minRotation": -10,
+   "maxRotation": 10
+  },
+  {
+   "id": "head",
+   "parent": "neck",
+   "pivot": [
+    214,
+    308
+   ],
+   "tip": [
+    234,
+    20
+   ],
+   "minRotation": -16,
+   "maxRotation": 16
+  },
+  {
+   "id": "hair",
+   "parent": "head",
+   "pivot": [
+    239,
+    145
+   ],
+   "minRotation": -8,
+   "maxRotation": 8
+  },
+  {
+   "id": "eye_r",
+   "parent": "head",
+   "pivot": [
+    196,
+    191
+   ]
+  },
+  {
+   "id": "eye_l",
+   "parent": "head",
+   "pivot": [
+    281,
+    216
+   ]
+  },
+  {
+   "id": "pupil_r",
+   "parent": "eye_r",
+   "pivot": [
+    193,
+    193
+   ]
+  },
+  {
+   "id": "pupil_l",
+   "parent": "eye_l",
+   "pivot": [
+    275,
+    216
+   ]
+  },
+  {
+   "id": "brow_r",
+   "parent": "head",
+   "pivot": [
+    202,
+    148
+   ]
+  },
+  {
+   "id": "brow_l",
+   "parent": "head",
+   "pivot": [
+    289,
+    175
+   ]
+  },
+  {
+   "id": "upper_arm_r",
+   "parent": "torso",
+   "pivot": [
+    102,
+    292
+   ],
+   "minRotation": -25,
+   "maxRotation": 25
+  },
+  {
+   "id": "forearm_r",
+   "parent": "upper_arm_r",
+   "pivot": [
+    101,
+    342
+   ],
+   "minRotation": -30,
+   "maxRotation": 30
+  },
+  {
+   "id": "hand_r",
+   "parent": "forearm_r",
+   "pivot": [
+    104,
+    430
+   ],
+   "tip": [
+    116,
+    544
+   ]
+  },
+  {
+   "id": "upper_arm_l",
+   "parent": "torso",
+   "pivot": [
+    324,
+    310
+   ]
+  },
+  {
+   "id": "forearm_l",
+   "parent": "upper_arm_l",
+   "pivot": [
+    344,
+    360
+   ]
+  },
+  {
+   "id": "hand_l",
+   "parent": "forearm_l",
+   "pivot": [
+    354,
+    410
+   ],
+   "tip": [
+    359,
+    430
+   ]
+  }
+ ],
+ "slots": [
+  {
+   "slot": "torso",
+   "layer": "torso",
+   "bone": "torso",
+   "z": 0
+  },
+  {
+   "slot": "forearm_r",
+   "layer": "forearm",
+   "bone": "forearm_r",
+   "z": 1
+  },
+  {
+   "slot": "sleeve_r",
+   "layer": "sleeve",
+   "bone": "upper_arm_r",
+   "z": 2
+  },
+  {
+   "slot": "head",
+   "layer": "head",
+   "bone": "head",
+   "z": 3
+  },
+  {
+   "slot": "eye_r",
+   "layer": "eye_r",
+   "bone": "eye_r",
+   "z": 4
+  },
+  {
+   "slot": "pupil_r",
+   "layer": "pupil_r",
+   "bone": "pupil_r",
+   "z": 5
+  },
+  {
+   "slot": "eye_l",
+   "layer": "eye_l",
+   "bone": "eye_l",
+   "z": 6
+  },
+  {
+   "slot": "pupil_l",
+   "layer": "pupil_l",
+   "bone": "pupil_l",
+   "z": 7
+  },
+  {
+   "slot": "brow_r",
+   "layer": "brow_r",
+   "bone": "brow_r",
+   "z": 8
+  },
+  {
+   "slot": "brow_l",
+   "layer": "brow_l",
+   "bone": "brow_l",
+   "z": 9
+  },
+  {
+   "slot": "mouth",
+   "layer": "mouth_smile_closed",
+   "bone": "head",
+   "z": 10,
+   "attachment": "smile",
+   "isDefault": true
+  },
+  {
+   "slot": "mouth",
+   "layer": "mouth_smile",
+   "bone": "head",
+   "z": 10,
+   "attachment": "grin"
+  },
+  {
+   "slot": "mouth",
+   "layer": "mouth_open",
+   "bone": "head",
+   "z": 10,
+   "attachment": "open"
+  },
+  {
+   "slot": "mouth",
+   "layer": "mouth_rest",
+   "bone": "head",
+   "z": 10,
+   "attachment": "rest"
+  },
+  {
+   "slot": "mouth",
+   "layer": "mouth_MBP",
+   "bone": "head",
+   "z": 10,
+   "attachment": "MBP"
+  },
+  {
+   "slot": "mouth",
+   "layer": "mouth_AI",
+   "bone": "head",
+   "z": 10,
+   "attachment": "AI"
+  },
+  {
+   "slot": "mouth",
+   "layer": "mouth_E",
+   "bone": "head",
+   "z": 10,
+   "attachment": "E"
+  },
+  {
+   "slot": "mouth",
+   "layer": "mouth_E",
+   "bone": "head",
+   "z": 10,
+   "attachment": "FV"
+  },
+  {
+   "slot": "mouth",
+   "layer": "mouth_AI",
+   "bone": "head",
+   "z": 10,
+   "attachment": "L"
+  },
+  {
+   "slot": "mouth",
+   "layer": "mouth_O",
+   "bone": "head",
+   "z": 10,
+   "attachment": "O"
+  },
+  {
+   "slot": "mouth",
+   "layer": "mouth_U",
+   "bone": "head",
+   "z": 10,
+   "attachment": "U"
+  },
+  {
+   "slot": "hair",
+   "layer": "hair",
+   "bone": "hair",
+   "z": 11
+  }
+ ]
+}

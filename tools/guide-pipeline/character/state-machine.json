@@ -1,0 +1,793 @@
+{
+ "format": "animatic.state-machine/1",
+ "id": "guide",
+ "initial": "Hidden",
+ "context": {},
+ "stage": {
+  "width": 760,
+  "height": 600,
+  "character": {
+   "x": 390,
+   "y": 10,
+   "scale": 1
+  },
+  "hole": {
+   "center": [
+    605,
+    480
+   ],
+   "holeRadius": 180,
+   "crackRadius": 300,
+   "seed": 7,
+   "rays": 12,
+   "aspect": 0.8
+  },
+  "clipAboveY": 450,
+  "bubble": {
+   "x": 0,
+   "y": 70,
+   "width": 430
+  }
+ },
+ "dialogue": [
+  {
+   "id": "cta",
+   "text": "Curious? Click here!",
+   "links": [
+    {
+     "id": "cta",
+     "text": "Click here!"
+    }
+   ],
+   "waitForInteraction": true
+  },
+  {
+   "id": "explore",
+   "text": "Let\u2019s explore!",
+   "duration": 900
+  },
+  {
+   "id": "cta_experience",
+   "text": "Like my work? Peek here!",
+   "links": [
+    {
+     "id": "cta",
+     "text": "Peek here!"
+    }
+   ],
+   "waitForInteraction": true
+  },
+  {
+   "id": "cta_projects",
+   "text": "Want 3D? Click here!",
+   "links": [
+    {
+     "id": "cta",
+     "text": "Click here!"
+    }
+   ],
+   "waitForInteraction": true
+  },
+  {
+   "id": "cta_skills",
+   "text": "Three.js fan? Click here!",
+   "links": [
+    {
+     "id": "cta",
+     "text": "Click here!"
+    }
+   ],
+   "waitForInteraction": true
+  },
+  {
+   "id": "cta_end",
+   "text": "Still curious? Click here!",
+   "links": [
+    {
+     "id": "cta",
+     "text": "Click here!"
+    }
+   ],
+   "waitForInteraction": true
+  },
+  {
+   "id": "welcome",
+   "text": "Hey, welcome back!",
+   "duration": 1500
+  }
+ ],
+ "states": {
+  "Hidden": {
+   "visible": false,
+   "clip": null,
+   "additive": null,
+   "dialogue": "clear",
+   "transitions": [
+    {
+     "event": "ON_TIMEOUT",
+     "after": 1200,
+     "target": "BreakingScreen"
+    }
+   ]
+  },
+  "BreakingScreen": {
+   "visible": false,
+   "effect": "screenBreak",
+   "interruptible": false,
+   "transitions": [
+    {
+     "event": "ON_EFFECT_END",
+     "target": "Emerging"
+    }
+   ]
+  },
+  "Emerging": {
+   "visible": true,
+   "clip": "Emerge",
+   "expression": "surprised",
+   "interruptible": false,
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Pointing"
+    }
+   ]
+  },
+  "Pointing": {
+   "clip": "Tap",
+   "additive": "AimFab",
+   "mix": 0.4,
+   "expression": "happy",
+   "dialogue": "cta",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Waiting"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Hyped"
+    },
+    {
+     "event": "FAB_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_LINK",
+     "link": "cta",
+     "target": "Celebrating"
+    },
+    {
+     "event": "CTX_EXPERIENCE",
+     "target": "Say_experience"
+    },
+    {
+     "event": "CTX_PROJECTS",
+     "target": "Say_projects"
+    },
+    {
+     "event": "CTX_SKILLS",
+     "target": "Say_skills"
+    },
+    {
+     "event": "CTX_END",
+     "target": "Say_end"
+    }
+   ]
+  },
+  "Waiting": {
+   "clip": null,
+   "expression": "happy",
+   "transitions": [
+    {
+     "event": "ON_TIMEOUT",
+     "after": 8000,
+     "target": "Nudging"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Hyped"
+    },
+    {
+     "event": "FAB_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_LINK",
+     "link": "cta",
+     "target": "Celebrating"
+    },
+    {
+     "event": "CTX_EXPERIENCE",
+     "target": "Say_experience"
+    },
+    {
+     "event": "CTX_PROJECTS",
+     "target": "Say_projects"
+    },
+    {
+     "event": "CTX_SKILLS",
+     "target": "Say_skills"
+    },
+    {
+     "event": "CTX_END",
+     "target": "Say_end"
+    }
+   ]
+  },
+  "Nudging": {
+   "clip": "Tap",
+   "expression": "curious",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "WaitingMore"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Hyped"
+    },
+    {
+     "event": "FAB_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_LINK",
+     "link": "cta",
+     "target": "Celebrating"
+    },
+    {
+     "event": "CTX_EXPERIENCE",
+     "target": "Say_experience"
+    },
+    {
+     "event": "CTX_PROJECTS",
+     "target": "Say_projects"
+    },
+    {
+     "event": "CTX_SKILLS",
+     "target": "Say_skills"
+    },
+    {
+     "event": "CTX_END",
+     "target": "Say_end"
+    }
+   ]
+  },
+  "WaitingMore": {
+   "clip": null,
+   "expression": "happy",
+   "transitions": [
+    {
+     "event": "ON_TIMEOUT",
+     "after": 10000,
+     "target": "BeingPlayful"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Hyped"
+    },
+    {
+     "event": "FAB_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_LINK",
+     "link": "cta",
+     "target": "Celebrating"
+    },
+    {
+     "event": "CTX_EXPERIENCE",
+     "target": "Say_experience"
+    },
+    {
+     "event": "CTX_PROJECTS",
+     "target": "Say_projects"
+    },
+    {
+     "event": "CTX_SKILLS",
+     "target": "Say_skills"
+    },
+    {
+     "event": "CTX_END",
+     "target": "Say_end"
+    }
+   ]
+  },
+  "BeingPlayful": {
+   "clip": "Playful",
+   "expression": "excited",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "WaitingLast"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Hyped"
+    },
+    {
+     "event": "FAB_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_LINK",
+     "link": "cta",
+     "target": "Celebrating"
+    },
+    {
+     "event": "CTX_EXPERIENCE",
+     "target": "Say_experience"
+    },
+    {
+     "event": "CTX_PROJECTS",
+     "target": "Say_projects"
+    },
+    {
+     "event": "CTX_SKILLS",
+     "target": "Say_skills"
+    },
+    {
+     "event": "CTX_END",
+     "target": "Say_end"
+    }
+   ]
+  },
+  "Hyped": {
+   "clip": "Hyped",
+   "mix": 0.2,
+   "expression": "excited",
+   "transitions": [
+    {
+     "event": "FAB_LEAVE",
+     "target": "Waiting"
+    },
+    {
+     "event": "FAB_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_LINK",
+     "link": "cta",
+     "target": "Celebrating"
+    }
+   ]
+  },
+  "Celebrating": {
+   "clip": "Celebrate",
+   "additive": null,
+   "mix": 0.2,
+   "expression": "joy",
+   "dialogue": "explore",
+   "emit": [
+    "guide:celebrate"
+   ],
+   "interruptible": false,
+   "transitions": [
+    {
+     "event": "ON_DIALOGUE_END",
+     "target": "Leaving"
+    }
+   ]
+  },
+  "Leaving": {
+   "clip": "Leave",
+   "hold": true,
+   "dialogue": "clear",
+   "expression": "beaming",
+   "interruptible": false,
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Gone"
+    }
+   ]
+  },
+  "Gone": {
+   "visible": false,
+   "clip": null,
+   "additive": null,
+   "emit": [
+    "guide:gone"
+   ],
+   "transitions": []
+  },
+  "Say_experience": {
+   "clip": "Tap",
+   "expression": "curious",
+   "dialogue": "cta_experience",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Waiting"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Hyped"
+    },
+    {
+     "event": "FAB_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_LINK",
+     "link": "cta",
+     "target": "Celebrating"
+    },
+    {
+     "event": "CTX_PROJECTS",
+     "target": "Say_projects"
+    },
+    {
+     "event": "CTX_SKILLS",
+     "target": "Say_skills"
+    },
+    {
+     "event": "CTX_END",
+     "target": "Say_end"
+    }
+   ]
+  },
+  "Say_projects": {
+   "clip": "Tap",
+   "expression": "curious",
+   "dialogue": "cta_projects",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Waiting"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Hyped"
+    },
+    {
+     "event": "FAB_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_LINK",
+     "link": "cta",
+     "target": "Celebrating"
+    },
+    {
+     "event": "CTX_EXPERIENCE",
+     "target": "Say_experience"
+    },
+    {
+     "event": "CTX_SKILLS",
+     "target": "Say_skills"
+    },
+    {
+     "event": "CTX_END",
+     "target": "Say_end"
+    }
+   ]
+  },
+  "Say_skills": {
+   "clip": "Tap",
+   "expression": "curious",
+   "dialogue": "cta_skills",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Waiting"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Hyped"
+    },
+    {
+     "event": "FAB_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_LINK",
+     "link": "cta",
+     "target": "Celebrating"
+    },
+    {
+     "event": "CTX_EXPERIENCE",
+     "target": "Say_experience"
+    },
+    {
+     "event": "CTX_PROJECTS",
+     "target": "Say_projects"
+    },
+    {
+     "event": "CTX_END",
+     "target": "Say_end"
+    }
+   ]
+  },
+  "Say_end": {
+   "clip": "Tap",
+   "expression": "curious",
+   "dialogue": "cta_end",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Waiting"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Hyped"
+    },
+    {
+     "event": "FAB_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_LINK",
+     "link": "cta",
+     "target": "Celebrating"
+    },
+    {
+     "event": "CTX_EXPERIENCE",
+     "target": "Say_experience"
+    },
+    {
+     "event": "CTX_PROJECTS",
+     "target": "Say_projects"
+    },
+    {
+     "event": "CTX_SKILLS",
+     "target": "Say_skills"
+    }
+   ]
+  },
+  "PeekHidden": {
+   "visible": false,
+   "clip": null,
+   "additive": null,
+   "dialogue": "clear",
+   "transitions": [
+    {
+     "event": "ON_TIMEOUT",
+     "after": 1500,
+     "target": "PeekBreak"
+    }
+   ]
+  },
+  "PeekBreak": {
+   "visible": false,
+   "effect": "screenBreak",
+   "interruptible": false,
+   "transitions": [
+    {
+     "event": "ON_EFFECT_END",
+     "target": "Peeking"
+    }
+   ]
+  },
+  "Peeking": {
+   "visible": true,
+   "clip": "Peek",
+   "hold": true,
+   "expression": "curious",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "PeekGreeting"
+    },
+    {
+     "event": "FAB_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_LINK",
+     "link": "cta",
+     "target": "Celebrating"
+    }
+   ]
+  },
+  "PeekGreeting": {
+   "expression": "beaming",
+   "dialogue": "welcome",
+   "transitions": [
+    {
+     "event": "ON_DIALOGUE_END",
+     "target": "Ducking"
+    },
+    {
+     "event": "FAB_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_LINK",
+     "link": "cta",
+     "target": "Celebrating"
+    }
+   ]
+  },
+  "Ducking": {
+   "clip": "Duck",
+   "hold": true,
+   "dialogue": "clear",
+   "expression": "beaming",
+   "interruptible": false,
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Gone"
+    }
+   ]
+  },
+  "WaitingLast": {
+   "clip": null,
+   "expression": "happy",
+   "transitions": [
+    {
+     "event": "ON_TIMEOUT",
+     "after": 10000,
+     "target": "Settling"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Hyped"
+    },
+    {
+     "event": "FAB_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_LINK",
+     "link": "cta",
+     "target": "Celebrating"
+    },
+    {
+     "event": "CTX_EXPERIENCE",
+     "target": "Say_experience"
+    },
+    {
+     "event": "CTX_PROJECTS",
+     "target": "Say_projects"
+    },
+    {
+     "event": "CTX_SKILLS",
+     "target": "Say_skills"
+    },
+    {
+     "event": "CTX_END",
+     "target": "Say_end"
+    }
+   ]
+  },
+  "Settling": {
+   "clip": "Settle",
+   "hold": true,
+   "dialogue": "clear",
+   "expression": "calm",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Resting"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Rising"
+    },
+    {
+     "event": "WAKE",
+     "target": "Rising"
+    },
+    {
+     "event": "FAB_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_LINK",
+     "link": "cta",
+     "target": "Celebrating"
+    }
+   ]
+  },
+  "Resting": {
+   "expression": "calm",
+   "transitions": [
+    {
+     "event": "FAB_HOVER",
+     "target": "Rising"
+    },
+    {
+     "event": "WAKE",
+     "target": "Rising"
+    },
+    {
+     "event": "FAB_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Celebrating"
+    },
+    {
+     "event": "ON_LINK",
+     "link": "cta",
+     "target": "Celebrating"
+    }
+   ]
+  },
+  "Rising": {
+   "clip": "Rise",
+   "expression": "happy",
+   "interruptible": false,
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Pointing"
+    }
+   ]
+  }
+ },
+ "global": [
+  {
+   "event": "ON_DISMISS",
+   "target": "Leaving"
+  },
+  {
+   "event": "REPLAY",
+   "target": "Hidden"
+  },
+  {
+   "event": "REPLAY_PEEK",
+   "target": "PeekHidden"
+  }
+ ]
+}

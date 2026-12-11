@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Playwright
+test-results
+playwright-report
+blob-report
+
+# Guide asset pipeline (tools/guide-pipeline)
+tools/guide-pipeline/.venv
+__pycache__

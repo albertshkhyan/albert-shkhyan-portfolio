@@ -1,0 +1,13 @@
+diff -ru packages/core/src/skeleton.ts /Users/albert/albert-shkhyan-portfolio/tools/guide-pipeline/runtime/src/core/skeleton.ts
+--- packages/core/src/skeleton.ts	2026-12-12 02:13:36
++++ /Users/albert/albert-shkhyan-portfolio/tools/guide-pipeline/runtime/src/core/skeleton.ts	2026-12-12 03:32:11
+@@ -67,7 +67,8 @@
+         translate(b.pivot[0] - px + channel(pose, b.id, 'x'), b.pivot[1] - py + channel(pose, b.id, 'y')),
+         rotate(channel(pose, b.id, 'rotation')),
+       ),
+-      scale(channel(pose, b.id, 'scaleX'), channel(pose, b.id, 'scaleY')),
++      // Additive layers (blink over a wink) can push scale below zero, which would mirror the part.
++      scale(Math.max(0.02, channel(pose, b.id, 'scaleX')), Math.max(0.02, channel(pose, b.id, 'scaleY'))),
+     );
+     const parentWorld = b.parent === null ? root : world.get(b.parent)!;
+     world.set(b.id, multiply(parentWorld, local));

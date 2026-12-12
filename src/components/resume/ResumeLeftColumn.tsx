@@ -31,7 +31,7 @@ export function ResumeLeftColumn() {
 
   return (
     <motion.div
-      className="flex flex-col gap-spacing-section"
+      className="flex flex-col gap-6"
       initial="hidden"
       animate="visible"
       variants={variants}

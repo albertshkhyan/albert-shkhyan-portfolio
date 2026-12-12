@@ -24,7 +24,7 @@ function ExperienceLayout({ entry }: { entry: DatedEntryData }) {
           className={`mb-3 h-12 w-auto object-contain ${title !== 'Mementix' ? 'dark:brightness-0 dark:invert' : ''}`}
         />
       )}
-      <h3 className="text-heading-lg font-bold text-heading">
+      <h3 className="font-display text-heading-lg font-bold tracking-[-0.01em] text-heading">
         {titleHref ? (
           <a
             href={titleHref}
@@ -56,18 +56,18 @@ function ExperienceLayout({ entry }: { entry: DatedEntryData }) {
           )}
         </p>
       )}
-      <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-caption text-muted">
-        <span className="inline-flex items-baseline gap-1.5">
+      <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs text-muted">
+        <span className="li-host inline-flex items-center gap-1.5">
           <IconCalendar />
           {date}
         </span>
-        <span className="inline-flex items-baseline gap-1.5">
+        <span className="li-host inline-flex items-center gap-1.5">
           <IconLocation />
           {location}
         </span>
       </div>
       {bullets && (
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-body">
+        <ul className="log-list mt-3 space-y-1.5 text-body">
           {bullets.map((b, i) => (
             <li key={i}>{b}</li>
           ))}

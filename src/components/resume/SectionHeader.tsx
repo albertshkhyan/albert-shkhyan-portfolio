@@ -3,14 +3,17 @@ type SectionHeaderProps = {
   rightContent?: React.ReactNode;
 };
 
+/** Section title with a prompt mark and a dashed rule, in the build-log style. */
 export function SectionHeader({ title, rightContent }: SectionHeaderProps) {
   return (
-    <header className="mb-spacing-section-tight flex flex-wrap items-center justify-between gap-3">
-      <h2 className="text-heading font-bold uppercase tracking-wide text-heading">
+    <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      {/* The ">" mark is CSS (.prompt-title) so the heading text stays just the title: the guide's
+          useSectionContext and the e2e tests read it. */}
+      <h2 className="prompt-title font-display text-[1.375rem] font-bold leading-tight tracking-[-0.01em] text-heading">
         {title}
       </h2>
       {rightContent}
-      <div className="mt-2 h-[var(--border-width-underline)] w-full bg-heading basis-full" />
+      <div className="basis-full border-t-[1.5px] border-dashed border-border-strong" aria-hidden />
     </header>
   );
 }

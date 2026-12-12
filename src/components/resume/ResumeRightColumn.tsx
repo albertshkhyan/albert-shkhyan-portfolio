@@ -38,7 +38,7 @@ export function ResumeRightColumn() {
 
   return (
     <motion.div
-      className="flex flex-col gap-spacing-section"
+      className="flex flex-col gap-6"
       initial="hidden"
       animate="visible"
       variants={variants}
@@ -48,7 +48,7 @@ export function ResumeRightColumn() {
       {languages.length > 0 && (
         <section className="pb-6">
           <SectionHeader title="Languages" />
-          <div className="mt-spacing-section-tight flex flex-wrap gap-x-6 gap-y-4">
+          <div className="flex flex-wrap gap-x-6 gap-y-4">
             {languages.map((lang, i) => (
               <ProficiencyIndicator key={i} language={lang} />
             ))}
@@ -58,7 +58,7 @@ export function ResumeRightColumn() {
 
       <section className="pb-6">
         <SectionHeader title="Find me online" />
-        <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2">
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
           {social.map((item, i) => {
             const Icon = socialIconMap[item.icon];
             return (
@@ -79,7 +79,7 @@ export function ResumeRightColumn() {
 
       <section className="pb-6">
         <SectionHeader title="Key Achievements" />
-        <div className="mt-10">
+        <div>
           {achievements.map((a, i) => (
             <div key={i}>
               {i > 0 && <Divider />}

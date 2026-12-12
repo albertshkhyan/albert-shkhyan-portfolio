@@ -46,7 +46,7 @@ export function ProjectCard({ entry, onOpenDemo }: ProjectCardProps) {
       <div className="flex gap-4">
         {logo && (
           <div
-            className="flex shrink-0 items-center justify-center overflow-hidden rounded border border-border bg-surface-subtle"
+            className="flex shrink-0 items-center justify-center overflow-hidden rounded-lg border-[1.5px] border-border bg-surface-subtle p-1"
             style={{ width: LOGO_BOX_SIZE, height: LOGO_BOX_SIZE }}
             aria-hidden
           >
@@ -61,13 +61,13 @@ export function ProjectCard({ entry, onOpenDemo }: ProjectCardProps) {
         )}
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h3 className="text-heading-lg font-bold text-heading">
+            <h3 className="font-display text-heading-lg font-bold tracking-[-0.01em] text-heading">
               {titleHref ? (
                 <a
                   href={titleHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-heading no-underline hover:text-muted"
+                  className="li-host inline-flex items-center gap-1.5 text-heading no-underline hover:text-primary"
                 >
                   {title}
                   <IconExternalLink />
@@ -76,7 +76,7 @@ export function ProjectCard({ entry, onOpenDemo }: ProjectCardProps) {
                 title
               )}
             </h3>
-            <span className="text-caption text-muted">
+            <span className="font-mono text-xs text-muted">
               {date} {location !== '—' ? `• ${location}` : ''}
             </span>
           </div>
@@ -86,8 +86,11 @@ export function ProjectCard({ entry, onOpenDemo }: ProjectCardProps) {
               {badges.map((b) => (
                 <span
                   key={b}
-                  className="rounded-full bg-surface-subtle px-2 py-0.5 text-xs font-medium uppercase tracking-wide text-muted ring-1 ring-border"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[0.6875rem] font-medium uppercase tracking-wider text-muted"
                 >
+                  {b === 'live' && (
+                    <span className="live-dot size-1.5 rounded-full bg-accent" aria-hidden />
+                  )}
                   {BADGE_LABELS[b]}
                 </span>
               ))}
@@ -95,7 +98,7 @@ export function ProjectCard({ entry, onOpenDemo }: ProjectCardProps) {
           )}
 
           {tags && tags.length > 0 && (
-            <p className="mt-2 text-xs text-muted">
+            <p className="mt-2 font-mono text-xs text-muted">
               {tags.join(' • ')}
             </p>
           )}
@@ -108,7 +111,7 @@ export function ProjectCard({ entry, onOpenDemo }: ProjectCardProps) {
               <p className="text-body leading-relaxed">{description}</p>
             )}
             {bullets && bullets.length > 0 && (
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-body leading-relaxed">
+              <ul className="log-list mt-2 space-y-1.5 text-body leading-relaxed">
                 {bullets.map((b, i) => (
                   <li key={i}>{b}</li>
                 ))}
@@ -121,10 +124,10 @@ export function ProjectCard({ entry, onOpenDemo }: ProjectCardProps) {
               <button
                 type="button"
                 onClick={() => onOpenDemo(title, demoVideo)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-1.5 text-caption font-medium text-heading no-underline transition-colors hover:border-border-strong hover:bg-surface-subtle"
+                className="li-host inline-flex min-h-9 items-center gap-1.5 rounded-md border-[1.5px] border-accent bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-accent no-underline transition-colors hover:bg-accent-fill hover:text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <IconPlay />
-                Demo
+                play demo
               </button>
             )}
             {actionLinks.map((link) => (
@@ -133,7 +136,7 @@ export function ProjectCard({ entry, onOpenDemo }: ProjectCardProps) {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-1.5 text-caption font-medium text-primary no-underline transition-colors hover:border-primary hover:bg-surface-subtle"
+                className="li-host inline-flex min-h-9 items-center gap-1.5 rounded-md border-[1.5px] border-border bg-surface px-3 py-1.5 font-mono text-xs font-medium text-primary no-underline transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <IconExternalLink />
                 {link.label}
@@ -144,7 +147,7 @@ export function ProjectCard({ entry, onOpenDemo }: ProjectCardProps) {
                 href={entry.extra!.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-1.5 text-caption font-medium text-primary no-underline transition-colors hover:border-primary hover:bg-surface-subtle"
+                className="li-host inline-flex min-h-9 items-center gap-1.5 rounded-md border-[1.5px] border-border bg-surface px-3 py-1.5 font-mono text-xs font-medium text-primary no-underline transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <IconExternalLink />
                 {entry.extra!.label}

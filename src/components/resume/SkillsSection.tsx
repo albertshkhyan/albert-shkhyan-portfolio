@@ -14,7 +14,7 @@ export function SkillsSection() {
           <div key={i} role="group" aria-labelledby={`skills-category-${i}`}>
             <h4
               id={`skills-category-${i}`}
-              className="mb-2 text-caption font-semibold uppercase tracking-wide text-muted"
+              className="mb-2 font-mono text-xs uppercase tracking-wider text-muted"
             >
               {group.category}
             </h4>
@@ -24,7 +24,7 @@ export function SkillsSection() {
                 const href = typeof item === 'string' ? undefined : item.href;
                 // Plain chips; only real links get the link colour and underline.
                 const className =
-                  'inline-block rounded-md bg-surface-subtle px-2 py-0.5 text-body font-medium text-heading';
+                  'inline-block rounded-md border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[0.8125rem] text-heading transition-colors hover:border-accent';
                 return (
                   <li key={j}>
                     {href ? (

@@ -1,0 +1,290 @@
+/* Living icons (LiveIcons.tsx).
+   1. Plot: every stroke with class .p is drawn with a stepped pen once the icon is in view
+      (data-plotted, set by the shared IntersectionObserver). --li-d = wait before the icon,
+      --i = stroke order inside it.
+   2. Hover: an ancestor with class .li-host, hovered or keyboard-focused, makes the icon act out
+      its meaning. Only transform / opacity / dash offset animate. */
+
+.li {
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.li * {
+  transform-box: view-box;
+}
+
+.li .p {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+.li:not([data-plotted]) .p,
+.li:not([data-plotted]) .ping {
+  opacity: 0;
+}
+
+.li[data-plotted] .p {
+  animation: li-plot 0.56s steps(10, end) both;
+  animation-delay: calc(var(--li-d, 0ms) + var(--i, 0) * 110ms);
+}
+
+@keyframes li-plot {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Hover-only marks start hidden. */
+.li .wave,
+.li .trail,
+.li .star,
+.li .scan,
+.li .ring {
+  opacity: 0;
+}
+
+/* ----- phone: rings ----- */
+.li-phone .body {
+  transform-origin: 12px 12px;
+}
+.li-host:is(:hover, :focus-visible) .li-phone .body {
+  animation: li-ring 0.45s ease-in-out 2;
+}
+.li-host:is(:hover, :focus-visible) .li-phone .wave {
+  animation: li-blink 0.45s steps(2, jump-none) 2;
+}
+@keyframes li-ring {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-14deg); }
+  40% { transform: rotate(12deg); }
+  60% { transform: rotate(-9deg); }
+  80% { transform: rotate(6deg); }
+}
+@keyframes li-blink {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ----- mail: sent (slides out to the right, a fresh one slides in, speed lines flash) ----- */
+.li-host:is(:hover, :focus-visible) .li-mail .env {
+  animation: li-send 0.7s cubic-bezier(0.5, 0, 0.3, 1);
+}
+.li-host:is(:hover, :focus-visible) .li-mail .trail {
+  animation: li-trail 0.7s steps(1, end);
+}
+.li .trail {
+  opacity: 0;
+}
+@keyframes li-send {
+  0% { transform: translateX(0); opacity: 1; }
+  40% { transform: translateX(9px); opacity: 0; }
+  41% { transform: translateX(-7px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes li-trail {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  40% { opacity: 0; }
+}
+
+/* ----- pin: hops, its shadow shrinks ----- */
+.li-pin .ground {
+  transform-origin: 12px 22.5px;
+}
+.li-host:is(:hover, :focus-visible) .li-pin .pin {
+  animation: li-hop 0.5s cubic-bezier(0.3, 0, 0.3, 1) 2;
+}
+.li-host:is(:hover, :focus-visible) .li-pin .ground {
+  animation: li-squash 0.5s cubic-bezier(0.3, 0, 0.3, 1) 2;
+}
+@keyframes li-hop {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-4px); }
+}
+@keyframes li-squash {
+  0%, 100% { transform: scaleX(1); }
+  45% { transform: scaleX(0.5); }
+}
+
+/* ----- calendar: a day gets ticked ----- */
+.li-cal .tick {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.3s steps(6, end);
+}
+.li-host:is(:hover, :focus-visible) .li-cal .tick {
+  stroke-dashoffset: 0;
+}
+
+/* ----- external link / arrow up-right: the arrow leans out ----- */
+.li-ext .arr,
+.li-aur .arr {
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.li-host:is(:hover, :focus-visible) :is(.li-ext, .li-aur) .arr {
+  transform: translate(2px, -2px);
+}
+
+/* ----- play: fills in and swells ----- */
+.li-play .tri {
+  fill: currentColor;
+  fill-opacity: 0;
+  transform-origin: 12px 12px;
+  transition: fill-opacity 0.2s, transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.li-host:is(:hover, :focus-visible) .li-play .tri {
+  fill-opacity: 1;
+  transform: scale(1.12);
+}
+
+/* ----- download: the arrow keeps dropping into the tray ----- */
+.li-host:is(:hover, :focus-visible) .li-dl .arr {
+  animation: li-drop 0.6s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+@keyframes li-drop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2.5px); }
+}
+
+/* ----- app: a notification ping ----- */
+.li-app .ping {
+  fill: var(--color-accent-fill, #c6f432);
+  stroke: var(--color-on-accent, #0d1322);
+  stroke-width: 1.25;
+  animation: li-pop 0.25s cubic-bezier(0.3, 1.8, 0.5, 1) both;
+  animation-delay: calc(var(--li-d, 0ms) + 2 * 110ms + 0.5s);
+  transform-origin: 18px 5px;
+}
+.li:not([data-plotted]) .ping {
+  animation: none;
+}
+.li-app .ring {
+  stroke: var(--color-accent, currentColor);
+  stroke-width: 1.5;
+  transform-origin: 18px 5px;
+}
+.li-host:is(:hover, :focus-visible) .li-app .ring {
+  animation: li-pulse 0.9s ease-out infinite;
+}
+@keyframes li-pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+@keyframes li-pulse {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(2.4); }
+}
+
+/* ----- realtime: signal goes out, inner then outer ----- */
+.li-host:is(:hover, :focus-visible) .li-rt .a1 {
+  animation: li-signal 0.9s steps(1, end) infinite;
+}
+.li-host:is(:hover, :focus-visible) .li-rt .a2 {
+  animation: li-signal 0.9s steps(1, end) 0.3s infinite;
+}
+@keyframes li-signal {
+  0% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* ----- layers: the stack splits ----- */
+.li-layers .top,
+.li-layers .bot {
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.li-host:is(:hover, :focus-visible) .li-layers .top {
+  transform: translateY(-2.5px);
+}
+.li-host:is(:hover, :focus-visible) .li-layers .bot {
+  transform: translateY(2px);
+}
+
+/* ----- sun: rays turn ----- */
+.li-sun .rays {
+  transform-origin: 12px 12px;
+  transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.li-host:is(:hover, :focus-visible) .li-sun .rays {
+  transform: rotate(45deg);
+}
+
+/* ----- moon: tilts, a star twinkles ----- */
+.li-moon .body {
+  transform-origin: 12px 12px;
+  transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.li-moon .star {
+  transform-origin: 18px 4.5px;
+  transition: opacity 0.2s, transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+  transform: scale(0.3);
+}
+.li-host:is(:hover, :focus-visible) .li-moon .body {
+  transform: rotate(-12deg);
+}
+.li-host:is(:hover, :focus-visible) .li-moon .star {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ----- monitor: a scan line runs down the screen ----- */
+.li-host:is(:hover, :focus-visible) .li-mon .scan {
+  animation: li-scan 0.9s steps(5, end) infinite;
+}
+@keyframes li-scan {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 1; transform: translateY(7px); }
+}
+
+/* ----- grid (more portfolios): the tiles spread ----- */
+.li-grid .s {
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.li-host:is(:hover, :focus-visible) .li-grid .s1 { transform: translate(-1.5px, -1.5px); }
+.li-host:is(:hover, :focus-visible) .li-grid .s2 { transform: translate(1.5px, -1.5px) rotate(45deg); transform-origin: 17px 7px; }
+.li-host:is(:hover, :focus-visible) .li-grid .s3 { transform: translate(-1.5px, 1.5px); }
+.li-host:is(:hover, :focus-visible) .li-grid .s4 { transform: translate(1.5px, 1.5px); }
+
+/* ----- close: turns a quarter ----- */
+.li-x .x {
+  transform-origin: 12px 12px;
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.li-host:is(:hover, :focus-visible) .li-x .x {
+  transform: rotate(90deg);
+}
+
+/* Still versions: the finished drawing, no hover acting. */
+@media (prefers-reduced-motion: reduce) {
+  .li .p,
+  .li[data-plotted] .p {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .li .ping,
+  .li:not([data-plotted]) .ping {
+    animation: none;
+    opacity: 1;
+  }
+  .li-host .li *,
+  .li-host:is(:hover, :focus-visible) .li * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .li .p {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+  .li .ping {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}

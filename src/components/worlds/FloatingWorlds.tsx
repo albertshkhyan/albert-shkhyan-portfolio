@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRightIcon } from '../icons/LiveIcons';
 import { WORLDS, type World } from './worlds';
 import { SolarArt, WarriorArt } from './WorldArt';
 import './FloatingWorlds.css';
@@ -145,7 +145,7 @@ export function FloatingWorlds({ open, id, reduceMotion, onClose, onCardFocus, o
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={world.ariaLabel}
-                    className="fw-card"
+                    className="fw-card li-host"
                     data-world={world.id}
                     data-chosen={chosen === world.id || undefined}
                     style={{ '--fw-accent': world.accent } as React.CSSProperties}
@@ -171,7 +171,7 @@ export function FloatingWorlds({ open, id, reduceMotion, onClose, onCardFocus, o
                       <span className="fw-title">{world.title}</span>
                     </span>
                     <span className="fw-go" aria-hidden>
-                      <ArrowUpRight className="size-3.5" strokeWidth={2.6} />
+                      <ArrowUpRightIcon size={14} />
                     </span>
                     <span className="fw-pop" aria-hidden />
                   </a>

@@ -10,14 +10,14 @@ export function ProficiencyIndicator({ language }: ProficiencyIndicatorProps) {
   const { name, level, filledDots } = language;
   return (
     <div className="text-body">
-      <p className="font-semibold text-heading">{name}</p>
-      <p className="text-caption text-muted">{level}</p>
-      <div className="mt-2 flex gap-1" role="img" aria-label={`${filledDots} of ${TOTAL_DOTS}`}>
+      <p className="font-display font-semibold text-heading">{name}</p>
+      <p className="font-mono text-xs text-muted">{level}</p>
+      <div className="mt-2 flex gap-[3px]" role="img" aria-label={`${filledDots} of ${TOTAL_DOTS}`}>
         {Array.from({ length: TOTAL_DOTS }, (_, i) => (
           <span
             key={i}
-            className={`h-2 w-2 rounded-full ${
-              i < filledDots ? 'bg-primary' : 'border border-border-strong bg-surface'
+            className={`h-2.5 w-3.5 rounded-[2px] ${
+              i < filledDots ? 'bg-accent' : 'border border-border-strong'
             }`}
           />
         ))}

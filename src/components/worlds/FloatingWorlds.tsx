@@ -166,7 +166,6 @@ export function FloatingWorlds({ open, id, reduceMotion, onClose, onCardFocus, o
                     onBlur={() => onCardFocus?.(null, null)}
                   >
                     {Art && <Art />}
-                    <span className="fw-shade" aria-hidden />
                     <span className="fw-text" aria-hidden>
                       <span className="fw-kicker">{world.kicker}</span>
                       <span className="fw-title">{world.title}</span>

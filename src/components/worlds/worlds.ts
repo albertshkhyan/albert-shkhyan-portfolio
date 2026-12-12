@@ -3,7 +3,7 @@ export interface World {
   title: string;
   /** Small label above the title. */
   kicker: string;
-  /** Focus ring, glow and chosen-pop colour. */
+  /** Focus ring colour. */
   accent: string;
   href: string;
   /** Screen-reader name of the card: the labels of the original menu (tests rely on them). */
@@ -15,7 +15,7 @@ export const WORLDS: readonly World[] = [
   {
     id: 'solar',
     title: 'Solar System',
-    kicker: '3D world',
+    kicker: 'React + Three.js',
     accent: '#38bdf8',
     href: 'https://albertshkhyan.github.io/3d-portfolio-solar-system-/',
     ariaLabel: 'Open 3D Solar System portfolio',
@@ -23,7 +23,7 @@ export const WORLDS: readonly World[] = [
   {
     id: 'anime',
     title: 'Anime Portfolio',
-    kicker: 'Anime world',
+    kicker: 'Solo Leveling theme',
     accent: '#a78bfa',
     href: 'https://albertshkhyan.github.io/solo-leveling-portfolio/',
     ariaLabel: 'Open anime portfolio (Solo Leveling)',

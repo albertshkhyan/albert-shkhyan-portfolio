@@ -263,7 +263,7 @@ export const projectEntries: ProjectEntry[] = [
     location: '—',
     tags: ['TypeScript'],
     description:
-      'Interactive JS learning tool — generates fill-in-the-blanks exercises from your code via AST parsing.',
+      'Interactive JS learning tool: it turns your own code into fill-in-the-blank exercises by parsing its AST.',
     bullets: ['AST-based exercise generation.', 'Interactive code editing.'],
     links: [{ type: 'github', label: 'GitHub', href: 'https://github.com/albertshkhyan/codegapper-playground' }],
   },

@@ -3,9 +3,9 @@ import { projectEntries } from './projectsData';
 
 export const resumeData: ResumeData = {
   name: 'Albert Shkhyan',
-  tagline: 'Software Engineer',
+  tagline: 'Senior Frontend & Mobile Engineer',
   about:
-    "Hi, I'm Albert — I build front-end and mobile apps with React, Next.js, and React Native, and enjoy turning ideas into fast, accessible products.",
+    "Hi, I’m Albert. I build web and mobile apps with React, Next.js and React Native, and I like them fast and accessible.",
   contact: {
     phone: '+37441979360',
     email: 'alikshkhyan@gmail.com',
@@ -13,7 +13,7 @@ export const resumeData: ResumeData = {
     location: 'Yerevan, Armenia',
   },
   summary:
-    'Senior Frontend & Mobile Engineer with 7+ years of experience building web and mobile applications with React, Next.js and React Native, backed by Node.js and NestJS on the server side. Currently the main mobile engineer at Shiftr on three production Expo apps covering dating and matchmaking, a task marketplace, and concierge gifting. Experienced in frontend architecture, payments (Stripe), real-time systems (WebSockets, Socket.IO, Ably, Twilio), and interactive graphics with Three.js and Canvas. Focused on performance, maintainable UI systems, and test coverage that lets teams ship often.',
+    'Senior Frontend & Mobile Engineer with 7+ years of experience building web and mobile applications with React, Next.js and React Native, backed by Node.js and NestJS on the server side. Currently the main mobile engineer at Shiftr on three production Expo apps covering dating and matchmaking, a task marketplace, and concierge gifting. Experienced in frontend architecture, payments (Stripe), real-time systems (WebSockets, Socket.IO, Ably, Twilio), and interactive graphics with Three.js and Canvas. I care about performance, and about tests good enough that a team can ship often.',
   skills: [
     {
       category: 'Frontend',
@@ -108,13 +108,13 @@ export const resumeData: ResumeData = {
       date: '01/2021 - Present',
       location: 'Yerevan, Armenia',
       bullets: [
-        'Designing, developing, and maintaining responsive and high-performance frontend applications using modern frameworks like React, Next.js, Node.js, Nest.js.',
-        'Leading a team to architect and develop complex front-end applications integrated with backend systems using React.js, Next.js and React Native.',
-        'Developing a sophisticated mobile application, using React Native, Firebase, Twilio for streamlined ticket collection and management.',
-        'Handling APIs and data synchronization in React Native apps using RESTful APIs, and WebSockets for real-time updates.',
-        'Managing state and data flow across large-scale applications using Redux, Context API, and hooks.',
-        'Ensuring cross-browser compatibility, responsive design, and a high level of accessibility (WCAG) for all users.',
-        'Developed interactive Canvas-based applications using Three.js, Fabric.js, and SVG, including a 2D sneaker builder and a floor planner for restaurant layouts, enhancing user interactivity and customization.',
+        'Build and maintain web apps in React and Next.js, with Node.js and NestJS behind them.',
+        'Lead a team building React, Next.js and React Native front ends on top of the company’s backend services.',
+        'Develop a React Native app for collecting and managing tickets, on Firebase and Twilio.',
+        'Keep React Native apps in sync with the backend over REST, and over WebSockets where updates must be live.',
+        'Structure state and data flow in large apps with Redux, Context and hooks.',
+        'Make the apps work across browsers and screen sizes, and follow WCAG for accessibility.',
+        'Built interactive Canvas tools with Three.js, Fabric.js and SVG: a 2D sneaker builder and a floor planner for restaurant layouts.',
       ],
     },
     {
@@ -123,10 +123,10 @@ export const resumeData: ResumeData = {
       date: '01/2019 - 12/2020',
       location: 'Yerevan, Armenia',
       bullets: [
-        'Designed and developed responsive front-end solutions using HTML, CSS, JavaScript, and React.js.',
-        "Architected and built the company's main website, levelup.am, optimizing performance and enhancing user experience.",
-        'Led the development of interactive and user-friendly interfaces, ensuring cross-browser compatibility and high performance.',
-        'Instructed and mentored junior developers and students in web programming, covering key technologies such as HTML, CSS, JavaScript, and React.js.',
+        'Built responsive sites and front ends in HTML, CSS, JavaScript and React.',
+        "Designed and built the company’s website, levelup.am, and tuned its speed and UX.",
+        'Led front-end development of the company’s interactive interfaces.',
+        'Taught and mentored students and junior developers: HTML, CSS, JavaScript and React.',
       ],
     },
   ],
@@ -146,25 +146,25 @@ export const resumeData: ResumeData = {
   ],
   achievements: [
     {
-      title: 'Built Production Mobile Applications',
+      title: 'React Native apps in production',
       description:
-        'Developed and shipped React Native apps used by real users, including dating and matchmaking, a task marketplace, concierge gifting, events and ticketing, and booking platforms.',
+        'Shipped apps for dating and matchmaking, a task marketplace, concierge gifting, event ticketing and bookings.',
       icon: 'mobile',
     },
     {
-      title: 'Implemented Real-Time Systems',
+      title: 'Real-time chat and notifications',
       description:
-        'Built live messaging and notification systems using WebSockets, Socket.IO, Ably, Twilio Conversations and push notifications.',
+        'Live messaging and notifications over WebSockets, Socket.IO, Ably, Twilio Conversations and push.',
       icon: 'realtime',
     },
     {
-      title: 'Scalable Frontend Architecture',
+      title: 'Front ends that stay maintainable',
       description:
-        'Designed maintainable frontend systems and state management with Redux Toolkit, TanStack Query and Zustand, backed by 1,000+ automated test suites across recent apps.',
+        'State in Redux Toolkit, TanStack Query and Zustand, and 1,000+ automated test suites across recent apps.',
       icon: 'architecture',
     },
   ],
-  moreProjectsIntro: 'For more projects, please visit my ',
+  moreProjectsIntro: 'There’s more on my ',
   moreProjectsLinks: [
     { label: 'LinkedIn page', href: 'https://www.linkedin.com/in/albert-shkhyan-a7b200199/' },
     { label: 'GitHub', href: 'https://github.com/albertshkhyan' },

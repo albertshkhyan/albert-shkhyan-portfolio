@@ -5,11 +5,12 @@ button) from the original artwork. Output: `public/animatic/albert-guide/` (what
 and the vendored runtime `src/vendor/animatic/animatic-runtime.js`.
 
 ```
-public/images/ui-guide-character-click-here.png      source artwork (bubble baked in)
+tools/guide-pipeline/source/guide-original.png   source artwork (bubble baked in; not shipped)
         │ scripts/cut.py            OpenCV masks + inpainting → 17 rig layers + layers.json
         │ scripts/cleanup_layers.py dark-theme cleanup (grey wall shading, specks)
         │ scripts/closed_mouth.py   closed smile / rest / MBP mouths, same box as the grin
         │ scripts/wave_hand.py      open waving hand (forearm_wave) grown from the forearm art
+        │ scripts/restyle.py        flat cel colour + hand-inked line (no airbrush, no soft haze)
         ▼
 masters/                       committed full-resolution layers (the preserved character art)
         │ character/rig.json         bones, slots, z-order, mouth attachments

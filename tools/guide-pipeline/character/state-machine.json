@@ -32,67 +32,67 @@
  "dialogue": [
   {
    "id": "cta",
-   "text": "Curious? Click here!",
+   "text": "Curious? Click here.",
    "links": [
     {
      "id": "cta",
-     "text": "Click here!"
+     "text": "Click here"
     }
    ],
    "waitForInteraction": true
   },
   {
    "id": "cta_experience",
-   "text": "Like my work? Peek here!",
+   "text": "More of my work? Peek here.",
    "links": [
     {
      "id": "cta",
-     "text": "Peek here!"
+     "text": "Peek here"
     }
    ],
    "waitForInteraction": true
   },
   {
    "id": "cta_projects",
-   "text": "Want 3D? Click here!",
+   "text": "Want 3D? It’s in here.",
    "links": [
     {
      "id": "cta",
-     "text": "Click here!"
+     "text": "It’s in here"
     }
    ],
    "waitForInteraction": true
   },
   {
    "id": "cta_skills",
-   "text": "Three.js fan? Click here!",
+   "text": "Three.js fan? Open me.",
    "links": [
     {
      "id": "cta",
-     "text": "Click here!"
+     "text": "Open me"
     }
    ],
    "waitForInteraction": true
   },
   {
    "id": "cta_end",
-   "text": "Still curious? Click here!",
+   "text": "Still curious? Go on…",
    "links": [
     {
      "id": "cta",
-     "text": "Click here!"
+     "text": "Go on…"
     }
    ],
    "waitForInteraction": true
   },
   {
    "id": "welcome",
-   "text": "Hey, welcome back!",
+   "text": "Oh hey, you’re back.",
    "duration": 1500
   },
   {
    "id": "pick",
-   "text": "Pick a world!",
+   "text": "Which one first?",
    "duration": 1600
   },
   {
@@ -102,7 +102,7 @@
   },
   {
    "id": "anime",
-   "text": "Shadow mode!",
+   "text": "Ooh, the dark one.",
    "duration": 1400
   },
   {
@@ -112,32 +112,32 @@
   },
   {
    "id": "returned",
-   "text": "Welcome back! How was it?",
+   "text": "Back already? How was it?",
    "duration": 2000
   },
   {
    "id": "later",
-   "text": "Maybe later!",
+   "text": "Maybe later, then.",
    "duration": 1100
   },
   {
    "id": "calm_experience",
-   "text": "That\u2019s my day job!",
+   "text": "That’s my day job.",
    "duration": 1500
   },
   {
    "id": "calm_projects",
-   "text": "Fun stuff here!",
+   "text": "The fun stuff.",
    "duration": 1500
   },
   {
    "id": "calm_skills",
-   "text": "My toolbox!",
+   "text": "My toolbox.",
    "duration": 1500
   },
   {
    "id": "calm_end",
-   "text": "Thanks for reading!",
+   "text": "You read it all. Thanks!",
    "duration": 1500
   }
  ],

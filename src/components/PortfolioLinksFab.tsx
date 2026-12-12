@@ -5,7 +5,7 @@ import type { AnimatedCharacterHandle } from '../vendor/animatic/animatic-runtim
 import { initialGuideMode, markGuideDismissed, markGuideMet, markGuideSeen } from './guide/guideControls';
 import type { World } from './worlds/worlds';
 
-const guideCharacterImage = `${import.meta.env.BASE_URL}images/ui-guide-character-click-here.png`;
+const guideStillImage = `${import.meta.env.BASE_URL}animatic/albert-guide/still.webp`;
 
 // The animated guide (runtime + assets) loads in its own chunk, after first paint.
 const GuideCharacter = lazy(() => import('./guide/GuideCharacter'));
@@ -215,14 +215,22 @@ export function PortfolioLinksFab() {
             }}
           >
             {reduceMotion ? (
-              // The static picture points at the button with "Click here!": hidden while the cards are open.
-              <img
-                src={guideCharacterImage}
-                alt=""
+              // The still points at the button: hidden while the cards are open. Decorative (the
+              // button has its own name), so the bubble is hidden from screen readers too.
+              <div
+                className={`guide-still transition-opacity ${isOpen ? 'invisible opacity-0' : ''}`}
                 aria-hidden
-                className={`h-36 w-auto select-none object-contain object-bottom transition-opacity ${isOpen ? 'invisible opacity-0' : ''}`}
-                draggable={false}
-              />
+              >
+                <span className="guide-still__bubble">Curious? Click here.</span>
+                <img
+                  src={guideStillImage}
+                  alt=""
+                  width={184}
+                  height={288}
+                  className="h-36 w-auto select-none object-contain object-bottom"
+                  draggable={false}
+                />
+              </div>
             ) : (
               <Suspense fallback={null}>
                 <GuideCharacter

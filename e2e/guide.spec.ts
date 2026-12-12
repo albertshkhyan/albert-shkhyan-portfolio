@@ -19,7 +19,7 @@ test.describe('first visit', () => {
   test('breaks through, points and invites', async ({ page }) => {
     await page.goto('/');
     await waitForState(page, 'Pointing');
-    await expect(bubble(page)).toHaveAttribute('aria-label', 'Curious? Click here!');
+    await expect(bubble(page)).toHaveAttribute('aria-label', 'Curious? Click here.');
     await waitForState(page, 'Waiting');
     expect(await storageFlags(page)).toEqual({ seen: '1', met: '1' });
     // The arm aims at the real button: a clear diagonal, within the rig's range.
@@ -36,20 +36,20 @@ test.describe('first visit', () => {
     await fab(page).click();
     await expect(page.getByRole('link', { name: 'Open 3D Solar System portfolio' })).toBeVisible();
     await waitForState(page, ['Presenting', 'Browsing']);
-    await expect(bubble(page)).toHaveAttribute('aria-label', 'Pick a world!');
+    await expect(bubble(page)).toHaveAttribute('aria-label', 'Which one first?');
     expect((await storageFlags(page)).seen).toBe('1');
     if (!isMobile) {
       await page.getByRole('link', { name: 'Open anime portfolio (Solo Leveling)' }).hover();
       await waitForState(page, 'Say_anime');
-      await expect(bubble(page)).toHaveAttribute('aria-label', 'Shadow mode!');
+      await expect(bubble(page)).toHaveAttribute('aria-label', 'Ooh, the dark one.');
       await page.getByRole('link', { name: 'Open 3D Solar System portfolio' }).hover();
       await waitForState(page, 'Say_solar');
       await expect(bubble(page)).toHaveAttribute('aria-label', 'To the stars!');
     }
-    // Closing the cards without choosing: "Maybe later!", and he stays awake.
+    // Closing the cards without choosing: "Maybe later, then.", and he stays awake.
     await fab(page).click();
     await waitForState(page, 'MaybeLater');
-    await expect(bubble(page)).toHaveAttribute('aria-label', 'Maybe later!');
+    await expect(bubble(page)).toHaveAttribute('aria-label', 'Maybe later, then.');
     await waitForState(page, 'WaitingMore');
     // Reload in the same tab: no second introduction, he is simply there (calm mode).
     await page.reload();
@@ -73,13 +73,13 @@ test.describe('first visit', () => {
     // He waves first (no bubble over the hand), then says it.
     await waitForState(page, 'WelcomeWave');
     await expect(bubble(page)).toHaveCount(0);
-    await expect(bubble(page)).toHaveAttribute('aria-label', 'Welcome back! How was it?', { timeout: 8_000 });
+    await expect(bubble(page)).toHaveAttribute('aria-label', 'Back already? How was it?', { timeout: 8_000 });
   });
 
   test('bubble link accepts the invitation', async ({ page }) => {
     await page.goto('/');
     await waitForState(page, WAITING);
-    await bubble(page).getByRole('button', { name: 'Click here!' }).click();
+    await bubble(page).getByRole('button', { name: 'Click here' }).click();
     await expect(page.getByRole('link', { name: 'Open anime portfolio (Solo Leveling)' })).toBeVisible();
     await waitForState(page, ['Presenting', 'Browsing']);
   });
@@ -109,7 +109,7 @@ test.describe('first visit', () => {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await context.newPage();
     await page.goto('/');
-    await expect(page.locator('[data-guide-root] img[src*="ui-guide-character"]')).toBeVisible({ timeout: 5_000 });
+    await expect(page.locator('[data-guide-root] img[src*="albert-guide/still.webp"]')).toBeVisible({ timeout: 5_000 });
     await expect(stage(page)).toHaveCount(0);
     await context.close();
   });
@@ -120,7 +120,7 @@ test.describe('return visit', () => {
     await markMet(page);
     await page.goto('/');
     await waitForState(page, 'PeekGreeting');
-    await expect(bubble(page)).toHaveAttribute('aria-label', 'Hey, welcome back!');
+    await expect(bubble(page)).toHaveAttribute('aria-label', 'Oh hey, you’re back.');
     await waitForState(page, 'Resting');
     await expect(stage(page)).toHaveCount(1);
     expect((await storageFlags(page)).seen).toBe('1');
@@ -166,7 +166,7 @@ test.describe('while he waits', () => {
     await waitForState(page, WAITING);
     await page.getByRole('heading', { name: /^Projects/ }).first().scrollIntoViewIfNeeded();
     await page.mouse.wheel(0, 50);
-    await expect(bubble(page)).toHaveAttribute('aria-label', 'Want 3D? Click here!', { timeout: 6_000 });
+    await expect(bubble(page)).toHaveAttribute('aria-label', 'Want 3D? It’s in here.', { timeout: 6_000 });
   });
 
   test('the bubble keeps page text uncovered (desktop)', async ({ page, isMobile }) => {
@@ -235,7 +235,7 @@ test.describe('calm mode (he lives here)', () => {
     // A section comment peeks him up for one short line, then back down.
     await page.evaluate(() => window.__guide!.send('CTX_SKILLS'));
     await waitForState(page, 'RestSay_skills');
-    await expect(bubble(page)).toHaveAttribute('aria-label', 'My toolbox!');
+    await expect(bubble(page)).toHaveAttribute('aria-label', 'My toolbox.');
     await waitForState(page, 'Resting', 8_000);
     // Tap / click on him: he gets up and invites again (force: he never stands still, he breathes).
     const him = stage(page).locator('[role="button"]').first();

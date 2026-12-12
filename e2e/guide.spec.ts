@@ -21,7 +21,7 @@ test.describe('first visit', () => {
     await waitForState(page, 'Pointing');
     await expect(bubble(page)).toHaveAttribute('aria-label', 'Curious? Click here!');
     await waitForState(page, 'Waiting');
-    expect(await storageFlags(page)).toEqual({ seen: null, met: '1' });
+    expect(await storageFlags(page)).toEqual({ seen: '1', met: '1' });
     // The arm aims at the real button: a clear diagonal, within the rig's range.
     const rot = await page.evaluate(
       () => (window.__guide!.controller!.player.mixer as unknown as { clips: Record<string, { meta?: { rot?: number } }> }).clips.AimFab?.meta?.rot,
@@ -30,17 +30,48 @@ test.describe('first visit', () => {
     expect(rot).toBeGreaterThanOrEqual(-40);
   });
 
-  test('button click celebrates, opens the menu and retires the guide', async ({ page }) => {
+  test('button click opens the cards: he stays, presents them and reacts to each', async ({ page, isMobile }) => {
     await page.goto('/');
     await waitForState(page, WAITING);
     await fab(page).click();
     await expect(page.getByRole('link', { name: 'Open 3D Solar System portfolio' })).toBeVisible();
-    await expect(bubble(page)).toHaveAttribute('aria-label', 'Let’s explore!');
-    await expect(stage(page)).toHaveCount(0, { timeout: 8_000 });
+    await waitForState(page, ['Presenting', 'Browsing']);
+    await expect(bubble(page)).toHaveAttribute('aria-label', 'Pick a world!');
     expect((await storageFlags(page)).seen).toBe('1');
+    if (!isMobile) {
+      await page.getByRole('link', { name: 'Open anime portfolio (Solo Leveling)' }).hover();
+      await waitForState(page, 'Say_anime');
+      await expect(bubble(page)).toHaveAttribute('aria-label', 'Shadow mode!');
+      await page.getByRole('link', { name: 'Open 3D Solar System portfolio' }).hover();
+      await waitForState(page, 'Say_solar');
+      await expect(bubble(page)).toHaveAttribute('aria-label', 'To the stars!');
+    }
+    // Closing the cards without choosing: "Maybe later!", and he stays awake.
+    await fab(page).click();
+    await waitForState(page, 'MaybeLater');
+    await expect(bubble(page)).toHaveAttribute('aria-label', 'Maybe later!');
+    await waitForState(page, 'WaitingMore');
+    // Reload in the same tab: no second introduction, he is simply there (calm mode).
     await page.reload();
-    await page.waitForTimeout(4_000);
-    await expect(stage(page)).toHaveCount(0);
+    await waitForState(page, ['Arriving', 'Resting']);
+    await expect(stage(page)).toHaveCount(1);
+  });
+
+  test('choosing a world: goodbye, then welcome back when the visitor returns', async ({ page, context }) => {
+    await page.goto('/');
+    await waitForState(page, WAITING);
+    await fab(page).click();
+    const popup = context.waitForEvent('page');
+    await page.getByRole('link', { name: 'Open 3D Solar System portfolio' }).click();
+    await (await popup).close();
+    await expect(bubble(page)).toHaveAttribute('aria-label', 'See you there!');
+    await waitForState(page, ['Settling', 'Resting']);
+    await expect(stage(page)).toHaveCount(1);
+    // The world opened in another tab: this one loses focus, then gets it back.
+    await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await waitForState(page, ['WelcomeRise', 'WelcomeBack']);
+    await expect(bubble(page)).toHaveAttribute('aria-label', 'Welcome back! How was it?', { timeout: 5_000 });
   });
 
   test('bubble link accepts the invitation', async ({ page }) => {
@@ -48,14 +79,28 @@ test.describe('first visit', () => {
     await waitForState(page, WAITING);
     await bubble(page).getByRole('button', { name: 'Click here!' }).click();
     await expect(page.getByRole('link', { name: 'Open anime portfolio (Solo Leveling)' })).toBeVisible();
-    await expect(stage(page)).toHaveCount(0, { timeout: 8_000 });
+    await waitForState(page, ['Presenting', 'Browsing']);
   });
 
-  test('Escape dismisses him', async ({ page }) => {
+  test('Escape with the cards open folds them; he stays', async ({ page }) => {
+    await page.goto('/');
+    await waitForState(page, WAITING);
+    await fab(page).click();
+    await waitForState(page, ['Presenting', 'Browsing']);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('navigation', { name: 'Portfolio worlds' })).toHaveCount(0);
+    await waitForState(page, ['MaybeLater', 'WaitingMore']);
+    await expect(stage(page)).toHaveCount(1);
+  });
+
+  test('Escape dismisses him for the rest of the tab', async ({ page }) => {
     await page.goto('/');
     await waitForState(page, WAITING);
     await page.keyboard.press('Escape');
     await expect(stage(page)).toHaveCount(0, { timeout: 8_000 });
+    await page.reload();
+    await page.waitForTimeout(4_000);
+    await expect(stage(page)).toHaveCount(0);
   });
 
   test('reduced motion shows the static artwork instead', async ({ browser }) => {
@@ -69,22 +114,23 @@ test.describe('first visit', () => {
 });
 
 test.describe('return visit', () => {
-  test('peeks, says welcome back and ducks away', async ({ page }) => {
+  test('peeks, says welcome back and settles in to stay', async ({ page }) => {
     await markMet(page);
     await page.goto('/');
     await waitForState(page, 'PeekGreeting');
     await expect(bubble(page)).toHaveAttribute('aria-label', 'Hey, welcome back!');
-    await expect(stage(page)).toHaveCount(0, { timeout: 10_000 });
+    await waitForState(page, 'Resting');
+    await expect(stage(page)).toHaveCount(1);
     expect((await storageFlags(page)).seen).toBe('1');
   });
 
-  test('clicking during the peek celebrates and opens the menu', async ({ page }) => {
+  test('clicking during the peek opens the cards and he presents them', async ({ page }) => {
     await markMet(page);
     await page.goto('/');
     await waitForState(page, ['Peeking', 'PeekGreeting']);
     await fab(page).click();
     await expect(page.getByRole('link', { name: 'Open 3D Solar System portfolio' })).toBeVisible();
-    await expect(bubble(page)).toHaveAttribute('aria-label', 'Let’s explore!');
+    await waitForState(page, ['Presenting', 'Browsing']);
   });
 });
 
@@ -100,6 +146,9 @@ test.describe('?guide= dev switch', () => {
 
     await page.goto('/?guide=peek');
     await waitForState(page, ['Peeking', 'PeekGreeting']);
+
+    await page.goto('/?guide=resident');
+    await waitForState(page, ['Arriving', 'Resting']);
   });
 
   test('reset forgets the flags', async ({ page }) => {
@@ -155,18 +204,41 @@ test.describe('while he waits', () => {
     await waitForState(page, 'Waiting');
   });
 
-  test('calm mode: settles after ~30s idle, wakes on approach', async ({ page, isMobile }) => {
+  test('calm mode: settles after ~1 min idle, wakes on approach', async ({ page, isMobile }) => {
     desktopOnly(isMobile);
-    test.setTimeout(90_000);
+    test.setTimeout(120_000);
     await page.goto('/');
     await page.mouse.move(300, 300);
     await waitForState(page, 'Waiting');
-    await waitForState(page, 'Resting', 45_000);
+    await waitForState(page, 'Resting', 80_000);
     expect(await guideState(page)).toBe('Resting');
     await expect(bubble(page)).toHaveCount(0);
     const box = (await fab(page).boundingBox())!;
     await page.mouse.move(box.x - 150, box.y - 120, { steps: 5 });
     await waitForState(page, 'Rising');
     await waitForState(page, 'Pointing');
+  });
+});
+
+test.describe('calm mode (he lives here)', () => {
+  test('stays visible, glances around, comments on sections, wakes when tapped', async ({ page, isMobile }) => {
+    test.setTimeout(60_000);
+    await page.goto('/?guide=resident');
+    await waitForState(page, 'Resting');
+    await expect(stage(page)).toHaveCount(1);
+    await expect(bubble(page)).toHaveCount(0);
+    // Life while resting: a look around after a while.
+    await waitForState(page, 'RestLook', 16_000);
+    await waitForState(page, 'RestingB');
+    // A section comment peeks him up for one short line, then back down.
+    await page.evaluate(() => window.__guide!.send('CTX_SKILLS'));
+    await waitForState(page, 'RestSay_skills');
+    await expect(bubble(page)).toHaveAttribute('aria-label', 'My toolbox!');
+    await waitForState(page, 'Resting', 8_000);
+    // Tap / click on him: he gets up and invites again (force: he never stands still, he breathes).
+    const him = stage(page).locator('[role="button"]').first();
+    if (isMobile) await him.tap({ force: true });
+    else await him.click({ force: true });
+    await waitForState(page, ['Rising', 'Pointing']);
   });
 });

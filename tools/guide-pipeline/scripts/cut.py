@@ -1,6 +1,6 @@
 """Cut the portfolio guide character PNG into rig layers for animatic.
 
-Source: public/images/ui-guide-character-click-here.png (1036x647, bubble baked in).
+Source: tools/guide-pipeline/source/guide-original.png (1036x647, bubble baked in).
 Output: <out>/*.png in CHARACTER space (origin OX,OY of the source), plus layers.json with
 positions, so animatic's import_character_layers can place them.
 

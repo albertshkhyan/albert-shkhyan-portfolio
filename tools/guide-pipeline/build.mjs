@@ -20,12 +20,14 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
 const OUT = path.join(ROOT, 'public/animatic/albert-guide');
-const SOURCE_PNG = path.join(ROOT, 'public/images/ui-guide-character-click-here.png');
+const SOURCE_PNG = path.join(HERE, 'source/guide-original.png');
 const MASTERS = path.join(HERE, 'masters');
 const CHARACTER_ID = 'albert-guide';
 const STATE_MACHINE_ID = 'guide';
 /** Shipped layers are 75% of character resolution (character.json keeps character-unit sizes). */
 const WEBP = { scale: '75%', quality: '84', alphaQuality: '92' };
+/** Reduced-motion still: shown at 144 CSS px tall, so 2x. */
+const STILL_HEIGHT = 'x288';
 
 const args = new Set(process.argv.slice(2));
 const CHECK = args.has('--check');
@@ -138,6 +140,7 @@ function recut() {
   run(PYTHON, [path.join(HERE, 'scripts/cleanup_layers.py'), raw, layers]);
   run(PYTHON, [path.join(HERE, 'scripts/closed_mouth.py'), layers]);
   run(PYTHON, [path.join(HERE, 'scripts/wave_hand.py'), layers]);
+  run(PYTHON, [path.join(HERE, 'scripts/restyle.py'), layers]);
   const diff = run(PYTHON, [path.join(HERE, 'scripts/compare_images.py'), layers, MASTERS]).trim();
   if (diff) {
     log('re-cut differs from masters/:\n' + diff);
@@ -229,6 +232,25 @@ function optimize(exportDir, stageDir) {
   writeFileSync(path.join(stageDir, 'character.json'), JSON.stringify(character));
   const sm = JSON.parse(readFileSync(path.join(exportDir, 'state-machine.json'), 'utf8'));
   writeFileSync(path.join(stageDir, 'state-machine.json'), JSON.stringify(sm));
+  still(work, stageDir);
+}
+
+/**
+ * still.webp: the character at rest (default attachments, layer positions from masters/), for
+ * visitors with reduced motion. Same art as the animation; the speech bubble is HTML.
+ */
+function still(work, stageDir) {
+  const rig = JSON.parse(readFileSync(path.join(HERE, 'character/rig.json'), 'utf8'));
+  const { layers } = JSON.parse(readFileSync(path.join(MASTERS, 'layers.json'), 'utf8'));
+  const argv = ['-size', `${rig.width}x${rig.height}`, 'xc:none'];
+  for (const s of [...rig.slots].sort((a, b) => a.z - b.z)) {
+    if (s.attachment && !s.isDefault) continue;
+    const m = layers[s.layer];
+    argv.push(path.join(MASTERS, m.file), '-geometry', `+${m.x}+${m.y}`, '-composite');
+  }
+  const png = path.join(work, 'still.png');
+  run('magick', [...argv, '-trim', '+repage', '-resize', STILL_HEIGHT, '-define', 'png:color-type=6', png]);
+  run('cwebp', ['-quiet', '-q', WEBP.quality, '-alpha_q', WEBP.alphaQuality, '-m', '6', png, '-o', path.join(stageDir, 'still.webp')]);
 }
 
 const listFiles = (dir) =>

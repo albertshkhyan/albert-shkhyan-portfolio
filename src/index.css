@@ -157,10 +157,17 @@ body {
   filter: drop-shadow(0 0 3px var(--color-primary)) drop-shadow(0 0 1px var(--color-primary));
 }
 
-/* Speech bubble: same look as the original artwork (white pill, soft ring, tail toward his mouth).
+/* Speech bubble: inked like the character (white pill, ink outline, solid offset shadow, tail toward
+   his mouth).
    Placement (data-bubble, chosen by useBubblePlacement to keep page text uncovered):
    side = one line left of his face, compact = two short lines there, above = over his head.
    The runtime sets left/top/width inline; these rules take over. */
+.guide-stage,
+.guide-still {
+  /* Ink of the character's line art (tools/guide-pipeline/scripts/restyle.py). */
+  --guide-ink: #1e2433;
+}
+
 .guide-stage {
   /* How far the peek pose drops his head (stage height %). */
   --guide-drop: 0%;
@@ -185,8 +192,8 @@ body {
   letter-spacing: -0.01em;
   text-align: center;
   box-shadow:
-    0 0 0 2px #c9d6e8,
-    0 8px 22px rgba(15, 23, 42, 0.22);
+    0 0 0 2px var(--guide-ink),
+    3px 4px 0 2px var(--guide-ink);
   transform-origin: 105% 70%;
 }
 
@@ -227,7 +234,7 @@ body {
   height: 14px;
   border: 0;
   background: #fff;
-  box-shadow: 2px -2px 0 0 #c9d6e8;
+  box-shadow: 2px -2px 0 0 var(--guide-ink);
   transform: rotate(68deg) skew(12deg, 12deg);
   z-index: 0;
 }
@@ -241,7 +248,7 @@ body {
   right: 20%;
   top: auto;
   bottom: -6px;
-  box-shadow: 2px 2px 0 0 #c9d6e8;
+  box-shadow: 2px 2px 0 0 var(--guide-ink);
   transform: rotate(45deg) skew(10deg, 10deg);
 }
 
@@ -269,7 +276,7 @@ body {
   padding: 0;
   border-radius: 999px;
   background: #fff;
-  box-shadow: 0 0 0 1.5px #c9d6e8;
+  box-shadow: 0 0 0 1.5px var(--guide-ink);
   color: #64748b;
   font-size: 0.8em;
   opacity: 0;
@@ -296,4 +303,25 @@ body {
   .animatic-screen-break
   g[fill="none"] {
   opacity: 0.4;
+}
+
+/* Reduced motion: the still from the pipeline with an HTML bubble (same look as the live one). */
+.guide-still {
+  position: relative;
+}
+
+.guide-still__bubble {
+  position: absolute;
+  right: 84%;
+  top: 6%;
+  white-space: nowrap;
+  padding: 0.45em 0.95em 0.5em;
+  background: #fff;
+  color: #1e293b;
+  border-radius: 999px;
+  font: 800 13px / 1.25 "Nunito", ui-rounded, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  box-shadow:
+    0 0 0 2px var(--guide-ink),
+    3px 4px 0 2px var(--guide-ink);
 }

@@ -4,8 +4,8 @@
  "width": 400,
  "height": 560,
  "provenance": {
-  "source": "public/images/ui-guide-character-click-here.png",
-  "cut": "tools/guide-pipeline/scripts (cut.py, cleanup_layers.py, closed_mouth.py)"
+  "source": "tools/guide-pipeline/source/guide-original.png",
+  "cut": "tools/guide-pipeline/scripts (cut.py, cleanup_layers.py, closed_mouth.py, wave_hand.py, restyle.py)"
  },
  "bones": [
   {

@@ -88,7 +88,7 @@ export const projectEntries: ProjectEntry[] = [
       'Backend APIs for events, tickets, and user management.',
     ],
     badges: ['live', 'demo', 'appStore'],
-    demoGif: `${base}gif/mementix-demo.gif`,
+    demoVideo: `${base}video/mementix-demo.mp4`,
     links: [
       { type: 'appStore', label: 'App Store', href: 'https://apps.apple.com/am/app/mementix/id6472716301' },
       { type: 'website', label: 'Website', href: 'https://mementix.com/' },
@@ -148,7 +148,7 @@ export const projectEntries: ProjectEntry[] = [
       'Improved performance and UX across the platform.',
     ],
     badges: ['demo'],
-    demoGif: `${base}gif/sigma-sinclair-demo.gif`,
+    demoVideo: `${base}video/sigma-sinclair-demo.mp4`,
   },
   {
     title: 'Unico',
@@ -167,7 +167,7 @@ export const projectEntries: ProjectEntry[] = [
       'Built admin screens for managing products, orders and labels.',
     ],
     badges: ['demo'],
-    demoGif: `${base}gif/unico-demo.gif`,
+    demoVideo: `${base}video/unico-demo.mp4`,
   },
   {
     title: 'MooMovesYou',

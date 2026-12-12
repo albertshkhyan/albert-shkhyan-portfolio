@@ -18,12 +18,13 @@ export function SkillsSection() {
             >
               {group.category}
             </h4>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2" role="list">
+            <ul className="flex flex-wrap gap-x-2 gap-y-2" role="list">
               {group.items.map((item, j) => {
                 const name = skillLabel(item);
                 const href = typeof item === 'string' ? undefined : item.href;
+                // Plain chips; only real links get the link colour and underline.
                 const className =
-                  'border-b border-primary text-body font-medium text-heading';
+                  'inline-block rounded-md bg-surface-subtle px-2 py-0.5 text-body font-medium text-heading';
                 return (
                   <li key={j}>
                     {href ? (

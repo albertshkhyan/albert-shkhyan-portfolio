@@ -14,7 +14,8 @@ export interface DatedEntryData {
   /** Role line (e.g. Frontend Engineer). Used in project layout. */
   role?: string;
   /** Demo GIF URL for preview modal. Used in project layout. */
-  demoGif?: string;
+  /** Screen recording (MP4, H.264, muted) shown in the demo dialog. */
+  demoVideo?: string;
 }
 
 export type ProjectCategory = 'commercial-mobile' | 'commercial-web' | 'personal';

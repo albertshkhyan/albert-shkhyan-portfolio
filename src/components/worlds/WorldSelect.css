@@ -1,0 +1,645 @@
+/* ===== World select ("Choose a world"): loaded with its lazy chunk. =====
+   Always the deep-navy game look, in light and dark theme. Layout:
+   desktop (>= 1024px) a row of tall cards, tablet (640-1023px) a grid with the current world as a
+   banner, phones (< 640px) a full-screen horizontal swipe picker with scroll snapping. */
+
+.ws-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  /* clip, not hidden: a hidden box can still be scrolled (focus / click scroll-into-view moved the
+     whole menu sideways because the star field is wider than the screen). */
+  overflow: hidden;
+  overflow: clip;
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(90% 70% at 50% 42%, rgba(37, 56, 120, 0.5), transparent 62%),
+    radial-gradient(60% 50% at 85% 100%, rgba(91, 33, 182, 0.22), transparent 70%),
+    radial-gradient(60% 50% at 10% 0%, rgba(14, 116, 144, 0.2), transparent 70%),
+    rgba(4, 7, 20, 0.97);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* Cheap star field: two layers of dots, the far one drifting very slowly. */
+.ws-stars,
+.ws-stars::after {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 140px 90px, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 80px 160px, rgba(191, 219, 254, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 190px 210px, rgba(255, 255, 255, 0.45), transparent 60%);
+  background-size: 230px 240px;
+  opacity: 0.55;
+}
+
+.ws-stars::after {
+  content: "";
+  inset: 0;
+  background-size: 410px 380px;
+  opacity: 0.7;
+  animation: ws-drift 90s linear infinite;
+}
+
+@keyframes ws-drift {
+  to {
+    transform: translate3d(-410px, -190px, 0);
+  }
+}
+
+.ws-warp {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.ws-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(20px, 3.5vh, 40px) clamp(16px, 4vw, 48px) clamp(16px, 3vh, 32px);
+}
+
+/* ----- Header ----- */
+.ws-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ws-kicker {
+  margin: 0 0 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #93b4f8;
+}
+
+.ws-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.625rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #f8fafc;
+  text-shadow: 0 0 32px rgba(91, 156, 244, 0.35);
+}
+
+.ws-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.ws-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.ws-close:focus-visible,
+.ws-dot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ----- Track + cards (desktop default) ----- */
+.ws-track {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 2.2vw, 32px);
+  min-height: 0;
+  margin: 0;
+  padding: 28px 8px;
+  list-style: none;
+}
+
+.ws-slot {
+  flex: none;
+}
+
+.ws-card {
+  --accent: #5b9cf4;
+  --card-w: 300px;
+  --card-h: min(450px, calc(100dvh - 250px));
+  position: relative;
+  display: block;
+  width: var(--card-w);
+  height: var(--card-h);
+  min-height: 300px;
+  padding: 0;
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+  border: 0;
+  border-radius: 22px;
+  background: #0a0f26;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 26%, transparent),
+    0 24px 60px -28px rgba(0, 0, 0, 0.9);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s ease,
+    filter 0.45s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The card the cursor / focus / swipe is on is lifted and glowing; the others step back. */
+.ws-card[data-active] {
+  transform: translateY(-10px) scale(1.035);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--accent) 85%, white),
+    0 0 48px -6px color-mix(in srgb, var(--accent) 60%, transparent),
+    0 34px 80px -24px rgba(0, 0, 0, 0.95);
+}
+
+.ws-track:has(.ws-card[data-active]) .ws-card:not([data-active]) {
+  filter: saturate(0.7) brightness(0.8);
+}
+
+.ws-card:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
+
+.ws-card[data-selected] {
+  animation: ws-select 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes ws-select {
+  35% {
+    transform: translateY(-14px) scale(1.07);
+    filter: brightness(1.35);
+  }
+}
+
+.ws-card__bg,
+.ws-card__shade,
+.ws-card__frame {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ws-card__bg {
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(80% 60% at 50% 30%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 70%),
+    linear-gradient(160deg, #111a3d, #060a1c);
+}
+
+.ws-card__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ws-card[data-active] .ws-card__bg img {
+  transform: scale(1.12);
+}
+
+/* Résumé art: its blueprint circles (41 % down the image) sit behind the portal ring. */
+.ws-card--current .ws-card__bg img {
+  transform-origin: 50% 41%;
+  transform: translateY(-12%) scale(1.15);
+}
+
+.ws-card--current[data-active] .ws-card__bg img {
+  transform: translateY(-12%) scale(1.22);
+}
+
+.ws-card__shade {
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(42% 30% at 50% 34%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 75%),
+    linear-gradient(180deg, rgba(4, 7, 20, 0.05) 0%, rgba(4, 7, 20, 0.3) 42%, rgba(4, 7, 20, 0.88) 70%, rgba(4, 7, 20, 0.97) 100%);
+}
+
+/* Fine film grain over the art (frame-texture.webp, own work, see ASSETS-LICENSES.md). */
+.ws-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/worlds/frame-texture.webp") repeat;
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* HUD corner brackets. */
+.ws-card__frame {
+  --c: color-mix(in srgb, var(--accent) 75%, white);
+  --l: 18px;
+  inset: 12px;
+  opacity: 0.5;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 1.5px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--l) 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 1.5px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 1.5px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 1.5px var(--l) no-repeat;
+  transition: inset 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.45s;
+}
+
+.ws-card[data-active] .ws-card__frame {
+  inset: 9px;
+  opacity: 1;
+}
+
+/* ----- Portal ----- */
+.ws-portal {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  width: 184px;
+  height: 184px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ws-portal__lottie {
+  position: absolute;
+  inset: 0;
+}
+
+.ws-portal__lottie svg {
+  display: block;
+}
+
+/* Static ring: shown with reduced motion and until the Lottie ring is drawn. */
+.ws-ring {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent) 0, transparent 68%);
+  opacity: 0.9;
+  transition: opacity 0.4s ease;
+}
+
+.ws-ring::before,
+.ws-ring::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.ws-ring::before {
+  inset: 0;
+  border: 2px solid color-mix(in srgb, var(--accent) 80%, white);
+  box-shadow:
+    0 0 18px color-mix(in srgb, var(--accent) 70%, transparent),
+    inset 0 0 18px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.ws-ring::after {
+  inset: 16%;
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+.ws-portal[data-ready] .ws-ring {
+  opacity: 0;
+}
+
+.ws-burst {
+  position: absolute;
+  top: calc(9% + 92px);
+  left: 50%;
+  width: 360px;
+  height: 360px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* ----- Card text ----- */
+.ws-card__body {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 24px 26px;
+}
+
+.ws-card__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--accent) 70%, white);
+}
+
+.ws-card__title {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+
+.ws-card__blurb {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.ws-card__cta {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 7px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #fff;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.ws-card[data-active] .ws-card__cta {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #050a1c;
+}
+
+.ws-card__index {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.ws-card--current .ws-card__kicker {
+  color: #fff;
+}
+
+/* ----- Footer ----- */
+.ws-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+}
+
+.ws-dots {
+  display: none;
+  gap: 4px;
+}
+
+.ws-dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+}
+
+.ws-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  transition: width 0.3s, background-color 0.3s;
+}
+
+.ws-dot[aria-current]::before {
+  width: 22px;
+  background: var(--accent);
+}
+
+.ws-hint {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.ws-hint__sep {
+  width: 3px;
+  height: 3px;
+  margin: 0 6px;
+  border-radius: 999px;
+  background: #475569;
+}
+
+.ws-hint kbd {
+  min-width: 22px;
+  padding: 2px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  font: 600 0.6875rem/1.4 var(--font-sans);
+  color: #e2e8f0;
+  text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ws-hint--keys {
+    display: inline-flex;
+  }
+}
+
+/* ----- Tablet: grid, the current world as a banner across the top ----- */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .ws-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 300px));
+    align-content: center;
+    gap: 22px;
+  }
+
+  .ws-slot--current {
+    grid-column: 1 / -1;
+  }
+
+  .ws-card {
+    --card-w: 100%;
+    --card-h: min(400px, calc(100dvh - 460px));
+    min-height: 320px;
+  }
+
+  .ws-card--current {
+    --card-h: 132px;
+    min-height: 0;
+  }
+
+  .ws-card--current .ws-portal {
+    top: 50%;
+    left: 70px;
+    width: 112px;
+    height: 112px;
+    transform: translate(-50%, -50%);
+  }
+
+  .ws-card--current .ws-card__body {
+    top: 0;
+    left: 128px;
+    justify-content: center;
+    padding: 18px 24px;
+  }
+
+  .ws-card--current .ws-card__cta {
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+
+  .ws-card--current .ws-card__shade {
+    background:
+      radial-gradient(30% 80% at 70px 50%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 75%),
+      linear-gradient(90deg, rgba(4, 7, 20, 0.4), rgba(4, 7, 20, 0.85) 45%, rgba(4, 7, 20, 0.92));
+  }
+
+  .ws-card--current .ws-card__index {
+    display: none;
+  }
+
+  .ws-card--current[data-active] {
+    transform: translateY(-4px) scale(1.01);
+  }
+}
+
+/* ----- Phones: full-screen swipeable picker ----- */
+@media (max-width: 639.98px) {
+  .ws-dialog {
+    padding: 18px 0 14px;
+  }
+
+  .ws-header {
+    padding: 0 20px;
+  }
+
+  .ws-track {
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 22px 9vw 26px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .ws-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ws-slot {
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .ws-card {
+    --card-w: 82vw;
+    --card-h: min(560px, calc(100dvh - 210px));
+    min-height: 340px;
+  }
+
+  .ws-card[data-active] {
+    transform: scale(1.02);
+  }
+
+  .ws-dots {
+    display: flex;
+  }
+
+  .ws-hint--touch {
+    display: block;
+  }
+
+  .ws-hint--keys {
+    display: none;
+  }
+}
+
+/* ----- Reduced motion: no movement, only fades (also set when the app says so) ----- */
+@media (prefers-reduced-motion: reduce) {
+  .ws-card,
+  .ws-card[data-active],
+  .ws-card--current[data-active],
+  .ws-card__bg img,
+  .ws-card[data-active] .ws-card__bg img {
+    transform: none;
+    transition: box-shadow 0.2s, filter 0.2s;
+  }
+
+  .ws-card[data-selected],
+  .ws-stars::after {
+    animation: none;
+  }
+
+  .ws-track {
+    scroll-behavior: auto;
+  }
+
+  .ws-card--current .ws-card__bg img,
+  .ws-card--current[data-active] .ws-card__bg img {
+    transform: translateY(-12%) scale(1.15);
+  }
+}
+
+.ws-overlay[data-reduced-motion] .ws-card,
+.ws-overlay[data-reduced-motion] .ws-card__bg img {
+  transform: none;
+}
+
+.ws-overlay[data-reduced-motion] .ws-card--current .ws-card__bg img {
+  transform: translateY(-12%) scale(1.15);
+}
+
+.ws-overlay[data-reduced-motion] .ws-stars::after,
+.ws-overlay[data-reduced-motion] .ws-card[data-selected] {
+  animation: none;
+}

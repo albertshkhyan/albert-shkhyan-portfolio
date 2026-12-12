@@ -9,6 +9,9 @@ const RUN_STEP = 0.4;
 const delay = (s: number) => ({ '--d': `${s}s` }) as CSSProperties;
 
 /**
+ * Phones: "✓ pass" sits at the start of the bar's row, not at the right edge, because the guide
+ * docks bottom-right and would cover it there (measured: 37-86% of the tick column at 375-390 px).
+ *
  * The signature moment: the resume's four proof points "run" like a test suite, one bar after
  * another, and the run ends green. Plain text for screen readers; bars and ticks are decoration.
  * Reduced motion and print show the finished run.
@@ -29,12 +32,12 @@ export function ProofRun() {
         {proofChecks.map((label, i) => (
           <li
             key={label}
-            className="run grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_auto]"
+            className="run grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_auto] sm:gap-x-4"
             style={delay(RUN_START + RUN_STEP * i)}
           >
-            <span>{label}</span>
+            <span className="col-span-2 sm:col-span-1">{label}</span>
             <span
-              className="order-3 col-span-2 h-1.5 overflow-hidden rounded-full bg-border sm:order-2 sm:col-span-1"
+              className="order-3 h-1.5 overflow-hidden rounded-full bg-border sm:order-2"
               aria-hidden
             >
               <span className="bar block h-full bg-accent" />

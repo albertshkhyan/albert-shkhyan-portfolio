@@ -166,20 +166,55 @@ clips.append({'name': 'RestLook', 'duration': 3.4, 'loop': False, 'additive': Tr
     'brow_l': {'y': k((0, 2), (0.5, -2), (2.8, -2), (3.4, 2))},
 }})
 
-# RestHello: pops up to shoulder height and says hi with a double head-bob and a wink, then
-# sinks back. (The art has one arm, the pointing one, which cannot reach up to wave.)
+# --- Waving (forearm_r swaps to the open hand from wave_hand.py) ------------------------------
+# The pointing arm swings up beside his head (+160 deg), the forearm swaps to the open palm
+# while it passes the horizontal, waves from the elbow, then comes back down and swaps back.
+WAVE_UP = 160
+
+def wave(t0, t1):
+    """Arm up at t0, wave until t1 - 0.55, arm down by t1. Returns bones + slots."""
+    up, down = t0 + 0.6, t1 - 0.55
+    wav, x = [(0, 0), (up, 0)], up + 0.12
+    sign = -1
+    while x < down - 0.1:
+        wav.append((round(x, 2), 18 * sign)); sign = -sign; x += 0.2
+    wav += [(round(down, 2), 0), (t1, 0)]
+    return ({
+        'upper_arm_r': {'rotation': k((0, 0), (t0, 0), (up, WAVE_UP), (down, WAVE_UP, 'sineInOut'), (t1, 0))},
+        'forearm_r': {'rotation': k(*wav)},
+    }, {'forearm_r': att((0, 'point'), (round(t0 + 0.22, 2), 'wave'), (round(down + 0.3, 2), 'point'))})
+
+# RestHello: pops up to shoulder height and waves hello (with a wink), then sinks back.
 HELLO_Y = 150
-clips.append({'name': 'RestHello', 'duration': 3.2, 'loop': False, 'additive': True, 'bones': {
-    'root': {'y': k((0, C, 'easeOut'), (0.45, HELLO_Y - 12), (0.6, HELLO_Y), (0.85, HELLO_Y - 8, 'easeIn'),
-                    (1.05, HELLO_Y), (1.3, HELLO_Y - 6, 'easeIn'), (1.5, HELLO_Y), (2.6, HELLO_Y), (3.2, C))},
-    'head': {'rotation': k((0, -4), (0.5, 3), (0.85, -8), (1.2, 8), (1.55, -6), (1.9, 4), (2.6, 3), (3.2, -4))},
-    'torso': {'rotation': k((0, 0), (0.85, -2), (1.2, 2), (1.55, -1), (1.9, 0))},
-    'eye_r': {'scaleY': k((0, 1), (1.6, 1, 'easeIn'), (1.7, 0.12), (1.95, 0.12, 'easeOut'), (2.05, 1))},
-    'pupil_r': {'x': k((0, 0), (0.85, -2), (1.2, 2), (1.9, 0))},
-    'pupil_l': {'x': k((0, 0), (0.85, -2), (1.2, 2), (1.9, 0))},
-    'brow_r': {'y': k((0, 2), (0.5, -5), (2.6, -4), (3.2, 2))},
-    'brow_l': {'y': k((0, 2), (0.5, -5), (2.6, -4), (3.2, 2))},
-}})
+_b, _s = wave(0.35, 3.3)
+clips.append({'name': 'RestHello', 'duration': 3.6, 'loop': False, 'additive': True, 'bones': {
+    'root': {'y': k((0, C, 'easeOut'), (0.45, HELLO_Y - 12), (0.6, HELLO_Y), (3.0, HELLO_Y), (3.6, C))},
+    'head': {'rotation': k((0, -4), (0.5, 3), (1.0, 6), (2.6, 5), (3.6, -4))},
+    'torso': {'rotation': k((0, 0), (0.7, -2), (2.7, -2), (3.3, 0))},
+    'eye_r': {'scaleY': k((0, 1), (1.7, 1, 'easeIn'), (1.8, 0.12), (2.05, 0.12, 'easeOut'), (2.15, 1))},
+    'brow_r': {'y': k((0, 2), (0.5, -5), (2.8, -4), (3.6, 2))},
+    'brow_l': {'y': k((0, 2), (0.5, -5), (2.8, -4), (3.6, 2))},
+    **_b,
+}, 'slots': _s})
+
+# Wave: full height, for "Welcome back! How was it?" (a small bounce while he waves).
+_b, _s = wave(0.1, 2.4)
+clips.append({'name': 'Wave', 'duration': 2.6, 'loop': False, 'additive': True, 'bones': {
+    'root': {'y': k((0, 0, 'easeOut'), (0.25, -8, 'easeIn'), (0.5, 0), (2.6, 0))},
+    'head': {'rotation': k((0, 0), (0.5, 5), (2.0, 4), (2.6, 0))},
+    'torso': {'rotation': k((0, 0), (0.5, -2), (2.0, -2), (2.5, 0))},
+    **_b,
+}, 'slots': _s})
+
+# PeekWave: the return-visit greeting, at peek height (holds the Peek end pose: root 160, head 5).
+_b, _s = wave(0.05, 2.2)
+clips.append({'name': 'PeekWave', 'duration': 2.3, 'loop': False, 'additive': True, 'bones': {
+    'root': {'y': k((0, 160), (2.3, 160))},
+    'head': {'rotation': k((0, 5), (0.5, 7), (1.8, 6), (2.3, 5))},
+    'pupil_r': {'x': k((0, 3.5), (2.3, 3.5)), 'y': k((0, 2), (2.3, 2))},
+    'pupil_l': {'x': k((0, 3.5), (2.3, 3.5)), 'y': k((0, 2), (2.3, 2))},
+    **_b,
+}, 'slots': _s})
 
 # PeekUp: rises to peek height for a short comment (section lines in calm mode), then sinks back.
 clips.append({'name': 'PeekUp', 'duration': 3.8, 'loop': False, 'additive': True, 'bones': {

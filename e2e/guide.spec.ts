@@ -70,8 +70,10 @@ test.describe('first visit', () => {
     // The world opened in another tab: this one loses focus, then gets it back.
     await page.evaluate(() => window.dispatchEvent(new Event('blur')));
     await page.evaluate(() => window.dispatchEvent(new Event('focus')));
-    await waitForState(page, ['WelcomeRise', 'WelcomeBack']);
-    await expect(bubble(page)).toHaveAttribute('aria-label', 'Welcome back! How was it?', { timeout: 5_000 });
+    // He waves first (no bubble over the hand), then says it.
+    await waitForState(page, 'WelcomeWave');
+    await expect(bubble(page)).toHaveCount(0);
+    await expect(bubble(page)).toHaveAttribute('aria-label', 'Welcome back! How was it?', { timeout: 8_000 });
   });
 
   test('bubble link accepts the invitation', async ({ page }) => {

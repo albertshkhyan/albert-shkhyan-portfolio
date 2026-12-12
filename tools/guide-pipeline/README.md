@@ -9,6 +9,7 @@ public/images/ui-guide-character-click-here.png      source artwork (bubble bake
         │ scripts/cut.py            OpenCV masks + inpainting → 17 rig layers + layers.json
         │ scripts/cleanup_layers.py dark-theme cleanup (grey wall shading, specks)
         │ scripts/closed_mouth.py   closed smile / rest / MBP mouths, same box as the grin
+        │ scripts/wave_hand.py      open waving hand (forearm_wave) grown from the forearm art
         ▼
 masters/                       committed full-resolution layers (the preserved character art)
         │ character/rig.json         bones, slots, z-order, mouth attachments
@@ -55,7 +56,8 @@ is intended, then review the PNGs in `e2e/guide.visual.spec.ts-snapshots/`).
 - **Art**: change the cut scripts, `--update-masters`, then `guide:build`. Pupils move ±4.5 px:
   keep them inside the eye layers. The old open grin is the `grin` mouth (Expr_beaming).
 - **Runtime**: edit `runtime/src` (keep `runtime/local.patch` = diff against upstream
-  @ 7117287 up to date), then `npm run guide:runtime`. Types: `src/vendor/animatic/animatic-runtime.d.ts`.
+  @ 7117287 up to date), then `npm run guide:runtime`. Local changes: skeleton fixes and
+  `mixer.ts` applying attachment keys from additive tracks (needed for the wave hand swap). Types: `src/vendor/animatic/animatic-runtime.d.ts`.
 
 Known, accepted QA warning: `Tap` — forearm_r drifts 6 px from its parent at the jab peak (hidden by the sleeve).
 

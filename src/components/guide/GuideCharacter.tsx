@@ -29,6 +29,7 @@ const UPPER_ARM_SHARE = 0.6;
 /** States where he is lower in the hole (shoulder height: the bubble follows). */
 const LOW_POSE = new Set([
   'Peeking',
+  'PeekWaving',
   'PeekGreeting',
   'Ducking',
   'RestSay_experience',

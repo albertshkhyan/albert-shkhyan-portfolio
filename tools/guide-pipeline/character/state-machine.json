@@ -224,7 +224,7 @@
     },
     {
      "event": "RETURNED",
-     "target": "WelcomeBack"
+     "target": "WelcomeWave"
     }
    ]
   },
@@ -272,7 +272,7 @@
     },
     {
      "event": "RETURNED",
-     "target": "WelcomeBack"
+     "target": "WelcomeWave"
     }
    ]
   },
@@ -319,7 +319,7 @@
     },
     {
      "event": "RETURNED",
-     "target": "WelcomeBack"
+     "target": "WelcomeWave"
     }
    ]
   },
@@ -367,7 +367,7 @@
     },
     {
      "event": "RETURNED",
-     "target": "WelcomeBack"
+     "target": "WelcomeWave"
     }
    ]
   },
@@ -414,7 +414,7 @@
     },
     {
      "event": "RETURNED",
-     "target": "WelcomeBack"
+     "target": "WelcomeWave"
     }
    ]
   },
@@ -442,7 +442,7 @@
     },
     {
      "event": "RETURNED",
-     "target": "WelcomeBack"
+     "target": "WelcomeWave"
     }
    ]
   },
@@ -525,7 +525,7 @@
     },
     {
      "event": "RETURNED",
-     "target": "WelcomeBack"
+     "target": "WelcomeWave"
     }
    ]
   },
@@ -569,7 +569,7 @@
     },
     {
      "event": "RETURNED",
-     "target": "WelcomeBack"
+     "target": "WelcomeWave"
     }
    ]
   },
@@ -613,7 +613,7 @@
     },
     {
      "event": "RETURNED",
-     "target": "WelcomeBack"
+     "target": "WelcomeWave"
     }
    ]
   },
@@ -657,7 +657,7 @@
     },
     {
      "event": "RETURNED",
-     "target": "WelcomeBack"
+     "target": "WelcomeWave"
     }
    ]
   },
@@ -693,7 +693,7 @@
    "transitions": [
     {
      "event": "ON_ANIMATION_END",
-     "target": "PeekGreeting"
+     "target": "PeekWaving"
     },
     {
      "event": "MENU_OPEN",
@@ -790,7 +790,7 @@
     },
     {
      "event": "RETURNED",
-     "target": "WelcomeBack"
+     "target": "WelcomeWave"
     }
    ]
   },
@@ -888,7 +888,7 @@
     },
     {
      "event": "RETURNED",
-     "target": "WelcomeBack"
+     "target": "WelcomeWave"
     }
    ]
   },
@@ -947,7 +947,7 @@
     },
     {
      "event": "RETURNED",
-     "target": "WelcomeBack"
+     "target": "WelcomeWave"
     }
    ]
   },
@@ -1320,7 +1320,7 @@
    "transitions": [
     {
      "event": "ON_ANIMATION_END",
-     "target": "WelcomeBack"
+     "target": "WelcomeWave"
     }
    ]
   },
@@ -1365,7 +1365,42 @@
     },
     {
      "event": "RETURNED",
+     "target": "WelcomeWave"
+    }
+   ]
+  },
+  "WelcomeWave": {
+   "clip": "Wave",
+   "additive": null,
+   "mix": 0.25,
+   "expression": "beaming",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
      "target": "WelcomeBack"
+    },
+    {
+     "event": "MENU_OPEN",
+     "target": "Presenting"
+    }
+   ]
+  },
+  "PeekWaving": {
+   "clip": "PeekWave",
+   "hold": true,
+   "expression": "beaming",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "PeekGreeting"
+    },
+    {
+     "event": "MENU_OPEN",
+     "target": "Presenting"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Rising"
     }
    ]
   }

@@ -49,16 +49,18 @@ https://github.com/albertshkhyan/animatic-mcp).
 
 Flow (state machine): `Hidden → BreakingScreen → Emerging → Pointing → Waiting → Nudging →
 WaitingMore → BeingPlayful → WaitingLast → Settling → Resting` (calm mode after ~55 s idle).
-- Calm life: `Resting →(12 s) RestLook → RestingB →(16 s) RestHello → Resting`; `CTX_* →
+- Calm life: `Resting →(12 s) RestLook → RestingB →(16 s) RestHello → Resting`
+  (RestHello = a real open-hand wave: the right forearm swaps to its `wave` attachment); `CTX_* →
   RestSay_*` (peeks up for one short line); mouse near (WAKE), FAB hover, click / tap on him →
   `Rising → Pointing`.
 - Cards: button (MENU_OPEN) / bubble link / click on him while awake → `Presenting → Browsing`
   (the dock steps aside via `data-menu="open"`); `CARD_SOLAR / CARD_ANIME → Say_solar / Say_anime`,
   `CARD_LEAVE → Browsing`; `MENU_CLOSE → MaybeLater → WaitingMore`; `WORLD_CHOSEN → Celebrating
   ("See you there!") → Settling`. Back in the tab after a world (blur/hidden, then focus/visible):
-  `RETURNED → WelcomeRise → WelcomeBack ("Welcome back! How was it?")`.
+  `RETURNED → WelcomeRise → WelcomeWave → WelcomeBack ("Welcome back! How was it?")` (he waves
+  first, then talks, so the bubble never covers the hand).
 - Esc with the cards open only closes them; closed, it dismisses him (`ON_DISMISS → Leaving → Gone`).
-- Return visit: `PeekHidden → PeekBreak → Peeking → PeekGreeting ("Hey, welcome back!") → Ducking →
+- Return visit: `PeekHidden → PeekBreak → Peeking → PeekWaving → PeekGreeting ("Hey, welcome back!") → Ducking →
   Resting`. Another load in the same tab: `ResidentHidden → ResidentBreak → Arriving → Resting`.
 
 **When he does not show up, it is by design**: he was dismissed in this tab
@@ -76,6 +78,9 @@ Gotchas:
   `useAttention.ts` (GAZE, LEAN_STATES) and `e2e/`. Rename everywhere or not at all.
 - Stage geometry (760×600, character at 390,10, hole, `clipAboveY`) lives in
   `tools/guide-pipeline/character/state-machine.json` and `STAGE` in `GuideCharacter.tsx`.
+- The right forearm slot has two attachments, `point` (default) and `wave` (open hand, layer
+  `forearm_wave`, drawn by `scripts/wave_hand.py`); clips swap them with `att(...)` in `clips.py`.
+  The vendored mixer is patched to apply attachment keys from additive tracks too.
 - Clips built at runtime (`AimFab`) must include `slots: {}` and `events: []` (no schema parsing).
 - The app tsconfig has `erasableSyntaxOnly`, so the runtime is consumed as a JS bundle + `.d.ts`,
   never as TS source.

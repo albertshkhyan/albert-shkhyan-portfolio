@@ -177,6 +177,8 @@ export class Mixer {
             out.channels[key] = isScale ? below(key) * lerp(1, val, w) : below(key) + val * w;
           }
         }
+        // Attachment swaps (e.g. an open hand during a gesture) apply from additive clips too.
+        blendAttachments(s, t.from, alpha, last, out);
         t.last = last;
         continue;
       }
@@ -190,14 +192,7 @@ export class Mixer {
         if (key in s.channels) last.channels[key] = target;
         out.channels[key] = lerp(base, v, w);
       }
-      const slots = new Set([...Object.keys(s.attachments), ...Object.keys(t.from?.attachments ?? {})]);
-      for (const slot of slots) {
-        const hasNew = slot in s.attachments;
-        if (hasNew) last.attachments[slot] = s.attachments[slot]!;
-        const pick = hasNew && (alpha >= 0.5 || !(slot in (t.from?.attachments ?? {})));
-        if (pick) out.attachments[slot] = s.attachments[slot]!;
-        else if (t.from && slot in t.from.attachments && alpha < 0.5) out.attachments[slot] = t.from.attachments[slot]!;
-      }
+      blendAttachments(s, t.from, alpha, last, out);
       const ops = new Set([...Object.keys(s.opacity), ...Object.keys(t.from?.opacity ?? {})]);
       for (const slot of ops) {
         const base = out.opacity[slot] ?? 1;
@@ -209,6 +204,19 @@ export class Mixer {
       t.last = last;
     }
     return out;
+  }
+}
+
+/** Attachments switch (no blending): the new one wins once the cross-fade is half way. */
+type WithAttachments = { attachments: Record<string, string | null> };
+function blendAttachments(s: WithAttachments, from: WithAttachments | null, alpha: number, last: WithAttachments, out: WithAttachments) {
+  const slots = new Set([...Object.keys(s.attachments), ...Object.keys(from?.attachments ?? {})]);
+  for (const slot of slots) {
+    const hasNew = slot in s.attachments;
+    if (hasNew) last.attachments[slot] = s.attachments[slot]!;
+    const pick = hasNew && (alpha >= 0.5 || !(slot in (from?.attachments ?? {})));
+    if (pick) out.attachments[slot] = s.attachments[slot]!;
+    else if (from && slot in from.attachments && alpha < 0.5) out.attachments[slot] = from.attachments[slot]!;
   }
 }
 

@@ -116,7 +116,7 @@
     292
    ],
    "minRotation": -25,
-   "maxRotation": 25
+   "maxRotation": 170
   },
   {
    "id": "forearm_r",
@@ -180,7 +180,16 @@
    "slot": "forearm_r",
    "layer": "forearm",
    "bone": "forearm_r",
-   "z": 1
+   "z": 1,
+   "attachment": "point",
+   "isDefault": true
+  },
+  {
+   "slot": "forearm_r",
+   "layer": "forearm_wave",
+   "bone": "forearm_r",
+   "z": 1,
+   "attachment": "wave"
   },
   {
    "slot": "sleeve_r",

@@ -42,11 +42,6 @@
    "waitForInteraction": true
   },
   {
-   "id": "explore",
-   "text": "Let\u2019s explore!",
-   "duration": 900
-  },
-  {
    "id": "cta_experience",
    "text": "Like my work? Peek here!",
    "links": [
@@ -93,6 +88,56 @@
   {
    "id": "welcome",
    "text": "Hey, welcome back!",
+   "duration": 1500
+  },
+  {
+   "id": "pick",
+   "text": "Pick a world!",
+   "duration": 1600
+  },
+  {
+   "id": "solar",
+   "text": "To the stars!",
+   "duration": 1400
+  },
+  {
+   "id": "anime",
+   "text": "Shadow mode!",
+   "duration": 1400
+  },
+  {
+   "id": "bye",
+   "text": "See you there!",
+   "duration": 1100
+  },
+  {
+   "id": "returned",
+   "text": "Welcome back! How was it?",
+   "duration": 2000
+  },
+  {
+   "id": "later",
+   "text": "Maybe later!",
+   "duration": 1100
+  },
+  {
+   "id": "calm_experience",
+   "text": "That\u2019s my day job!",
+   "duration": 1500
+  },
+  {
+   "id": "calm_projects",
+   "text": "Fun stuff here!",
+   "duration": 1500
+  },
+  {
+   "id": "calm_skills",
+   "text": "My toolbox!",
+   "duration": 1500
+  },
+  {
+   "id": "calm_end",
+   "text": "Thanks for reading!",
    "duration": 1500
   }
  ],
@@ -149,17 +194,17 @@
      "target": "Hyped"
     },
     {
-     "event": "FAB_CLICK",
-     "target": "Celebrating"
+     "event": "MENU_OPEN",
+     "target": "Presenting"
     },
     {
      "event": "ON_CLICK",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "ON_LINK",
      "link": "cta",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "CTX_EXPERIENCE",
@@ -176,6 +221,10 @@
     {
      "event": "CTX_END",
      "target": "Say_end"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeBack"
     }
    ]
   },
@@ -193,17 +242,17 @@
      "target": "Hyped"
     },
     {
-     "event": "FAB_CLICK",
-     "target": "Celebrating"
+     "event": "MENU_OPEN",
+     "target": "Presenting"
     },
     {
      "event": "ON_CLICK",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "ON_LINK",
      "link": "cta",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "CTX_EXPERIENCE",
@@ -220,6 +269,10 @@
     {
      "event": "CTX_END",
      "target": "Say_end"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeBack"
     }
    ]
   },
@@ -236,17 +289,17 @@
      "target": "Hyped"
     },
     {
-     "event": "FAB_CLICK",
-     "target": "Celebrating"
+     "event": "MENU_OPEN",
+     "target": "Presenting"
     },
     {
      "event": "ON_CLICK",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "ON_LINK",
      "link": "cta",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "CTX_EXPERIENCE",
@@ -263,6 +316,10 @@
     {
      "event": "CTX_END",
      "target": "Say_end"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeBack"
     }
    ]
   },
@@ -272,7 +329,7 @@
    "transitions": [
     {
      "event": "ON_TIMEOUT",
-     "after": 10000,
+     "after": 20000,
      "target": "BeingPlayful"
     },
     {
@@ -280,17 +337,17 @@
      "target": "Hyped"
     },
     {
-     "event": "FAB_CLICK",
-     "target": "Celebrating"
+     "event": "MENU_OPEN",
+     "target": "Presenting"
     },
     {
      "event": "ON_CLICK",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "ON_LINK",
      "link": "cta",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "CTX_EXPERIENCE",
@@ -307,6 +364,10 @@
     {
      "event": "CTX_END",
      "target": "Say_end"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeBack"
     }
    ]
   },
@@ -323,17 +384,17 @@
      "target": "Hyped"
     },
     {
-     "event": "FAB_CLICK",
-     "target": "Celebrating"
+     "event": "MENU_OPEN",
+     "target": "Presenting"
     },
     {
      "event": "ON_CLICK",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "ON_LINK",
      "link": "cta",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "CTX_EXPERIENCE",
@@ -350,6 +411,10 @@
     {
      "event": "CTX_END",
      "target": "Say_end"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeBack"
     }
    ]
   },
@@ -363,17 +428,21 @@
      "target": "Waiting"
     },
     {
-     "event": "FAB_CLICK",
-     "target": "Celebrating"
+     "event": "MENU_OPEN",
+     "target": "Presenting"
     },
     {
      "event": "ON_CLICK",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "ON_LINK",
      "link": "cta",
-     "target": "Celebrating"
+     "target": "Presenting"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeBack"
     }
    ]
   },
@@ -382,7 +451,7 @@
    "additive": null,
    "mix": 0.2,
    "expression": "joy",
-   "dialogue": "explore",
+   "dialogue": "bye",
    "emit": [
     "guide:celebrate"
    ],
@@ -390,7 +459,7 @@
    "transitions": [
     {
      "event": "ON_DIALOGUE_END",
-     "target": "Leaving"
+     "target": "Settling"
     }
    ]
   },
@@ -430,17 +499,17 @@
      "target": "Hyped"
     },
     {
-     "event": "FAB_CLICK",
-     "target": "Celebrating"
+     "event": "MENU_OPEN",
+     "target": "Presenting"
     },
     {
      "event": "ON_CLICK",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "ON_LINK",
      "link": "cta",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "CTX_PROJECTS",
@@ -453,6 +522,10 @@
     {
      "event": "CTX_END",
      "target": "Say_end"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeBack"
     }
    ]
   },
@@ -470,17 +543,17 @@
      "target": "Hyped"
     },
     {
-     "event": "FAB_CLICK",
-     "target": "Celebrating"
+     "event": "MENU_OPEN",
+     "target": "Presenting"
     },
     {
      "event": "ON_CLICK",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "ON_LINK",
      "link": "cta",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "CTX_EXPERIENCE",
@@ -493,6 +566,10 @@
     {
      "event": "CTX_END",
      "target": "Say_end"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeBack"
     }
    ]
   },
@@ -510,17 +587,17 @@
      "target": "Hyped"
     },
     {
-     "event": "FAB_CLICK",
-     "target": "Celebrating"
+     "event": "MENU_OPEN",
+     "target": "Presenting"
     },
     {
      "event": "ON_CLICK",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "ON_LINK",
      "link": "cta",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "CTX_EXPERIENCE",
@@ -533,6 +610,10 @@
     {
      "event": "CTX_END",
      "target": "Say_end"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeBack"
     }
    ]
   },
@@ -550,17 +631,17 @@
      "target": "Hyped"
     },
     {
-     "event": "FAB_CLICK",
-     "target": "Celebrating"
+     "event": "MENU_OPEN",
+     "target": "Presenting"
     },
     {
      "event": "ON_CLICK",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "ON_LINK",
      "link": "cta",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "CTX_EXPERIENCE",
@@ -573,6 +654,10 @@
     {
      "event": "CTX_SKILLS",
      "target": "Say_skills"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeBack"
     }
    ]
   },
@@ -611,17 +696,17 @@
      "target": "PeekGreeting"
     },
     {
-     "event": "FAB_CLICK",
-     "target": "Celebrating"
+     "event": "MENU_OPEN",
+     "target": "Presenting"
     },
     {
      "event": "ON_CLICK",
-     "target": "Celebrating"
+     "target": "Rising"
     },
     {
      "event": "ON_LINK",
      "link": "cta",
-     "target": "Celebrating"
+     "target": "Rising"
     }
    ]
   },
@@ -634,30 +719,30 @@
      "target": "Ducking"
     },
     {
-     "event": "FAB_CLICK",
-     "target": "Celebrating"
+     "event": "MENU_OPEN",
+     "target": "Presenting"
     },
     {
      "event": "ON_CLICK",
-     "target": "Celebrating"
+     "target": "Rising"
     },
     {
      "event": "ON_LINK",
      "link": "cta",
-     "target": "Celebrating"
+     "target": "Rising"
     }
    ]
   },
   "Ducking": {
-   "clip": "Duck",
+   "clip": "PeekSettle",
    "hold": true,
    "dialogue": "clear",
-   "expression": "beaming",
+   "expression": "calm",
    "interruptible": false,
    "transitions": [
     {
      "event": "ON_ANIMATION_END",
-     "target": "Gone"
+     "target": "Resting"
     }
    ]
   },
@@ -667,7 +752,7 @@
    "transitions": [
     {
      "event": "ON_TIMEOUT",
-     "after": 10000,
+     "after": 25000,
      "target": "Settling"
     },
     {
@@ -675,17 +760,17 @@
      "target": "Hyped"
     },
     {
-     "event": "FAB_CLICK",
-     "target": "Celebrating"
+     "event": "MENU_OPEN",
+     "target": "Presenting"
     },
     {
      "event": "ON_CLICK",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "ON_LINK",
      "link": "cta",
-     "target": "Celebrating"
+     "target": "Presenting"
     },
     {
      "event": "CTX_EXPERIENCE",
@@ -702,6 +787,10 @@
     {
      "event": "CTX_END",
      "target": "Say_end"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeBack"
     }
    ]
   },
@@ -724,23 +813,28 @@
      "target": "Rising"
     },
     {
-     "event": "FAB_CLICK",
-     "target": "Celebrating"
-    },
-    {
      "event": "ON_CLICK",
-     "target": "Celebrating"
+     "target": "Rising"
     },
     {
-     "event": "ON_LINK",
-     "link": "cta",
-     "target": "Celebrating"
+     "event": "MENU_OPEN",
+     "target": "Presenting"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeRise"
     }
    ]
   },
   "Resting": {
    "expression": "calm",
+   "dialogue": "clear",
    "transitions": [
+    {
+     "event": "ON_TIMEOUT",
+     "after": 12000,
+     "target": "RestLook"
+    },
     {
      "event": "FAB_HOVER",
      "target": "Rising"
@@ -750,28 +844,528 @@
      "target": "Rising"
     },
     {
-     "event": "FAB_CLICK",
-     "target": "Celebrating"
-    },
-    {
      "event": "ON_CLICK",
-     "target": "Celebrating"
+     "target": "Rising"
     },
     {
-     "event": "ON_LINK",
-     "link": "cta",
-     "target": "Celebrating"
+     "event": "MENU_OPEN",
+     "target": "Presenting"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeRise"
+    },
+    {
+     "event": "CTX_EXPERIENCE",
+     "target": "RestSay_experience"
+    },
+    {
+     "event": "CTX_PROJECTS",
+     "target": "RestSay_projects"
+    },
+    {
+     "event": "CTX_SKILLS",
+     "target": "RestSay_skills"
+    },
+    {
+     "event": "CTX_END",
+     "target": "RestSay_end"
     }
    ]
   },
   "Rising": {
    "clip": "Rise",
    "expression": "happy",
-   "interruptible": false,
+   "interruptible": true,
    "transitions": [
     {
      "event": "ON_ANIMATION_END",
      "target": "Pointing"
+    },
+    {
+     "event": "MENU_OPEN",
+     "target": "Presenting"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeBack"
+    }
+   ]
+  },
+  "Presenting": {
+   "clip": "Playful",
+   "additive": null,
+   "mix": 0.25,
+   "expression": "excited",
+   "dialogue": "pick",
+   "emit": [
+    "guide:present"
+   ],
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Browsing"
+    },
+    {
+     "event": "CARD_SOLAR",
+     "target": "Say_solar"
+    },
+    {
+     "event": "CARD_ANIME",
+     "target": "Say_anime"
+    },
+    {
+     "event": "WORLD_CHOSEN",
+     "target": "Celebrating"
+    },
+    {
+     "event": "MENU_CLOSE",
+     "target": "MaybeLater"
+    }
+   ]
+  },
+  "Browsing": {
+   "clip": null,
+   "additive": null,
+   "expression": "happy",
+   "transitions": [
+    {
+     "event": "CARD_SOLAR",
+     "target": "Say_solar"
+    },
+    {
+     "event": "CARD_ANIME",
+     "target": "Say_anime"
+    },
+    {
+     "event": "WORLD_CHOSEN",
+     "target": "Celebrating"
+    },
+    {
+     "event": "MENU_CLOSE",
+     "target": "MaybeLater"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeBack"
+    }
+   ]
+  },
+  "Say_solar": {
+   "clip": "Hyped",
+   "additive": null,
+   "mix": 0.2,
+   "expression": "excited",
+   "dialogue": "solar",
+   "transitions": [
+    {
+     "event": "CARD_LEAVE",
+     "target": "Browsing"
+    },
+    {
+     "event": "CARD_ANIME",
+     "target": "Say_anime"
+    },
+    {
+     "event": "WORLD_CHOSEN",
+     "target": "Celebrating"
+    },
+    {
+     "event": "MENU_CLOSE",
+     "target": "MaybeLater"
+    }
+   ]
+  },
+  "Say_anime": {
+   "clip": "Hyped",
+   "additive": null,
+   "mix": 0.2,
+   "expression": "beaming",
+   "dialogue": "anime",
+   "transitions": [
+    {
+     "event": "CARD_LEAVE",
+     "target": "Browsing"
+    },
+    {
+     "event": "CARD_SOLAR",
+     "target": "Say_solar"
+    },
+    {
+     "event": "WORLD_CHOSEN",
+     "target": "Celebrating"
+    },
+    {
+     "event": "MENU_CLOSE",
+     "target": "MaybeLater"
+    }
+   ]
+  },
+  "ResidentHidden": {
+   "visible": false,
+   "clip": null,
+   "additive": null,
+   "dialogue": "clear",
+   "transitions": [
+    {
+     "event": "ON_TIMEOUT",
+     "after": 900,
+     "target": "ResidentBreak"
+    }
+   ]
+  },
+  "ResidentBreak": {
+   "visible": false,
+   "effect": "screenBreak",
+   "interruptible": false,
+   "transitions": [
+    {
+     "event": "ON_EFFECT_END",
+     "target": "Arriving"
+    }
+   ]
+  },
+  "Arriving": {
+   "visible": true,
+   "clip": "Arrive",
+   "hold": true,
+   "expression": "calm",
+   "interruptible": false,
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Resting"
+    }
+   ]
+  },
+  "RestLook": {
+   "clip": "RestLook",
+   "hold": true,
+   "mix": 0.4,
+   "expression": "happy",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "RestingB"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Rising"
+    },
+    {
+     "event": "WAKE",
+     "target": "Rising"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Rising"
+    },
+    {
+     "event": "MENU_OPEN",
+     "target": "Presenting"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeRise"
+    },
+    {
+     "event": "CTX_EXPERIENCE",
+     "target": "RestSay_experience"
+    },
+    {
+     "event": "CTX_PROJECTS",
+     "target": "RestSay_projects"
+    },
+    {
+     "event": "CTX_SKILLS",
+     "target": "RestSay_skills"
+    },
+    {
+     "event": "CTX_END",
+     "target": "RestSay_end"
+    }
+   ]
+  },
+  "RestingB": {
+   "expression": "calm",
+   "dialogue": "clear",
+   "transitions": [
+    {
+     "event": "ON_TIMEOUT",
+     "after": 16000,
+     "target": "RestHello"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Rising"
+    },
+    {
+     "event": "WAKE",
+     "target": "Rising"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Rising"
+    },
+    {
+     "event": "MENU_OPEN",
+     "target": "Presenting"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeRise"
+    },
+    {
+     "event": "CTX_EXPERIENCE",
+     "target": "RestSay_experience"
+    },
+    {
+     "event": "CTX_PROJECTS",
+     "target": "RestSay_projects"
+    },
+    {
+     "event": "CTX_SKILLS",
+     "target": "RestSay_skills"
+    },
+    {
+     "event": "CTX_END",
+     "target": "RestSay_end"
+    }
+   ]
+  },
+  "RestHello": {
+   "clip": "RestHello",
+   "hold": true,
+   "mix": 0.35,
+   "expression": "beaming",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Resting"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Rising"
+    },
+    {
+     "event": "WAKE",
+     "target": "Rising"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Rising"
+    },
+    {
+     "event": "MENU_OPEN",
+     "target": "Presenting"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeRise"
+    },
+    {
+     "event": "CTX_EXPERIENCE",
+     "target": "RestSay_experience"
+    },
+    {
+     "event": "CTX_PROJECTS",
+     "target": "RestSay_projects"
+    },
+    {
+     "event": "CTX_SKILLS",
+     "target": "RestSay_skills"
+    },
+    {
+     "event": "CTX_END",
+     "target": "RestSay_end"
+    }
+   ]
+  },
+  "RestSay_experience": {
+   "clip": "PeekUp",
+   "hold": true,
+   "mix": 0.35,
+   "expression": "happy",
+   "dialogue": "calm_experience",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Resting"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Rising"
+    },
+    {
+     "event": "WAKE",
+     "target": "Rising"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Rising"
+    },
+    {
+     "event": "MENU_OPEN",
+     "target": "Presenting"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeRise"
+    }
+   ]
+  },
+  "RestSay_projects": {
+   "clip": "PeekUp",
+   "hold": true,
+   "mix": 0.35,
+   "expression": "happy",
+   "dialogue": "calm_projects",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Resting"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Rising"
+    },
+    {
+     "event": "WAKE",
+     "target": "Rising"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Rising"
+    },
+    {
+     "event": "MENU_OPEN",
+     "target": "Presenting"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeRise"
+    }
+   ]
+  },
+  "RestSay_skills": {
+   "clip": "PeekUp",
+   "hold": true,
+   "mix": 0.35,
+   "expression": "happy",
+   "dialogue": "calm_skills",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Resting"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Rising"
+    },
+    {
+     "event": "WAKE",
+     "target": "Rising"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Rising"
+    },
+    {
+     "event": "MENU_OPEN",
+     "target": "Presenting"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeRise"
+    }
+   ]
+  },
+  "RestSay_end": {
+   "clip": "PeekUp",
+   "hold": true,
+   "mix": 0.35,
+   "expression": "happy",
+   "dialogue": "calm_end",
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "Resting"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Rising"
+    },
+    {
+     "event": "WAKE",
+     "target": "Rising"
+    },
+    {
+     "event": "ON_CLICK",
+     "target": "Rising"
+    },
+    {
+     "event": "MENU_OPEN",
+     "target": "Presenting"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeRise"
+    }
+   ]
+  },
+  "WelcomeRise": {
+   "clip": "Rise",
+   "expression": "beaming",
+   "interruptible": false,
+   "transitions": [
+    {
+     "event": "ON_ANIMATION_END",
+     "target": "WelcomeBack"
+    }
+   ]
+  },
+  "WelcomeBack": {
+   "clip": "Playful",
+   "additive": null,
+   "mix": 0.25,
+   "expression": "beaming",
+   "dialogue": "returned",
+   "transitions": [
+    {
+     "event": "ON_DIALOGUE_END",
+     "target": "WaitingMore"
+    },
+    {
+     "event": "MENU_OPEN",
+     "target": "Presenting"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Hyped"
+    }
+   ]
+  },
+  "MaybeLater": {
+   "clip": null,
+   "additive": null,
+   "expression": "happy",
+   "dialogue": "later",
+   "transitions": [
+    {
+     "event": "ON_DIALOGUE_END",
+     "target": "WaitingMore"
+    },
+    {
+     "event": "MENU_OPEN",
+     "target": "Presenting"
+    },
+    {
+     "event": "FAB_HOVER",
+     "target": "Hyped"
+    },
+    {
+     "event": "RETURNED",
+     "target": "WelcomeBack"
     }
    ]
   }
@@ -788,6 +1382,10 @@
   {
    "event": "REPLAY_PEEK",
    "target": "PeekHidden"
+  },
+  {
+   "event": "REPLAY_RESIDENT",
+   "target": "ResidentHidden"
   }
  ]
 }

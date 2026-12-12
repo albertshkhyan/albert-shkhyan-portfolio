@@ -1,11 +1,17 @@
 import type { AnimatedCharacterHandle, MascotController } from '../../vendor/animatic/animatic-runtime.js';
 
-export type GuideMode = 'full' | 'peek';
+/**
+ * full: first visit (breaks in, points, invites). peek: later visit ("welcome back", then calm mode).
+ * resident: another page load in the same tab (straight into calm mode, no greeting).
+ */
+export type GuideMode = 'full' | 'peek' | 'resident';
 
-/** Shown at most once per tab session. */
+/** The introduction (full or peek) has played in this tab: later loads get the resident guide. */
 export const GUIDE_SEEN_KEY = 'portfolio:guide-seen';
 /** The visitor has seen the full introduction: later visits get the short "welcome back" peek. */
 export const GUIDE_MET_KEY = 'portfolio:guide-met';
+/** The visitor dismissed him (Esc / the bubble's ×): no guide for the rest of the tab session. */
+export const GUIDE_DISMISSED_KEY = 'portfolio:guide-dismissed';
 
 const session = () => sessionStorage;
 const local = () => localStorage;
@@ -29,16 +35,18 @@ function writeFlag(storage: () => Storage, key: string, on: boolean) {
 
 export const markGuideMet = () => writeFlag(local, GUIDE_MET_KEY, true);
 export const markGuideSeen = () => writeFlag(session, GUIDE_SEEN_KEY, true);
+export const markGuideDismissed = () => writeFlag(session, GUIDE_DISMISSED_KEY, true);
 
 /** Forget that this browser has seen the guide (next load gets the full introduction). */
 export function resetGuideFlags() {
   writeFlag(session, GUIDE_SEEN_KEY, false);
+  writeFlag(session, GUIDE_DISMISSED_KEY, false);
   writeFlag(local, GUIDE_MET_KEY, false);
 }
 
 /**
  * `?guide=` URL switch (any build; handy for checking a deploy too):
- * - full / peek: play that version now, whatever the visitor has seen
+ * - full / peek / resident: play that version now, whatever the visitor has seen
  * - off: no guide on this load
  * - reset: forget the saved flags, then behave like a first visit
  */
@@ -47,7 +55,7 @@ type GuideOverride = GuideMode | 'off' | 'reset';
 function urlOverride(): GuideOverride | null {
   try {
     const v = new URLSearchParams(window.location.search).get('guide');
-    return v === 'full' || v === 'peek' || v === 'off' || v === 'reset' ? v : null;
+    return v === 'full' || v === 'peek' || v === 'resident' || v === 'off' || v === 'reset' ? v : null;
   } catch {
     return null;
   }
@@ -57,9 +65,10 @@ function urlOverride(): GuideOverride | null {
 export function initialGuideMode(): GuideMode | null {
   const override = urlOverride();
   if (override === 'off') return null;
-  if (override === 'full' || override === 'peek') return override;
+  if (override === 'full' || override === 'peek' || override === 'resident') return override;
   if (override === 'reset') resetGuideFlags();
-  if (readFlag(session, GUIDE_SEEN_KEY)) return null;
+  if (readFlag(session, GUIDE_DISMISSED_KEY)) return null;
+  if (readFlag(session, GUIDE_SEEN_KEY)) return 'resident';
   return readFlag(local, GUIDE_MET_KEY) ? 'peek' : 'full';
 }
 

@@ -2,8 +2,9 @@
 
 Personal portfolio / resume: Vite 7 + React 19 + TypeScript, Tailwind 4, Framer Motion. One page
 (`src/App.tsx`): resume in two columns (`src/components/resume/`, data in `src/data/`), theme
-toggle (light / dark / system), and a floating button (FAB) with links to the other portfolios,
-introduced by an **animated guide character**.
+toggle (light / dark / system), and a floating button (FAB) that opens two small illustrated
+"world" cards (links to the other portfolios, `src/components/worlds/`), introduced by an
+**animated guide character**.
 
 ## Commands
 
@@ -23,16 +24,20 @@ e2e suite (visual baselines are macOS-only, so CI skips them). Deploys: GitHub P
 
 ## The animated guide
 
-He breaks through the screen next to the FAB, points at it ("Curious? Click here!"), reacts to
-hover, celebrates on click and leaves. Built with **animatic** (2D cut-out rig + state machine,
+He is a resident companion: he breaks through the screen next to the FAB, points at it ("Curious?
+Click here!"), reacts to hover; when the cards open he steps aside and presents them ("Pick a
+world!"), reacts to each card, says goodbye when a world is chosen and welcome back when the visitor
+returns to the tab. Between interactions he rests in the hole (face visible, blinking, breathing,
+glancing around, a hello now and then). Only a dismissal (Esc / the bubble's ×) removes him. Built with **animatic** (2D cut-out rig + state machine,
 https://github.com/albertshkhyan/animatic-mcp).
 
 | Where | What |
 | --- | --- |
-| `src/components/PortfolioLinksFab.tsx` | FAB + menu; mounts the guide (lazy chunk), forwards FAB hover/click/Escape to it. Reduced motion → static PNG. |
+| `src/components/PortfolioLinksFab.tsx` | FAB + world cards; mounts the guide (lazy chunk), forwards FAB hover, MENU_OPEN/CLOSE, CARD_* and WORLD_CHOSEN to it. Reduced motion → static PNG. |
+| `src/components/worlds/` | The floating world cards (lazy chunk): `FloatingWorlds.tsx` (disclosure, keyboard), `WorldArt.tsx` (hand-drawn SVG scenes), CSS animations; `worlds.ts` = links + accessible names (e2e relies on them). |
 | `src/components/guide/GuideCharacter.tsx` | Runtime host: aims the arm at the real FAB (AimFab overlay, measured), confetti, state → props. |
 | `src/components/guide/guideControls.ts` | Session/local flags, `?guide=` switch, dev handle `window.__guide`. |
-| `useAttention.ts` | Gaze (cursor / FAB per state), lean-in near the FAB (mixer track 6 weight), WAKE from calm mode. |
+| `useAttention.ts` | Gaze (cursor / FAB / hovered card per state), lean-in near the FAB (mixer track 6 weight), WAKE from calm mode. |
 | `useBubblePlacement.ts` | Picks bubble spot (side / compact / above) covering the least page text. |
 | `useSectionContext.ts` | Section-aware lines (CTX_* events) while the visitor reads. |
 | `useHoleDepth.ts` | Adds inner shadow / rim light to the runtime's hole SVG. |
@@ -43,16 +48,26 @@ https://github.com/albertshkhyan/animatic-mcp).
 | `e2e/` | Playwright functional + visual tests (README there). |
 
 Flow (state machine): `Hidden → BreakingScreen → Emerging → Pointing → Waiting → Nudging →
-WaitingMore → BeingPlayful → WaitingLast → Settling → Resting` (calm mode after ~30 s idle; mouse
-near → `Rising → Pointing`). `FAB_HOVER → Hyped`; click / bubble link → `Celebrating → Leaving →
-Gone`. Return visit: `PeekHidden → PeekBreak → Peeking → PeekGreeting ("Hey, welcome back!") →
-Ducking → Gone`.
+WaitingMore → BeingPlayful → WaitingLast → Settling → Resting` (calm mode after ~55 s idle).
+- Calm life: `Resting →(12 s) RestLook → RestingB →(16 s) RestHello → Resting`; `CTX_* →
+  RestSay_*` (peeks up for one short line); mouse near (WAKE), FAB hover, click / tap on him →
+  `Rising → Pointing`.
+- Cards: button (MENU_OPEN) / bubble link / click on him while awake → `Presenting → Browsing`
+  (the dock steps aside via `data-menu="open"`); `CARD_SOLAR / CARD_ANIME → Say_solar / Say_anime`,
+  `CARD_LEAVE → Browsing`; `MENU_CLOSE → MaybeLater → WaitingMore`; `WORLD_CHOSEN → Celebrating
+  ("See you there!") → Settling`. Back in the tab after a world (blur/hidden, then focus/visible):
+  `RETURNED → WelcomeRise → WelcomeBack ("Welcome back! How was it?")`.
+- Esc with the cards open only closes them; closed, it dismisses him (`ON_DISMISS → Leaving → Gone`).
+- Return visit: `PeekHidden → PeekBreak → Peeking → PeekGreeting ("Hey, welcome back!") → Ducking →
+  Resting`. Another load in the same tab: `ResidentHidden → ResidentBreak → Arriving → Resting`.
 
-**When he does not show up, it is usually by design**: at most once per tab
-(`sessionStorage portfolio:guide-seen`); after the full intro, later visits get the peek
-(`localStorage portfolio:guide-met`); reduced motion shows the static image. Dev switches:
+**When he does not show up, it is by design**: he was dismissed in this tab
+(`sessionStorage portfolio:guide-dismissed`), or `?guide=off`. Otherwise: first visit = full intro,
+later visits (`localStorage portfolio:guide-met`) = peek, more loads in the same tab
+(`sessionStorage portfolio:guide-seen`) = resident; reduced motion shows the static image (hidden
+while the cards are open). Dev switches:
 
-- `?guide=full` / `?guide=peek` — play that version regardless of flags
+- `?guide=full` / `?guide=peek` / `?guide=resident` — play that version regardless of flags
 - `?guide=off` — no guide; `?guide=reset` — forget the flags
 - dev console: `__guide.state`, `__guide.send('FAB_HOVER')`, `__guide.reset('peek')`, `__guide.controller`
 

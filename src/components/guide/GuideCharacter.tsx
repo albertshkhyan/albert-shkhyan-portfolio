@@ -26,8 +26,20 @@ const FINGERTIP = { x: 116, y: 544 };
 const MAX_AIM_DEG = 40;
 /** Share of the aim taken by the upper arm; the rest bends the elbow. */
 const UPPER_ARM_SHARE = 0.6;
-/** States where the peek animation holds him lower in the hole (the bubble follows). */
-const LOW_POSE = new Set(['Peeking', 'PeekGreeting', 'Ducking']);
+/** States where he is lower in the hole (shoulder height: the bubble follows). */
+const LOW_POSE = new Set([
+  'Peeking',
+  'PeekGreeting',
+  'Ducking',
+  'RestSay_experience',
+  'RestSay_projects',
+  'RestSay_skills',
+  'RestSay_end',
+]);
+/** First state per mode. */
+const INITIAL_STATE: Record<GuideMode, string> = { full: 'Hidden', peek: 'PeekHidden', resident: 'ResidentHidden' };
+/** He has arrived (and can present the cards) in these states: cards opened before that are caught up. */
+const ARRIVED = new Set(['Pointing', 'PeekGreeting', 'Resting']);
 
 
 interface GuideCharacterProps {
@@ -37,7 +49,11 @@ interface GuideCharacterProps {
   handleRef: RefObject<AnimatedCharacterHandle | null>;
   /** The navigation button the guide looks and points at. */
   targetRef: RefObject<HTMLElement | null>;
-  /** The visitor accepted the invitation (bubble link or character click). */
+  /** While the world cards are open: the card he looks at (null: he follows the cursor). */
+  lookRef: RefObject<HTMLElement | null>;
+  /** Whether the world cards are open (they may open before he has arrived). */
+  menuOpenRef: RefObject<boolean>;
+  /** The visitor accepted the invitation (button, bubble link or character click): open the cards. */
   onAccept: () => void;
   /** The guide has left the screen. */
   onGone: () => void;
@@ -81,12 +97,21 @@ function buildAimClip(handle: AnimatedCharacterHandle, target: HTMLElement): Cli
   };
 }
 
-export default function GuideCharacter({ mode, handleRef, targetRef, onAccept, onGone, onMet }: GuideCharacterProps) {
+export default function GuideCharacter({
+  mode,
+  handleRef,
+  targetRef,
+  lookRef,
+  menuOpenRef,
+  onAccept,
+  onGone,
+  onMet,
+}: GuideCharacterProps) {
   const [state, setState] = useState<string>('Hidden');
   const [confettiKey, setConfettiKey] = useState(0);
   const stateRef = useRef(state);
   const stageRef = useRef<HTMLDivElement>(null);
-  useAttention(handleRef, targetRef, stateRef);
+  useAttention(handleRef, targetRef, stateRef, lookRef);
   useBubblePlacement(stageRef);
   useHoleDepth(stageRef);
   useEffect(() => exposeGuideDevHandle(() => handleRef.current), [handleRef]);
@@ -123,29 +148,30 @@ export default function GuideCharacter({ mode, handleRef, targetRef, onAccept, o
       if (e.type === 'state') {
         stateRef.current = e.state;
         setState(e.state);
-        // Measure again just before he starts pointing (layout may have settled since load).
+        // Measure again just before he points (layout may have settled, or he was standing aside).
         if (e.state === 'Emerging') aim();
         if (e.state === 'Pointing') {
+          aim();
           onMet();
           // Woken up (or arrived) with the mouse already on the button: go straight to excited.
           if (targetRef.current?.matches(':hover')) queueMicrotask(() => handleRef.current?.send('FAB_HOVER'));
         }
+        // The cards were opened while he was still on his way: present them now.
+        if (ARRIVED.has(e.state) && menuOpenRef.current) queueMicrotask(() => handleRef.current?.send('MENU_OPEN'));
       }
-      if (e.type === 'app' && e.name === 'guide:celebrate') {
-        setConfettiKey((k) => k + 1);
-        onAccept();
-      }
+      if (e.type === 'app' && e.name === 'guide:present') onAccept();
+      if (e.type === 'app' && e.name === 'guide:celebrate') setConfettiKey((k) => k + 1);
       if (e.type === 'app' && e.name === 'guide:gone') onGone();
     },
-    [aim, onAccept, onGone, onMet, handleRef, targetRef],
+    [aim, onAccept, onGone, onMet, handleRef, targetRef, menuOpenRef],
   );
 
-  // Section-aware lines while he waits (full mode only; the state machine ignores them when busy).
+  // Section-aware lines while he waits or rests (the state machine ignores them when he is busy).
   const say = useCallback(
     (ctx: GuideContext) => handleRef.current?.send(`CTX_${ctx.toUpperCase()}`) ?? false,
     [handleRef],
   );
-  useSectionContext(mode === 'full', say);
+  useSectionContext(true, say);
 
   return (
     <div
@@ -158,7 +184,7 @@ export default function GuideCharacter({ mode, handleRef, targetRef, onAccept, o
         ref={handleRef}
         character={`${ASSET_BASE}character.json`}
         stateMachine={`${ASSET_BASE}state-machine.json`}
-        initialState={mode === 'peek' ? 'PeekHidden' : 'Hidden'}
+        initialState={INITIAL_STATE[mode]}
         cursorTracking={false}
         onEvent={onEvent}
       />

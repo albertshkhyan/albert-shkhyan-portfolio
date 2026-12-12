@@ -1,27 +1,29 @@
+import { Github, Linkedin } from 'lucide-react';
 import {
-  Calendar,
-  ExternalLink,
-  Github,
-  Layers,
-  Linkedin,
-  MapPin,
-  Mail,
-  Phone,
-  Play,
-  Radio,
-  Smartphone,
-} from 'lucide-react';
+  AppIcon,
+  CalendarIcon,
+  ExternalIcon,
+  LayersIcon,
+  MailIcon,
+  PhoneIcon,
+  PinIcon,
+  PlayIcon,
+  RealtimeIcon,
+} from '../icons/LiveIcons';
 
-const iconProps = { className: 'shrink-0 text-body', size: 16, 'aria-hidden': true } as const;
+/* Living icons (plotted on first view, act out on host hover: see icons/LiveIcons.tsx).
+   LinkedIn and GitHub stay as their usual marks: brand logos are not redrawn or animated. */
+
+const inline = { size: 16, className: 'text-primary' } as const;
+const achievement = { size: 22, className: 'text-accent' } as const;
 const socialProps = { className: 'shrink-0', size: 24, 'aria-hidden': true } as const;
-const achievementProps = { className: 'shrink-0 text-primary', size: 20, 'aria-hidden': true } as const;
 
 export function IconCalendar() {
-  return <Calendar {...iconProps} />;
+  return <CalendarIcon {...inline} />;
 }
 
 export function IconLocation() {
-  return <MapPin {...iconProps} />;
+  return <PinIcon {...inline} />;
 }
 
 export function IconLinkedIn() {
@@ -33,29 +35,29 @@ export function IconGithub() {
 }
 
 export function IconSmartphone() {
-  return <Smartphone {...achievementProps} />;
+  return <AppIcon {...achievement} />;
 }
 
 export function IconRealtime() {
-  return <Radio {...achievementProps} />;
+  return <RealtimeIcon {...achievement} />;
 }
 
 export function IconLayers() {
-  return <Layers {...achievementProps} />;
+  return <LayersIcon {...achievement} />;
 }
 
 export function IconPhone() {
-  return <Phone {...iconProps} />;
+  return <PhoneIcon {...inline} />;
 }
 
 export function IconMail() {
-  return <Mail {...iconProps} />;
+  return <MailIcon {...inline} />;
 }
 
 export function IconExternalLink() {
-  return <ExternalLink {...iconProps} size={14} />;
+  return <ExternalIcon size={14} />;
 }
 
 export function IconPlay() {
-  return <Play {...iconProps} size={14} />;
+  return <PlayIcon size={14} />;
 }

@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef } from 'react';
-import { X } from 'lucide-react';
+import { CloseIcon } from '../icons/LiveIcons';
 
 const backInUpTransition = {
   type: 'spring' as const,
@@ -48,23 +48,26 @@ export function DemoModal({ open, title, videoSrc, onClose }: DemoModalProps) {
       onClick={handleBackdropClick}
     >
       <motion.div
-        className="relative flex max-h-[90vh] w-full max-w-3xl flex-col rounded-lg border border-border bg-surface shadow-xl"
+        className="relative flex max-h-[90vh] w-full max-w-3xl flex-col rounded-xl border-[1.5px] border-border-strong bg-surface shadow-xl"
         onClick={(e) => e.stopPropagation()}
         initial={{ opacity: 0, y: 48 }}
         animate={{ opacity: 1, y: 0 }}
         transition={backInUpTransition}
       >
         <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3">
-          <h2 id="demo-modal-title" className="text-heading font-bold text-heading">
+          <h2 id="demo-modal-title" className="font-display text-heading font-bold text-heading">
+            <span className="mr-2 font-mono text-accent" aria-hidden>
+              ▶
+            </span>
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-muted hover:bg-surface-subtle hover:text-body"
+            className="li-host rounded p-1.5 text-muted hover:bg-surface-subtle hover:text-heading focus-visible:outline-2 focus-visible:outline-primary"
             aria-label="Close"
           >
-            <X size={20} aria-hidden />
+            <CloseIcon size={20} />
           </button>
         </div>
         <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden p-4">

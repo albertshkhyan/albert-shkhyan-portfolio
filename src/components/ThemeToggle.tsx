@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { MonitorIcon, MoonIcon, SunIcon } from './icons/LiveIcons';
 import { useTheme, type ThemePreference } from '../contexts/themeContext';
 
-const OPTIONS: { value: ThemePreference; icon: typeof Sun; label: string }[] = [
-  { value: 'light', icon: Sun, label: 'Light' },
-  { value: 'dark', icon: Moon, label: 'Dark' },
-  { value: 'system', icon: Monitor, label: 'System' },
+const OPTIONS: { value: ThemePreference; icon: typeof SunIcon; label: string }[] = [
+  { value: 'light', icon: SunIcon, label: 'Light' },
+  { value: 'dark', icon: MoonIcon, label: 'Dark' },
+  { value: 'system', icon: MonitorIcon, label: 'System' },
 ];
 
 export function ThemeToggle() {
@@ -25,7 +25,7 @@ export function ThemeToggle() {
           aria-pressed={theme === value}
           aria-label={`Theme: ${label}`}
           title={label}
-          className={`relative flex min-h-8 min-w-8 items-center justify-center rounded-full transition-colors hover:text-body focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface ${
+          className={`li-host relative flex min-h-8 min-w-8 items-center justify-center rounded-full transition-colors hover:text-body focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface ${
             theme === value ? 'text-primary' : 'text-muted'
           }`}
           whileTap={{ scale: 0.96 }}
@@ -38,7 +38,7 @@ export function ThemeToggle() {
             />
           )}
           <span className="relative">
-            <Icon className="size-4" aria-hidden />
+            <Icon size={16} />
           </span>
         </motion.button>
       ))}

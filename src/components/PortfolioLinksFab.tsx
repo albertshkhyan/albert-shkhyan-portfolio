@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { LayoutGrid } from 'lucide-react';
+import { GridIcon } from './icons/LiveIcons';
 import type { AnimatedCharacterHandle } from '../vendor/animatic/animatic-runtime.js';
 import { initialGuideMode, markGuideDismissed, markGuideMet, markGuideSeen } from './guide/guideControls';
 import type { World } from './worlds/worlds';
@@ -267,11 +267,11 @@ export function PortfolioLinksFab() {
           aria-expanded={isOpen}
           aria-label={isOpen ? 'Close portfolio links' : 'More portfolios'}
           aria-controls={MENU_ID}
-          className="flex min-h-11 min-w-11 items-center justify-center rounded-full bg-primary text-white shadow-md hover:bg-primary-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:opacity-50 disabled:cursor-not-allowed"
+          className="li-host flex min-h-11 min-w-11 items-center justify-center rounded-full bg-accent-fill text-on-accent shadow-[0_0_0_1.5px_var(--color-on-accent),2px_3px_0_1.5px_var(--color-on-accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:opacity-50 disabled:cursor-not-allowed"
           whileTap={{ scale: 0.96 }}
         >
           <motion.span animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.2 }} aria-hidden>
-            <LayoutGrid className="size-5" />
+            <GridIcon size={20} />
           </motion.span>
         </motion.button>
         {menuLoaded && (

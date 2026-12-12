@@ -24,7 +24,7 @@ export function ProjectFilterToggle({ value, onChange }: ProjectFilterToggleProp
           type="button"
           onClick={() => onChange(opt.value)}
           aria-pressed={value === opt.value}
-          className={`min-h-8 rounded-full px-3 text-caption font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface ${
+          className={`min-h-8 rounded-full px-3 font-mono text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface ${
             value === opt.value
               ? 'bg-surface text-heading shadow-sm ring-1 ring-border'
               : 'text-muted hover:text-body'

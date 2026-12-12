@@ -50,11 +50,11 @@ export function ResumeProjects() {
       />
       {groupedProjects.map((group) => (
         <div key={group.key} className="mt-10 first:mt-0">
-          <h3 className="text-heading font-semibold text-heading">{group.title}</h3>
+          <h3 className="font-display text-heading font-semibold text-heading">{group.title}</h3>
           {group.intro && <p className="mt-1 text-caption text-muted">{group.intro}</p>}
           <ul
             role="list"
-            className="mt-2 grid grid-cols-1 gap-x-12 lg:grid-cols-2 [&>li]:border-t [&>li]:border-dotted [&>li]:border-divider [&>li]:py-5 [&>li:first-child]:border-t-0 lg:[&>li:nth-child(2)]:border-t-0"
+            className="mt-2 grid grid-cols-1 gap-x-12 lg:grid-cols-2 [&>li]:border-t [&>li]:border-dashed [&>li]:border-divider [&>li]:py-5 [&>li:first-child]:border-t-0 lg:[&>li:nth-child(2)]:border-t-0"
           >
             {group.entries.map((entry, i) => (
               <li key={`${entry.title}-${i}`}>

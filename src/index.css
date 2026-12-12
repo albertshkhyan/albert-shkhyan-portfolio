@@ -3,20 +3,27 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* ----- Colors (resume UI) ----- */
-  --color-primary: #1a73e8;
-  --color-primary-dark: #1557b0;
-  --color-heading: #1e293b;
-  --color-body: #334155;
-  --color-muted: #64748b;
-  --color-surface: #ffffff;
-  --color-surface-subtle: #f8fafc;
-  --color-border: #e2e8f0;
-  --color-border-strong: #cbd5e1;
-  --color-divider: #e0e0e0;
+  /* ----- Colors: "build log" theme. Light = daylight paper, dark (.dark) = night terminal.
+     All text pairs pass WCAG AA on surface and surface-subtle (checked: lowest 5.0:1). ----- */
+  --color-primary: #0b6e8f; /* links, inline icons (cyan, darkened for paper) */
+  --color-primary-dark: #08546d;
+  --color-accent: #3f6b06; /* "pass" green as text */
+  --color-accent-fill: #c6f432; /* lime fills: main button, FAB, bars */
+  --color-on-accent: #0d1322;
+  --color-heading: #0d1322;
+  --color-body: #2b3448;
+  --color-muted: #56627a;
+  --color-surface: #f6f7f3;
+  --color-surface-subtle: #eceff3;
+  --color-border: #d3d9e3;
+  --color-border-strong: #a9b3c4;
+  --color-divider: #d3d9e3;
+  --color-grid-dot: #d9dee6;
 
   /* ----- Typography ----- */
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --text-display: 3rem;
   --text-display--line-height: 1.1;
   --text-heading-lg: 1.875rem;
@@ -66,20 +73,53 @@
 }
 
 .dark {
-  --color-primary: #5b9cf4;
-  --color-primary-dark: #7eb8f7;
-  --color-heading: #f1f5f9;
-  --color-body: #cbd5e1;
-  --color-muted: #94a3b8;
-  --color-surface: #0f172a;
-  --color-surface-subtle: #1e293b;
-  --color-border: #334155;
-  --color-border-strong: #475569;
-  --color-divider: #334155;
+  --color-primary: #8fe3ff;
+  --color-primary-dark: #c4f1ff;
+  --color-accent: #c6f432;
+  --color-accent-fill: #c6f432;
+  --color-on-accent: #0d1322;
+  --color-heading: #e6ecf7;
+  --color-body: #c3cbdb;
+  --color-muted: #8d99b3;
+  --color-surface: #0d1322;
+  --color-surface-subtle: #111a2e;
+  --color-border: #26324d;
+  --color-border-strong: #3a4866;
+  --color-divider: #26324d;
+  --color-grid-dot: #1f2a44;
 }
 
-.dark body {
+body {
   background-color: var(--color-surface);
+}
+
+/* The page sits on a dot grid, like graph paper / a terminal backdrop. */
+.build-grid {
+  background-color: var(--color-surface);
+  background-image: radial-gradient(var(--color-grid-dot) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+::selection {
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent);
+}
+
+/* Self-hosted, Latin subsets, SIL OFL 1.1 (licences in /fonts). */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk-latin-var.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-var.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
 }
 
 *,
@@ -94,9 +134,203 @@ body {
   min-height: 100vh;
 }
 
+/* ----- Build log: page opening (ResumeHeader, ProofRun) ----- */
+/* `whoami` is typed (6 mono characters), then the cursor keeps blinking. */
+.prompt-type {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  width: 0;
+  animation: prompt-type 0.42s steps(6, end) 0.15s forwards;
+}
+
+.prompt-cursor {
+  animation: prompt-blink 1s steps(1) infinite;
+}
+
+@keyframes prompt-type {
+  to {
+    width: 6ch;
+  }
+}
+
+@keyframes prompt-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* The command's output (name, title, intro) lands after the typing. --d = start. */
+.boot {
+  animation: boot-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes boot-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Proof strip: each check appears, its bar fills, "✓ pass" lands; then the summary line. */
+.proof-run .run {
+  animation: run-in 0.01s both;
+  animation-delay: var(--d, 0s);
+}
+
+.proof-run .bar {
+  transform-origin: 0 50%;
+  animation: run-bar 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+.proof-run .ok {
+  animation: run-ok 0.25s cubic-bezier(0.3, 1.8, 0.5, 1) both;
+  animation-delay: calc(var(--d, 0s) + 0.6s);
+}
+
+@keyframes run-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes run-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes run-ok {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* Main button: lime with an ink edge; presses down on click. */
+.btn-ink {
+  box-shadow: 0 0 0 1.5px var(--color-on-accent), 3px 3px 0 1.5px var(--color-on-accent);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dark .btn-ink {
+  box-shadow: 3px 3px 0 0 #3a4866;
+}
+
+.btn-ink:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 0 0 0 1.5px var(--color-on-accent), 4px 4px 0 1.5px var(--color-on-accent);
+}
+
+.dark .btn-ink:hover {
+  box-shadow: 4px 4px 0 0 #3a4866;
+}
+
+.btn-ink:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 1.5px var(--color-on-accent), 1px 1px 0 1.5px var(--color-on-accent);
+}
+
+.btn-ink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.btn-ink .btn-arrow {
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.btn-ink:hover .btn-arrow {
+  transform: translateX(3px);
+}
+
+/* Section titles get a prompt mark. */
+.prompt-title::before {
+  content: ">";
+  content: ">" / ""; /* decorative: not part of the heading's accessible name */
+  margin-right: 0.5rem;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+}
+
+/* Bullets as log lines: an accent chevron instead of a disc. */
+.log-list > li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.log-list > li::before {
+  content: "›";
+  position: absolute;
+  left: 0.2rem;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+/* A live badge breathes. */
+.live-dot {
+  animation: live-dot 2s ease-in-out infinite;
+}
+
+@keyframes live-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prompt-type {
+    width: 6ch;
+    animation: none;
+  }
+
+  .prompt-cursor,
+  .boot,
+  .proof-run .run,
+  .proof-run .bar,
+  .proof-run .ok,
+  .live-dot {
+    animation: none;
+  }
+
+  .btn-ink,
+  .btn-ink .btn-arrow {
+    transition: none;
+  }
+}
+
 @media print {
-  body {
+  body,
+  .build-grid {
     background: #fff;
+  }
+
+  /* Print in daylight colours, finished state. */
+  .dark {
+    --color-primary: #0b6e8f;
+    --color-accent: #3f6b06;
+    --color-heading: #0d1322;
+    --color-body: #2b3448;
+    --color-muted: #56627a;
+    --color-surface: #fff;
+    --color-surface-subtle: #fff;
+    --color-border: #d3d9e3;
+    --color-divider: #d3d9e3;
+  }
+
+  .prompt-type {
+    width: 6ch;
+  }
+
+  .boot,
+  .proof-run .run,
+  .proof-run .bar,
+  .proof-run .ok {
+    animation: none !important;
   }
 
   .no-print {

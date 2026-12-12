@@ -1,6 +1,6 @@
 import { PortfolioLinksFab } from './components/PortfolioLinksFab';
 import { ResumeHeader } from './components/resume/ResumeHeader';
-import { ResumeLeftColumn, ResumeRightColumn } from './components/resume';
+import { ResumeLeftColumn, ResumeProjects, ResumeRightColumn } from './components/resume';
 
 const resumePdfUrl = `${import.meta.env.BASE_URL}pdf/Albert_Shkhyan_Resume.pdf`;
 
@@ -13,6 +13,10 @@ function App() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_340px]">
             <ResumeLeftColumn />
             <ResumeRightColumn />
+          </div>
+          {/* Full width: the right column ends long before the projects do. */}
+          <div className="mt-12">
+            <ResumeProjects />
           </div>
         </article>
       </div>

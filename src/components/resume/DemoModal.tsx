@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 
@@ -11,12 +11,13 @@ const backInUpTransition = {
 type DemoModalProps = {
   open: boolean;
   title: string;
-  gifSrc: string;
+  videoSrc: string;
   onClose: () => void;
 };
 
-export function DemoModal({ open, title, gifSrc, onClose }: DemoModalProps) {
+export function DemoModal({ open, title, videoSrc, onClose }: DemoModalProps) {
   const backdropRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (!open) return;
@@ -67,10 +68,18 @@ export function DemoModal({ open, title, gifSrc, onClose }: DemoModalProps) {
           </button>
         </div>
         <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden p-4">
-          <img
-            src={gifSrc}
-            alt={`${title} demo`}
+          {/* Silent screen recording: plays on open (not with reduced motion); controls let the
+              visitor pause it. */}
+          <video
+            src={videoSrc}
+            aria-label={`${title} demo`}
             className="max-h-[60vh] max-w-full rounded object-contain"
+            autoPlay={!reduceMotion}
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
           />
         </div>
       </motion.div>

@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Personal portfolio / resume: Vite 7 + React 19 + TypeScript, Tailwind 4, Framer Motion. One page
-(`src/App.tsx`): resume in two columns (`src/components/resume/`, data in `src/data/`), theme
+(`src/App.tsx`): resume in two columns with Projects full width below (`src/components/resume/`, data in `src/data/`; demo recordings are MP4s in `public/video/`), theme
 toggle (light / dark / system), and a floating button (FAB) that opens two small illustrated
 "world" cards (links to the other portfolios, `src/components/worlds/`), introduced by an
 **animated guide character**.

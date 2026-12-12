@@ -5,7 +5,8 @@ const LOGO_BOX_SIZE = 48;
 
 const LOGO_INVERT_CLASSES: Record<LogoInvert, string> = {
   dark: 'dark:brightness-0 dark:invert',
-  light: 'brightness-0 invert dark:brightness-100 dark:invert-0',
+  // A white logo: drawn black on the light page, as is on the dark one.
+  light: 'brightness-0 dark:brightness-100',
 };
 
 const BADGE_LABELS: Record<ProjectBadge, string> = {
@@ -16,7 +17,7 @@ const BADGE_LABELS: Record<ProjectBadge, string> = {
 
 type ProjectCardProps = {
   entry: ProjectEntry;
-  onOpenDemo?: (title: string, gifUrl: string) => void;
+  onOpenDemo?: (title: string, videoUrl: string) => void;
 };
 
 export function ProjectCard({ entry, onOpenDemo }: ProjectCardProps) {
@@ -31,13 +32,13 @@ export function ProjectCard({ entry, onOpenDemo }: ProjectCardProps) {
     role,
     description,
     bullets,
-    demoGif,
+    demoVideo,
     badges,
     links,
   } = entry;
 
   const actionLinks = links ?? [];
-  const hasDemoButton = demoGif && onOpenDemo;
+  const hasDemoButton = demoVideo && onOpenDemo;
   const hasLegacyExtra = !links?.length && entry.extra;
 
   return (
@@ -119,7 +120,7 @@ export function ProjectCard({ entry, onOpenDemo }: ProjectCardProps) {
             {hasDemoButton && (
               <button
                 type="button"
-                onClick={() => onOpenDemo(title, demoGif)}
+                onClick={() => onOpenDemo(title, demoVideo)}
                 className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-1.5 text-caption font-medium text-heading no-underline transition-colors hover:border-border-strong hover:bg-surface-subtle"
               >
                 <IconPlay />

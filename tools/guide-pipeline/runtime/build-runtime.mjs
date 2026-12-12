@@ -23,7 +23,8 @@ const BANNER = `/**
  * Animatic web runtime (@animatic/core + @animatic/web-runtime + @animatic/react), bundled.
  * Source: https://github.com/albertshkhyan/animatic-mcp (MIT) @ 7117287, packages/{core,web-runtime,react}/src.
  * Local patch: core/skeleton.ts clamps bone scale to >= 0.02 so stacked additive clips (blink over
- * a wink) cannot mirror a part.
+ * a wink) cannot mirror a part; core/mixer.ts lets additive clips switch slot attachments (the
+ * guide's open waving hand).
  * Rebuild: esbuild entry.ts --bundle --format=esm --target=es2020 --jsx=automatic
  *   --external:react --external:react/jsx-runtime --external:zod
  *   --alias:@animatic/core=./core/index.ts --alias:@animatic/web-runtime=./web-runtime/index.ts

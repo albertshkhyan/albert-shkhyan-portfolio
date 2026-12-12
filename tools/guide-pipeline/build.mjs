@@ -137,6 +137,7 @@ function recut() {
   for (const f of readdirSync(raw)) copyFileSync(path.join(raw, f), path.join(layers, f));
   run(PYTHON, [path.join(HERE, 'scripts/cleanup_layers.py'), raw, layers]);
   run(PYTHON, [path.join(HERE, 'scripts/closed_mouth.py'), layers]);
+  run(PYTHON, [path.join(HERE, 'scripts/wave_hand.py'), layers]);
   const diff = run(PYTHON, [path.join(HERE, 'scripts/compare_images.py'), layers, MASTERS]).trim();
   if (diff) {
     log('re-cut differs from masters/:\n' + diff);

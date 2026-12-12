@@ -127,8 +127,9 @@ clips.append({'name': 'Duck', 'duration': 0.95, 'loop': False, 'additive': True,
 
 # --- Settle / Rise: calm mode (sinks until only hair and eyes peek over the edge) -------------
 # The stage shows him above y=450 and anywhere inside the hole (which reaches the stage bottom);
-# +340 drops him into the lower half of the hole so only his hair and eyes peek up from inside.
-CALM_Y = 340
+# +300 drops him into the hole so his hair, eyes and glasses peek up from inside (he stays
+# visible: calm mode is where he lives between interactions).
+CALM_Y = 300
 clips.append({'name': 'Settle', 'duration': 1.6, 'loop': False, 'additive': True, 'bones': {
     'root': {'y': k((0, 0), (0.25, -8), (1.6, CALM_Y))},
     'head': {'rotation': k((0, 0), (0.5, 2), (1.6, -4))},
@@ -141,6 +142,96 @@ clips.append({'name': 'Rise', 'duration': 1.05, 'loop': False, 'additive': True,
     'head': {'rotation': k((0, -4), (0.6, 3), (1.05, 0))},
     'brow_r': {'y': k((0, 2), (0.35, -5), (1.05, 0))},
     'brow_l': {'y': k((0, 2), (0.35, -5), (1.05, 0))},
+}})
+
+# --- Calm-mode life (all start and end at the calm pose, so the held clip never snaps) --------
+# Settle ends at head -4, brows +2: every clip below returns there.
+C = CALM_Y
+
+# Arrive: a later page load in the same tab: up from the hole straight into the calm pose.
+clips.append({'name': 'Arrive', 'duration': 1.4, 'loop': False, 'additive': True, 'bones': {
+    'root': {'y': k((0, 430, 'easeOut'), (0.8, C - 24), (1.1, C + 6), (1.4, C))},
+    'head': {'rotation': k((0, -6), (0.8, 3), (1.4, -4))},
+    'brow_r': {'y': k((0, 0), (0.6, -3), (1.4, 2))},
+    'brow_l': {'y': k((0, 0), (0.6, -3), (1.4, 2))},
+}})
+
+# RestLook: lifts a little and glances around the page, then sinks back.
+clips.append({'name': 'RestLook', 'duration': 3.4, 'loop': False, 'additive': True, 'bones': {
+    'root': {'y': k((0, C), (0.5, C - 34), (2.8, C - 34), (3.4, C))},
+    'head': {'rotation': k((0, -4), (0.6, -10), (1.4, -10), (1.9, 8), (2.6, 8), (3.4, -4))},
+    'pupil_r': {'x': k((0, 0), (0.6, -3.5), (1.4, -3.5), (1.9, 3.5), (2.6, 3.5), (3.4, 0))},
+    'pupil_l': {'x': k((0, 0), (0.6, -3.5), (1.4, -3.5), (1.9, 3.5), (2.6, 3.5), (3.4, 0))},
+    'brow_r': {'y': k((0, 2), (0.5, -2), (2.8, -2), (3.4, 2))},
+    'brow_l': {'y': k((0, 2), (0.5, -2), (2.8, -2), (3.4, 2))},
+}})
+
+# --- Waving (forearm_r swaps to the open hand from wave_hand.py) ------------------------------
+# The pointing arm swings up beside his head (+160 deg), the forearm swaps to the open palm
+# while it passes the horizontal, waves from the elbow, then comes back down and swaps back.
+WAVE_UP = 160
+
+def wave(t0, t1):
+    """Arm up at t0, wave until t1 - 0.55, arm down by t1. Returns bones + slots."""
+    up, down = t0 + 0.6, t1 - 0.55
+    wav, x = [(0, 0), (up, 0)], up + 0.12
+    sign = -1
+    while x < down - 0.1:
+        wav.append((round(x, 2), 18 * sign)); sign = -sign; x += 0.2
+    wav += [(round(down, 2), 0), (t1, 0)]
+    return ({
+        'upper_arm_r': {'rotation': k((0, 0), (t0, 0), (up, WAVE_UP), (down, WAVE_UP, 'sineInOut'), (t1, 0))},
+        'forearm_r': {'rotation': k(*wav)},
+    }, {'forearm_r': att((0, 'point'), (round(t0 + 0.22, 2), 'wave'), (round(down + 0.3, 2), 'point'))})
+
+# RestHello: pops up to shoulder height and waves hello (with a wink), then sinks back.
+HELLO_Y = 150
+_b, _s = wave(0.35, 3.3)
+clips.append({'name': 'RestHello', 'duration': 3.6, 'loop': False, 'additive': True, 'bones': {
+    'root': {'y': k((0, C, 'easeOut'), (0.45, HELLO_Y - 12), (0.6, HELLO_Y), (3.0, HELLO_Y), (3.6, C))},
+    'head': {'rotation': k((0, -4), (0.5, 3), (1.0, 6), (2.6, 5), (3.6, -4))},
+    'torso': {'rotation': k((0, 0), (0.7, -2), (2.7, -2), (3.3, 0))},
+    'eye_r': {'scaleY': k((0, 1), (1.7, 1, 'easeIn'), (1.8, 0.12), (2.05, 0.12, 'easeOut'), (2.15, 1))},
+    'brow_r': {'y': k((0, 2), (0.5, -5), (2.8, -4), (3.6, 2))},
+    'brow_l': {'y': k((0, 2), (0.5, -5), (2.8, -4), (3.6, 2))},
+    **_b,
+}, 'slots': _s})
+
+# Wave: full height, for "Welcome back! How was it?" (a small bounce while he waves).
+_b, _s = wave(0.1, 2.4)
+clips.append({'name': 'Wave', 'duration': 2.6, 'loop': False, 'additive': True, 'bones': {
+    'root': {'y': k((0, 0, 'easeOut'), (0.25, -8, 'easeIn'), (0.5, 0), (2.6, 0))},
+    'head': {'rotation': k((0, 0), (0.5, 5), (2.0, 4), (2.6, 0))},
+    'torso': {'rotation': k((0, 0), (0.5, -2), (2.0, -2), (2.5, 0))},
+    **_b,
+}, 'slots': _s})
+
+# PeekWave: the return-visit greeting, at peek height (holds the Peek end pose: root 160, head 5).
+_b, _s = wave(0.05, 2.2)
+clips.append({'name': 'PeekWave', 'duration': 2.3, 'loop': False, 'additive': True, 'bones': {
+    'root': {'y': k((0, 160), (2.3, 160))},
+    'head': {'rotation': k((0, 5), (0.5, 7), (1.8, 6), (2.3, 5))},
+    'pupil_r': {'x': k((0, 3.5), (2.3, 3.5)), 'y': k((0, 2), (2.3, 2))},
+    'pupil_l': {'x': k((0, 3.5), (2.3, 3.5)), 'y': k((0, 2), (2.3, 2))},
+    **_b,
+}, 'slots': _s})
+
+# PeekUp: rises to peek height for a short comment (section lines in calm mode), then sinks back.
+clips.append({'name': 'PeekUp', 'duration': 3.8, 'loop': False, 'additive': True, 'bones': {
+    'root': {'y': k((0, C, 'easeOut'), (0.45, HELLO_Y + 6), (0.6, HELLO_Y + 14), (3.2, HELLO_Y + 14), (3.8, C))},
+    'head': {'rotation': k((0, -4), (0.5, 4), (3.2, 3), (3.8, -4))},
+    'brow_r': {'y': k((0, 2), (0.4, -3), (3.2, -3), (3.8, 2))},
+    'brow_l': {'y': k((0, 2), (0.4, -3), (3.2, -3), (3.8, 2))},
+}})
+
+# PeekSettle: ends the return-visit peek by sinking into the calm pose (he stays).
+clips.append({'name': 'PeekSettle', 'duration': 1.15, 'loop': False, 'additive': True, 'bones': {
+    'root': {'y': k((0, 160, 'easeOut'), (0.16, 146, 'easeIn'), (1.15, C))},
+    'head': {'rotation': k((0, 5), (0.3, 3), (1.15, -4))},
+    'pupil_r': {'x': k((0, 3.5), (0.4, 0))},
+    'pupil_l': {'x': k((0, 3.5), (0.4, 0))},
+    'brow_r': {'y': k((0, 0), (1.15, 2))},
+    'brow_l': {'y': k((0, 0), (1.15, 2))},
 }})
 
 # --- LeanIn: static additive pose; the web runtime fades its weight in as the cursor nears the button

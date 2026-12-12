@@ -1,109 +1,152 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { Globe, LayoutGrid, Sparkles } from 'lucide-react';
+import { LayoutGrid } from 'lucide-react';
 import type { AnimatedCharacterHandle } from '../vendor/animatic/animatic-runtime.js';
-import { initialGuideMode, markGuideMet, markGuideSeen } from './guide/guideControls';
+import { initialGuideMode, markGuideDismissed, markGuideMet, markGuideSeen } from './guide/guideControls';
+import type { World } from './worlds/worlds';
 
 const guideCharacterImage = `${import.meta.env.BASE_URL}images/ui-guide-character-click-here.png`;
 
 // The animated guide (runtime + assets) loads in its own chunk, after first paint.
 const GuideCharacter = lazy(() => import('./guide/GuideCharacter'));
 
-/** Guide states before the character is on screen: a click then simply skips him. */
-const GUIDE_NOT_SHOWN = new Set(['Hidden', 'BreakingScreen', 'PeekHidden', 'PeekBreak']);
+// The world cards (illustrations + styles) load on first intent to open them.
+const loadWorldMenu = () => import('./worlds/FloatingWorlds');
+const FloatingWorlds = lazy(() => loadWorldMenu().then((m) => ({ default: m.FloatingWorlds })));
 
-const PORTFOLIO_LINKS = [
-  {
-    href: 'https://albertshkhyan.github.io/3d-portfolio-solar-system-/',
-    label: '3D Solar System',
-    icon: Globe,
-    ariaLabel: 'Open 3D Solar System portfolio',
-  },
-  {
-    href: 'https://albertshkhyan.github.io/solo-leveling-portfolio/',
-    label: 'Anime portfolio',
-    icon: Sparkles,
-    ariaLabel: 'Open anime portfolio (Solo Leveling)',
-  },
-] as const;
+const MENU_ID = 'portfolio-worlds';
 
-const MENU_VARIANTS = {
-  closed: {
-    opacity: 0,
-    scale: 0.8,
-    y: 8,
-    transition: { duration: 0.15 },
-  },
-  open: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: {
-      duration: 0.2,
-      staggerChildren: 0.04,
-      delayChildren: 0.02,
-    },
-  },
-};
-
-const ITEM_VARIANTS = {
-  closed: { opacity: 0, y: 4 },
-  open: { opacity: 1, y: 0 },
-};
+/** Guide states before the character is on screen (cards opened then are presented once he arrives). */
+const GUIDE_NOT_SHOWN = new Set(['Hidden', 'BreakingScreen', 'PeekHidden', 'PeekBreak', 'ResidentHidden', 'ResidentBreak']);
+/** Retries for the "welcome back" line while he finishes something he can't interrupt (e.g. the goodbye). */
+const RETURN_RETRY_MS = 700;
+const RETURN_RETRIES = 6;
 
 const FAB_GUIDE_DELAY_MS = 1500;
 
 export function PortfolioLinksFab() {
   const [isOpen, setIsOpen] = useState(false);
+  const [menuLoaded, setMenuLoaded] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const fabRef = useRef<HTMLButtonElement>(null);
   const guideRef = useRef<AnimatedCharacterHandle | null>(null);
+  /** What the guide looks at while the cards are open: the card under the pointer / focus. */
+  const lookRef = useRef<HTMLElement | null>(null);
+  const openRef = useRef(false);
+  /** A world was chosen: 'chosen' until the page loses focus ('away'), then he greets on return. */
+  const awayRef = useRef<'chosen' | 'away' | null>(null);
   const reduceMotion = useReducedMotion();
   const [guideRevealed, setGuideRevealed] = useState(false);
   const [guideMode] = useState(initialGuideMode);
-  // Reduced motion shows the static image, and only on a first visit.
-  const [guideActive, setGuideActive] = useState(() => guideMode === 'full' || (guideMode === 'peek' && !reduceMotion));
+  // He lives here for the whole visit (reduced motion: the static image); only a dismissal removes him.
+  const [guideActive, setGuideActive] = useState(() => guideMode !== null);
 
-  const close = useCallback(() => setIsOpen(false), []);
+  /** Set when the cards close because focus is moving on (Tab): no focus return to the button. */
+  const keepFocus = useRef(false);
+  const close = useCallback((reason?: 'tab') => {
+    keepFocus.current = reason === 'tab';
+    setIsOpen(false);
+  }, []);
+  useEffect(() => {
+    openRef.current = isOpen;
+  }, [isOpen]);
 
-  const sendToGuide = useCallback((event: string) => {
-    guideRef.current?.send(event);
+  /** Hover / focus / touch of the button: fetch the menu chunk ahead of the click. */
+  const prepareMenu = useCallback(() => {
+    loadWorldMenu().catch(() => {});
   }, []);
 
-  const handleGuideAccept = useCallback(() => setIsOpen(true), []);
+  const sendToGuide = useCallback((event: string) => guideRef.current?.send(event) ?? false, []);
+
+  /** He invited the visitor in (button, bubble link): open the cards. */
+  const handleGuideAccept = useCallback(() => {
+    setMenuLoaded(true);
+    setIsOpen(true);
+  }, []);
   const handleGuideMet = useCallback(() => markGuideMet(), []);
+  /** Only an explicit dismissal (Esc, the bubble's ×) gets here: no guide for the rest of the tab. */
   const handleGuideGone = useCallback(() => {
-    markGuideSeen();
+    markGuideDismissed();
     setGuideActive(false);
   }, []);
 
   const handleFabClick = useCallback(() => {
-    setIsOpen((prev) => !prev);
-    if (!guideActive) return;
+    setMenuLoaded(true);
+    const opening = !openRef.current;
+    setIsOpen(opening);
+    if (!guideActive || !opening || reduceMotion) return;
     const state = guideRef.current?.state;
-    if (!state || GUIDE_NOT_SHOWN.has(state) || reduceMotion) {
-      // Not on screen yet (or static image): no celebration, just retire the guide.
-      handleGuideGone();
-    } else {
-      sendToGuide('FAB_CLICK');
-    }
-  }, [guideActive, reduceMotion, sendToGuide, handleGuideGone]);
+    // Still on his way in: GuideCharacter presents the cards once he arrives.
+    if (state && !GUIDE_NOT_SHOWN.has(state)) sendToGuide('MENU_OPEN');
+  }, [guideActive, reduceMotion, sendToGuide]);
+
+  /** Card under the pointer / keyboard focus: he looks at it and says its line. */
+  const handleCardFocus = useCallback(
+    (world: World | null, el: HTMLElement | null) => {
+      lookRef.current = el;
+      sendToGuide(world ? `CARD_${world.id.toUpperCase()}` : 'CARD_LEAVE');
+    },
+    [sendToGuide],
+  );
+
+  /** A world was chosen: he cheers ("See you there!") and settles in to wait for the visitor's return. */
+  const handleChoose = useCallback(() => {
+    if (!guideActive || reduceMotion) return;
+    sendToGuide('WORLD_CHOSEN');
+    awayRef.current = 'chosen';
+  }, [guideActive, reduceMotion, sendToGuide]);
+
+  // The worlds open in a new tab: when the visitor comes back to this one, he says welcome back.
+  useEffect(() => {
+    if (!guideActive || reduceMotion) return;
+    let timer = 0;
+    const left = () => {
+      if (awayRef.current === 'chosen') awayRef.current = 'away';
+    };
+    const back = () => {
+      if (awayRef.current !== 'away' || document.visibilityState !== 'visible') return;
+      awayRef.current = null;
+      let tries = 0;
+      const greet = () => {
+        if (sendToGuide('RETURNED') || ++tries >= RETURN_RETRIES) return;
+        timer = window.setTimeout(greet, RETURN_RETRY_MS);
+      };
+      greet();
+    };
+    const onVisibility = () => (document.visibilityState === 'hidden' ? left() : back());
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('blur', left);
+    window.addEventListener('focus', back);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('blur', left);
+      window.removeEventListener('focus', back);
+    };
+  }, [guideActive, reduceMotion, sendToGuide]);
 
   useEffect(() => {
     if (!guideActive) return;
-    if (reduceMotion) handleGuideMet();
-    const t = setTimeout(() => setGuideRevealed(true), FAB_GUIDE_DELAY_MS);
+    const t = setTimeout(() => {
+      setGuideRevealed(true);
+      // The introduction has started in this tab: later loads get the resident guide.
+      markGuideSeen();
+      if (reduceMotion) handleGuideMet();
+    }, FAB_GUIDE_DELAY_MS);
     return () => clearTimeout(t);
   }, [guideActive, reduceMotion, handleGuideMet]);
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      close();
-      sendToGuide('ON_DISMISS');
+      // Open cards: Esc folds them back (he stays). Closed: Esc dismisses him for this tab.
+      if (openRef.current) close();
+      else if (reduceMotion) handleGuideGone();
+      else sendToGuide('ON_DISMISS');
     };
     const handleClickOutside = (e: MouseEvent) => {
-      if (containerRef.current?.contains(e.target as Node)) return;
+      const target = e.target as Element;
+      if (containerRef.current?.contains(target)) return;
       close();
     };
     document.addEventListener('keydown', handleEscape);
@@ -112,7 +155,36 @@ export function PortfolioLinksFab() {
       document.removeEventListener('keydown', handleEscape);
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [close, sendToGuide]);
+  }, [close, sendToGuide, reduceMotion, handleGuideGone]);
+
+  // The menu chunk itself is small: fetch it once the browser is idle, so the first open is instant.
+  useEffect(() => {
+    const prefetch = () => loadWorldMenu().catch(() => {});
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(prefetch, { timeout: 4000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const t = setTimeout(prefetch, 2500);
+    return () => clearTimeout(t);
+  }, []);
+
+  // Closing the menu gives focus back to the button (unless the visitor already moved it elsewhere).
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (isOpen) {
+      wasOpen.current = true;
+      return;
+    }
+    if (!wasOpen.current) return;
+    wasOpen.current = false;
+    lookRef.current = null;
+    sendToGuide('MENU_CLOSE');
+    const active = document.activeElement;
+    if (keepFocus.current) keepFocus.current = false;
+    else if (!active || active === document.body || active.closest('[data-world-select]')) {
+      fabRef.current?.focus({ preventScroll: true });
+    }
+  }, [isOpen, sendToGuide]);
 
   return (
     <div
@@ -121,6 +193,11 @@ export function PortfolioLinksFab() {
       data-guide-root
       role="group"
       aria-label="Other portfolios"
+      onBlur={(e) => {
+        // Focus moving out of the cards folds them back in.
+        const next = e.relatedTarget as Node | null;
+        if (openRef.current && next && !containerRef.current?.contains(next)) close();
+      }}
     >
       <AnimatePresence>
         {guideActive && guideRevealed && (
@@ -128,17 +205,22 @@ export function PortfolioLinksFab() {
             key="fab-guide"
             layout
             className="guide-dock flex shrink-0 items-end"
+            data-menu={isOpen ? 'open' : undefined}
             initial={reduceMotion ? { x: 80, opacity: 0 } : false}
             animate={{ x: 0, opacity: 1 }}
             exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.35 } }}
-            transition={{ duration: 0.25, layout: { type: 'spring', stiffness: 260, damping: 30 } }}
+            transition={{
+              duration: 0.25,
+              layout: { type: 'spring', stiffness: 260, damping: 30 },
+            }}
           >
             {reduceMotion ? (
+              // The static picture points at the button with "Click here!": hidden while the cards are open.
               <img
                 src={guideCharacterImage}
                 alt=""
                 aria-hidden
-                className="h-36 w-auto select-none object-contain object-bottom"
+                className={`h-36 w-auto select-none object-contain object-bottom transition-opacity ${isOpen ? 'invisible opacity-0' : ''}`}
                 draggable={false}
               />
             ) : (
@@ -147,6 +229,8 @@ export function PortfolioLinksFab() {
                   mode={guideMode ?? 'full'}
                   handleRef={guideRef}
                   targetRef={fabRef}
+                  lookRef={lookRef}
+                  menuOpenRef={openRef}
                   onAccept={handleGuideAccept}
                   onGone={handleGuideGone}
                   onMet={handleGuideMet}
@@ -156,56 +240,45 @@ export function PortfolioLinksFab() {
           </motion.div>
         )}
       </AnimatePresence>
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            key="fab-menu"
-            className="flex flex-col items-end gap-2"
-            initial="closed"
-            animate="open"
-            exit="closed"
-            variants={MENU_VARIANTS}
-          >
-            {PORTFOLIO_LINKS.map(({ href, label, icon: Icon, ariaLabel }) => (
-              <motion.a
-                key={href}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                variants={ITEM_VARIANTS}
-                className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full bg-surface text-body shadow-md ring-1 ring-border hover:bg-surface-subtle hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface"
-                aria-label={ariaLabel}
-                title={label}
-              >
-                <Icon className="size-5 shrink-0" aria-hidden />
-                <span className="pr-3 pl-1 text-caption font-medium">{label}</span>
-              </motion.a>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <motion.button
-        ref={fabRef}
-        type="button"
-        onClick={handleFabClick}
-        onPointerEnter={(e) => e.pointerType === 'mouse' && sendToGuide('FAB_HOVER')}
-        onPointerLeave={(e) => e.pointerType === 'mouse' && sendToGuide('FAB_LEAVE')}
-        onFocus={() => sendToGuide('FAB_HOVER')}
-        onBlur={() => sendToGuide('FAB_LEAVE')}
-        aria-expanded={isOpen}
-        aria-label={isOpen ? 'Close portfolio links' : 'More portfolios'}
-        aria-haspopup="true"
-        className="flex min-h-11 min-w-11 items-center justify-center rounded-full bg-primary text-white shadow-md hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface disabled:opacity-50 disabled:cursor-not-allowed"
-        whileTap={{ scale: 0.96 }}
-      >
-        <motion.span
-          animate={{ rotate: isOpen ? 180 : 0 }}
-          transition={{ duration: 0.2 }}
-          aria-hidden
+      <div className="fw-anchor">
+        <motion.button
+          ref={fabRef}
+          type="button"
+          onClick={handleFabClick}
+          onPointerEnter={(e) => {
+            prepareMenu();
+            if (e.pointerType === 'mouse') sendToGuide('FAB_HOVER');
+          }}
+          onPointerDown={prepareMenu}
+          onPointerLeave={(e) => e.pointerType === 'mouse' && sendToGuide('FAB_LEAVE')}
+          onFocus={() => {
+            prepareMenu();
+            sendToGuide('FAB_HOVER');
+          }}
+          onBlur={() => sendToGuide('FAB_LEAVE')}
+          aria-expanded={isOpen}
+          aria-label={isOpen ? 'Close portfolio links' : 'More portfolios'}
+          aria-controls={MENU_ID}
+          className="flex min-h-11 min-w-11 items-center justify-center rounded-full bg-primary text-white shadow-md hover:bg-primary-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:opacity-50 disabled:cursor-not-allowed"
+          whileTap={{ scale: 0.96 }}
         >
-          <LayoutGrid className="size-5" />
-        </motion.span>
-      </motion.button>
+          <motion.span animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.2 }} aria-hidden>
+            <LayoutGrid className="size-5" />
+          </motion.span>
+        </motion.button>
+        {menuLoaded && (
+          <Suspense fallback={null}>
+            <FloatingWorlds
+              id={MENU_ID}
+              open={isOpen}
+              onClose={close}
+              onChoose={handleChoose}
+            onCardFocus={handleCardFocus}
+              reduceMotion={!!reduceMotion}
+            />
+          </Suspense>
+        )}
+      </div>
     </div>
   );
 }

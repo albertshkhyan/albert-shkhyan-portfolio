@@ -15,12 +15,13 @@ const WAKE_MARGIN_PX = 120;
 /** Mixer track for the LeanIn pose (above the runtime's own tracks 0–5). */
 const LEAN_TRACK = 6;
 
-type Gaze = 'cursor' | 'fab' | 'clip';
+type Gaze = 'cursor' | 'fab' | 'card' | 'clip';
 
 /**
  * What he looks at in each state:
  * - fab: while pointing or talking about the button (or rising back up).
  * - cursor: while waiting or resting (falls back to the button when there is no mouse).
+ * - card: while the world cards are open: the card under the pointer / focus, else the cursor.
  * - clip: the animation drives the eyes (entrances, celebrations, exits, sinking down).
  */
 const GAZE: Record<string, Gaze> = {
@@ -37,7 +38,18 @@ const GAZE: Record<string, Gaze> = {
   BeingPlayful: 'cursor',
   Hyped: 'cursor',
   Resting: 'cursor',
+  RestingB: 'cursor',
+  RestSay_experience: 'cursor',
+  RestSay_projects: 'cursor',
+  RestSay_skills: 'cursor',
+  RestSay_end: 'cursor',
+  WelcomeBack: 'cursor',
+  MaybeLater: 'cursor',
   PeekGreeting: 'cursor',
+  Presenting: 'card',
+  Browsing: 'card',
+  Say_solar: 'card',
+  Say_anime: 'card',
 };
 
 /** States where he leans toward the button as the cursor approaches it. */
@@ -56,7 +68,7 @@ const LEAN_STATES = new Set([
 ]);
 
 /** Calm mode: a mouse move near him or the button wakes him up. */
-const SLEEPY_STATES = new Set(['Settling', 'Resting']);
+const SLEEPY_STATES = new Set(['Settling', 'Resting', 'RestingB', 'RestLook', 'RestHello']);
 
 const clamp = (v: number, lo = -1, hi = 1) => Math.max(lo, Math.min(hi, v));
 
@@ -71,6 +83,7 @@ export function useAttention(
   handleRef: RefObject<AnimatedCharacterHandle | null>,
   targetRef: RefObject<HTMLElement | null>,
   stateRef: RefObject<string>,
+  lookRef?: RefObject<HTMLElement | null>,
 ) {
   useEffect(() => {
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -139,7 +152,13 @@ export function useAttention(
         return;
       }
       const eyes = new DOMPoint(EYES.x, EYES.y).matrixTransform(ctm);
-      let target = mode === 'cursor' && pointer ? pointer : fab;
+      const card = mode === 'card' ? lookRef?.current?.getBoundingClientRect() : undefined;
+      let target =
+        card && card.width > 0
+          ? { x: card.left + card.width / 2, y: card.top + card.height / 2 }
+          : mode !== 'fab' && pointer
+            ? pointer
+            : fab;
       // Near the button the mouse and the button are the same thing to him.
       if (target === pointer && fab && pointer && Math.hypot(pointer.x - fab.x, pointer.y - fab.y) < FAB_RADIUS_PX) {
         target = fab;
@@ -161,5 +180,5 @@ export function useAttention(
       document.documentElement.removeEventListener('pointerleave', onLeave);
       window.removeEventListener('blur', onLeave);
     };
-  }, [handleRef, targetRef, stateRef]);
+  }, [handleRef, targetRef, stateRef, lookRef]);
 }

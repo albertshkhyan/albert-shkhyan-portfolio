@@ -1,0 +1,477 @@
+/* ----- Floating world menu: two illustrated cards above the floating button ----- */
+
+/* Card size per breakpoint. The guide dock reads the same variables to step aside. */
+:root {
+  --fw-card-w: 158px;
+  --fw-card-h: 118px;
+  --fw-gap: 10px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --fw-card-w: 212px;
+    --fw-card-h: 108px;
+    --fw-gap: 12px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --fw-card-w: 236px;
+    --fw-card-h: 116px;
+  }
+}
+
+.fw-anchor {
+  position: relative;
+}
+
+.fw-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--fw-gap));
+}
+
+.fw-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fw-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Phones: side by side, so the guide only has to step up by one card. */
+@media (max-width: 639.98px) {
+  .fw-list {
+    flex-direction: row;
+  }
+}
+
+.fw-item {
+  transform-origin: 85% 100%;
+}
+
+/* Guide steps aside while the menu is open (translate: the dock's transform belongs to Framer).
+   He moves out at once, and back only once the cards have folded into the button. */
+.guide-dock {
+  transition: translate 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) 0.3s;
+}
+
+.guide-dock[data-menu="open"] {
+  translate: calc(-1 * (var(--fw-card-w) + 4px)) 0;
+  transition-delay: 0s;
+}
+
+@media (max-width: 639.98px) {
+  .guide-dock[data-menu="open"] {
+    translate: 0 calc(-1 * (var(--fw-card-h) + var(--fw-gap)));
+  }
+}
+
+/* ----- The card ----- */
+.fw-card {
+  --fw-tilt: -1.5deg;
+  position: relative;
+  display: block;
+  width: var(--fw-card-w);
+  height: var(--fw-card-h);
+  overflow: hidden;
+  border-radius: 18px;
+  border: 3px solid #fff;
+  background: #0b1230;
+  color: #fff;
+  text-decoration: none;
+  box-shadow:
+    0 1px 0 1px rgba(15, 23, 42, 0.08),
+    0 10px 24px -6px rgba(15, 23, 42, 0.45);
+  transform: rotate(var(--fw-tilt));
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fw-item:nth-child(2) .fw-card {
+  --fw-tilt: 1.5deg;
+}
+
+.fw-card:hover,
+.fw-card:focus-visible {
+  transform: translateY(-4px) rotate(0deg) scale(1.03);
+  box-shadow:
+    0 0 0 2px var(--fw-accent),
+    0 0 22px -2px color-mix(in srgb, var(--fw-accent) 70%, transparent),
+    0 16px 30px -8px rgba(15, 23, 42, 0.55);
+  outline: none;
+}
+
+.fw-card:active {
+  transform: translateY(-1px) scale(0.97);
+  transition-duration: 0.1s;
+}
+
+.fw-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fw-card:hover .fw-art,
+.fw-card:focus-visible .fw-art {
+  transform: scale(1.06) translateX(-2%);
+}
+
+.fw-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(5, 8, 22, 0.78) 0%, rgba(5, 8, 22, 0.35) 45%, transparent 65%);
+  pointer-events: none;
+}
+
+.fw-text {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-width: 58%;
+  pointer-events: none;
+}
+
+.fw-kicker {
+  align-self: flex-start;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fw-accent) 28%, rgba(255, 255, 255, 0.08));
+  color: color-mix(in srgb, var(--fw-accent) 40%, #fff);
+  font: 800 10px / 1.5 "Nunito", ui-rounded, system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.fw-title {
+  font: 800 16px / 1.15 "Nunito", ui-rounded, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.fw-go {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  transform: scale(0.6);
+  opacity: 0;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s ease;
+}
+
+.fw-card:hover .fw-go,
+.fw-card:focus-visible .fw-go {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Chosen: a ring of light pops from the card before it folds away. */
+.fw-pop {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.fw-card[data-chosen] {
+  transform: scale(1.08);
+}
+
+.fw-card[data-chosen] .fw-pop {
+  animation: fw-pop 0.5s ease-out forwards;
+}
+
+@keyframes fw-pop {
+  0% {
+    box-shadow: inset 0 0 0 0 #fff;
+    background: rgba(255, 255, 255, 0.55);
+  }
+  100% {
+    box-shadow: inset 0 0 0 40px transparent;
+    background: transparent;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .fw-text {
+    max-width: 90%;
+  }
+
+  .fw-title {
+    font-size: 14px;
+  }
+
+  .fw-shade {
+    background: linear-gradient(0deg, rgba(5, 8, 22, 0.85) 0%, rgba(5, 8, 22, 0.3) 45%, transparent 65%);
+  }
+}
+
+/* ----- Solar art ----- */
+.fw-stars circle {
+  animation: fw-twinkle 2.8s ease-in-out infinite;
+}
+
+@keyframes fw-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.fw-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fw-sparkle 3.4s ease-in-out infinite;
+}
+
+.fw-sparkle--late {
+  animation-delay: 1.7s;
+}
+
+@keyframes fw-sparkle {
+  0%,
+  100% {
+    transform: scale(0.3) rotate(0deg);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+.fw-comet {
+  opacity: 0;
+  animation: fw-comet 6s ease-in 1.5s infinite;
+}
+
+@keyframes fw-comet {
+  0%,
+  80% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  84% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(90px, 34px);
+  }
+}
+
+/* Rings: dashes running around the ellipse read as rotation. */
+.fw-ring {
+  stroke-dasharray: 10 5 2 5;
+  animation: fw-ring 6s linear infinite;
+}
+
+.fw-ring--inner {
+  stroke-dasharray: 4 6;
+  animation-duration: 4s;
+  animation-direction: reverse;
+}
+
+@keyframes fw-ring {
+  to {
+    stroke-dashoffset: -88;
+  }
+}
+
+.fw-bands {
+  animation: fw-bands 14s linear infinite;
+}
+
+@keyframes fw-bands {
+  to {
+    transform: translateX(-120px);
+  }
+}
+
+.fw-planet-group {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: fw-float 5s ease-in-out infinite;
+}
+
+@keyframes fw-float {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.fw-card:hover .fw-ring,
+.fw-card:focus-visible .fw-ring {
+  animation-duration: 2s;
+}
+
+.fw-card:hover .fw-stars circle,
+.fw-card:focus-visible .fw-stars circle {
+  animation-duration: 1.1s;
+}
+
+/* ----- Warrior art ----- */
+.fw-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fw-flicker 1.8s ease-in-out infinite;
+}
+
+.fw-flame--2 {
+  animation-duration: 1.4s;
+  animation-delay: -0.4s;
+}
+
+.fw-flame--3 {
+  animation-duration: 1.1s;
+  animation-delay: -0.8s;
+}
+
+@keyframes fw-flicker {
+  0%,
+  100% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+  33% {
+    transform: scale(1.04, 1.1) skewX(-3deg);
+  }
+  66% {
+    transform: scale(0.97, 0.94) skewX(2deg);
+  }
+}
+
+.fw-scarf {
+  transform-box: fill-box;
+  transform-origin: 100% 0%;
+  animation: fw-sway 2.6s ease-in-out infinite;
+}
+
+@keyframes fw-sway {
+  50% {
+    transform: rotate(5deg) scaleX(1.06);
+  }
+}
+
+.fw-eyes {
+  animation: fw-eyes 4s ease-in-out infinite;
+}
+
+@keyframes fw-eyes {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.fw-embers circle {
+  animation: fw-ember 2.6s ease-out infinite;
+}
+
+@keyframes fw-ember {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-46px) translateX(-6px);
+    opacity: 0;
+  }
+}
+
+.fw-card:hover .fw-aura,
+.fw-card:focus-visible .fw-aura {
+  animation: fw-flare 0.6s ease-out forwards;
+}
+
+@keyframes fw-flare {
+  to {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+.fw-aura {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.fw-card:hover .fw-glint,
+.fw-card:focus-visible .fw-glint {
+  animation: fw-glint 0.7s ease-out 0.15s;
+}
+
+@keyframes fw-glint {
+  0% {
+    opacity: 0;
+    stroke-dasharray: 0 40;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dasharray: 40 0;
+  }
+}
+
+.fw-card:hover .fw-eyes,
+.fw-card:focus-visible .fw-eyes {
+  animation-duration: 0.8s;
+}
+
+/* ----- Reduced motion: still scenes, no lift or tilt ----- */
+@media (prefers-reduced-motion: reduce) {
+  .fw-card,
+  .fw-card:hover,
+  .fw-card:focus-visible,
+  .fw-card[data-chosen] {
+    transform: none;
+    transition: box-shadow 0.15s ease;
+  }
+
+  .fw-art,
+  .fw-art *,
+  .fw-card .fw-go {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .fw-card:hover .fw-art,
+  .fw-card:focus-visible .fw-art {
+    transform: none;
+  }
+
+  .fw-comet {
+    opacity: 0;
+  }
+
+  .guide-dock {
+    transition: none;
+  }
+}
